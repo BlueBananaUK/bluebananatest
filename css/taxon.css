@@ -46,12 +46,15 @@
 .crumbs__home { display: inline-grid; place-items: center; min-width: 24px; min-height: 24px; margin: -4px 0; }
 .crumbs__home .icon { width: 14px; height: 14px; }
 
-/* The taxon page uses the product page's breadcrumb style (css/product.css .pdp-crumbs): left aligned,
-   "|" dividers, 14px, one line that scrolls sideways on phones. The New In page keeps the base style. */
+/* The taxon page uses the product page's breadcrumb style (css/product.css .pdp-crumbs): "|" dividers,
+   14px, one line that scrolls sideways on phones. It stays centred like the title. The auto margins on the
+   first and last items centre it, and drop to 0 when the line is too long, so it still scrolls from the start.
+   The New In page keeps the base style. */
 .taxon-head .crumbs__list {
   flex-wrap: nowrap;
   justify-content: flex-start;
   gap: 0;
+  padding: 0;
   overflow-x: auto;
   font-size: 14px;
   font-weight: inherit;
@@ -60,6 +63,8 @@
   scrollbar-width: none;
 }
 .taxon-head .crumbs__list::-webkit-scrollbar { display: none; }
+.taxon-head .crumbs__list li:first-child { margin-left: auto; }
+.taxon-head .crumbs__list li:last-child { margin-right: auto; }
 .taxon-head .crumbs__list li + li::before { content: "|"; padding: 0 10px; font-weight: inherit; }
 .taxon-head .crumbs__home { margin: -2px 0; }
 .taxon-head .crumbs__home .icon { width: 16px; height: 16px; }

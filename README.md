@@ -224,7 +224,7 @@ How it behaves:
 A build of `20260508_bb_taxon_page_template.xd`: the Web 1920, iPad Pro and iPhone 14 Pro Max artboards, filled with the Alternative Clothing taxon from the live site. On every page, the header's Clothing link, "Shop All Clothing" and the two clothing "View All" links open it.
 
 From top to bottom:
-- Breadcrumbs, the taxon title and its short description. The breadcrumbs use the product page's style: left aligned, 14px, with `|` dividers, on one line that scrolls sideways on phones.
+- Breadcrumbs, the taxon title and its short description. The breadcrumbs use the product page's style (14px, with `|` dividers, on one line that scrolls sideways on phones) but stay centred like the title.
 - The sub-taxon buttons. They sit inside the page column, lined up with the product grid. (The XD runs them off the right of the screen; they were brought in so there is room to scroll on wide screens.) They scroll sideways at every width: swipe, trackpad, or drag with the mouse. They don't scroll on their own.
 - A product count, then Sort By, View 24 and Filters. Phones hide View, as in the iPhone artboards.
 - Applied filters as chips with a Reset chip (Web 1920 – 5).
@@ -238,7 +238,7 @@ From top to bottom:
 The Filters button opens a 400px drawer from the right (Web 1920 – 2/3/4). It has one accordion per live filter group (Brand, Product Type, Clothing Size, Colour, Main Style, Band, Range, Bottoms Size, Dress Size), with the live options and counts. Ticked values show as chips at the top of the drawer. Filters apply when you press See Results or close the drawer. The page URL keeps the live site's parameters (`brand[brand][]=50`, `order_by_sort=price-asc`, `limit=48`), so a filtered or sorted view can be shared or reloaded.
 
 Changes from the XD:
-- The breadcrumb reads Home | Alternative Clothing, styled like the product page's breadcrumb instead of the XD's centred `>` style. The XD had placeholder text ("Alternative Clothing › Coats & Jackets").
+- The breadcrumb reads Home | Alternative Clothing, styled like the product page's breadcrumb (`|` dividers, 14px) instead of the XD's `>` style, and still centred. The XD had placeholder text ("Alternative Clothing › Coats & Jackets").
 - The description and SEO copy are the live taxon's own text instead of lorem ipsum and the store/piercing text. It's trimmed a little, and the live "We're been" typo is fixed.
 - The product count is the live one (386). The XD showed both 379 and 418.
 - Sort By and View open menus with the live options. The chosen sort shows on the button.
