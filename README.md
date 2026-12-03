@@ -23,7 +23,10 @@ The design source files (XD, PSDs) aren't in this repository, only the finished 
 | `sale-email.html` | The Sale email (selected clothing and accessories, plus the 2 for £65 band hoodies offer) in the new site style: a 600px table-based email with inline styles, so it can be pasted into Keap. Header image in `images/email/`. In this copy the Blue Banana logo links to the project homepage; the copy that gets sent should link to bluebanana.com. `noindex`. Linked from Key Pages as "Sale Email", under New Order Leaflet. Hand-off notes for sending are in the comment at the top of the file |
 | `product.html` | Product page for a piercing product: gallery, sizes, Add to Cart with an "Added to Cart" panel, pop-ups, accordions, reviews, range block |
 | `css/styles.css` | All styles. Brand colours from the XD document library are variables at the top |
+| `checkout.html` | Checkout: one page (after the Disturbia checkout) with express buttons, contact, delivery address, delivery method, payment, billing address and the order confirmation (see [Checkout page](#checkout-page-checkouthtml)) |
 | `css/cart.css` | Cart page styles, built on the tokens and components in `styles.css` |
+| `css/checkout.css` | Checkout styles. The page also loads `cart.css` for the order summary, discount drawers, express buttons and notice |
+| `js/checkout.js` | Checkout: address finder, delivery methods and dates, checks, payment options, discount code, order summary toggle, phone lines status, confirmation |
 | `css/taxon.css` | Taxon page styles, built on the tokens and components in `styles.css` |
 | `css/gallery.css` | Style Gallery styles, built on the tokens and components in `styles.css` |
 | `css/product.css` | Product page styles. The page also loads `taxon.css` for the Customer Reviews, Related Posts, Instagram and SEO blocks |
@@ -75,7 +78,7 @@ The yellow Loyalty button has gone from the header (as asked in the Word documen
 
 ## Key Pages menu (preview only)
 
-"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with one list of the key page types: Homepage, New In, Category Page (Clothing), Product Page, Cart Page, Style Gallery, Inner Circle Landing Page, Inner Circle Till Display, Piercing Booking, New Order Leaflet and Sale Email. (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
+"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with one list of the key page types: Homepage, New In, Category Page (Clothing), Product Page, Cart Page, Checkout Page, Style Gallery, Inner Circle Landing Page, Inner Circle Till Display, Piercing Booking, New Order Leaflet and Sale Email. (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
 
 On phones it's an accordion in the burger menu. `loyalty/index.html` has no shop menu, so it has a small Key Pages dropdown in its header instead. Between 1180px and 1300px wide the category text drops to 11px so the extra item fits.
 
@@ -96,7 +99,7 @@ The colour variables it relies on (`--bb-paper` for backgrounds, `--bb-ink` for 
 
 ## Before this goes live
 
-1. **Cart drawer:** it runs on demo data (`DEMO_CART` / `DEMO_UPSELL` in `js/main.js`) and needs connecting to the basket API. "Checkout" points at `/en_GB/checkout/`, the Sylius default, so confirm that URL.
+1. **Cart drawer:** it runs on demo data (`DEMO_CART` / `DEMO_UPSELL` in `js/main.js`) and needs connecting to the basket API. "Checkout" (in the drawer and on the cart page) now opens the preview's `checkout.html`; on the live site point it at the real checkout URL (`/en_GB/checkout/` is the Sylius default).
 2. **Newsletter forms:** the homepage block, the Inner Circle page's "Unlock Member Exclusive Offers" block, the desktop In-Store panel's sign-up and the menu's "Stay In The Loop" sign-up all check the email address, then send people to `/en_GB/form/mailing-list-signup`. The menu form also needs its opt-in box ticked; it's sent as `marketing_consent`. Both need connecting to the real mailing-list service.
 3. **Piercing Studio Reviews:** the figures (4.96 average, 71,282 reviews, 18 studios) are copied from the XD. They appear in the mobile In-store menu and the desktop In-Store panel, so they need to come from the studios' review source. The block doesn't link anywhere yet. Point it at a reviews page if there is one.
 4. **Get Pierced links:** six of them have no page on the live site yet. They're marked `data-todo-url` in Get Pierced and point at the closest existing page for now:
@@ -109,7 +112,8 @@ The colour variables it relies on (`--bb-paper` for backgrounds, `--bb-ink` for 
 5. **Favicon:** it loads from the live CDN.
 6. **Search engines:** the preview has a `noindex` tag in `index.html` so it stays out of Google. Remove it when this goes into the live site.
 7. **Online Piercing Booking:** see [the booking hand-offs](#before-the-booking-goes-live).
-8. **Secret dark mode:** delete it. It's an easter egg we added for fun, not a feature (see [Secret dark mode](#secret-dark-mode-easter-egg-not-a-feature)).
+8. **Checkout:** see [the checkout hand-offs](#before-the-checkout-goes-live).
+9. **Secret dark mode:** delete it. It's an easter egg we added for fun, not a feature (see [Secret dark mode](#secret-dark-mode-easter-egg-not-a-feature)).
 
 ## Online Piercing Booking (`booking/`)
 
@@ -176,6 +180,44 @@ Changes from the live cart page:
 5. **Trustpilot:** the rating block is static (5,706 reviews, from the live page). Swap it for the Trustpilot widget.
 6. **Basket notice:** the Christmas delivery dates are example text in `cart.html`. Set the notice from the CMS, and leave it out when there's nothing to say.
 7. **Teasers:** the three offers are made-up examples in `cart.html`. Fill the list from the Teasers functionality, update the count, and leave the dropdown out when the cart hasn't missed any offers.
+
+## Checkout page (`checkout.html`)
+
+The live checkout is four steps on separate pages (Address, Shipping, Payment, Complete). This one puts everything on **one page**, after the Disturbia checkout, so people can see the whole thing at once and finish in one go. Everything the live steps do is still there, in the shop's colours, type and square corners.
+
+Layout:
+- **Desktop (1000px and wider):** the form on the left on white, the order summary on the right on the light grey `#f6f6f6`, which stays in view while you scroll (Disturbia's split).
+- **Phones and tablets:** one column. The order summary folds away under a "Show Order Summary" bar with the total, at the top. Subtotal, delivery and total are repeated right above the pay button.
+- **Header and footer:** a focused checkout header (Back to Cart, logo, Secure Checkout) and a slim footer with the help and policy links. There are no menus, so nothing pulls people away while they pay. The logo still goes to the homepage. There's no Key Pages menu on this page; use Back to Cart or the logo.
+
+From top to bottom:
+1. **Express Checkout:** Apple Pay, Google Pay and PayPal (the live Mollie "Card + Apple & Google Pay" option becomes the wallet buttons).
+2. **Contact:** email, a Sign In link, and an unticked opt-in for offers and Inner Circle news.
+3. **Delivery:** country, first and last name, address with the address finder built in (the live "Lookup Address"), apartment, company (folded away under "Add a company name"), town, county, postcode and phone. The county, postcode and their rules change with the country (State and ZIP code for the US, Eircode for Ireland).
+4. **Delivery Method:** shows once there's a valid postcode. Royal Mail 48 Tracked (£4.99), Royal Mail 24 Tracked (£5.99) and Royal Mail Special Next Day Delivery by 1pm (£19.99), with expected delivery dates worked out from today (2pm weekday dispatch cut-off; Saturday deliveries for the Tracked services). Royal Mail 48 goes free when the cart's non-footwear items reach £50, the rule from the cart page; otherwise a line says how much more to spend. The Christmas delivery notice from the cart page sits above the options.
+5. **Payment:** Card, PayPal or Klarna as tiles. Card shows the card fields; PayPal and Klarna say what happens next (Klarna shows the Pay in 3 amount). The PayPal delivery-country help from the cart page is under PayPal. Billing is the delivery address unless you untick it, which shows a billing address form (the live "Use different address for shipping?", turned round so delivery comes first).
+6. **Place order:** the Terms & Conditions tick box (required, as on the live page), then the pay button, which reads "Pay £xx.xx Securely", "Continue to PayPal" or "Continue to Klarna".
+
+The order summary has the items with their quantity, sale prices and the footwear note, the discount code and gift card drawers from the cart page, subtotal, sale savings, discount, delivery and the total with VAT. Under it is the live checkout's "Phone Lines Open" box: it shows whether the phone lines are open right now (Monday to Friday, 08:30 to 16:30, UK time), with the opening times folded away.
+
+How it behaves:
+- **Checking:** each field is checked when you leave it and again as you fix it. Place Order shows every problem at once, says how many there are, and moves to the first one.
+- **Confirmation:** after Place Order the page shows the order number, delivery address, delivery method and date, how it was paid, a Create An Account prompt and Continue Shopping. The header's Back to Cart becomes Continue Shopping.
+- **Cart:** the cart page saves the basket for this tab (`sessionStorage`, key `bb-cart`), so removing an item or adding a code there shows up in checkout. Opening checkout directly uses the same demo items as the cart page.
+- **Meeting demo:** "Fill In Demo Details" at the top fills in a demo customer (the Blue Banana head office address and the standard Visa test card). In the address finder, type `PL14` to see a match.
+- **Without JavaScript:** a notice says checkout needs JavaScript and gives the phone number for ordering by phone.
+
+### Before the checkout goes live
+
+1. **Payment:** no payment is taken; Place Order goes straight to the confirmation. The four card fields are stand-ins: replace them with the payment provider's hosted card fields (Opayo, formerly Sage Pay, or Mollie Components) so card numbers never touch our servers. Connect the PayPal and Klarna redirects and show the confirmation when people come back.
+2. **Express checkout:** the Apple Pay, Google Pay and PayPal buttons only show a message. Swap them for the SDK buttons, and only show Apple Pay where `ApplePaySession` exists and Google Pay where the Google Pay API says it's ready.
+3. **Delivery methods:** the UK methods and prices are from the live checkout (3 Dec 2026). The international method and its prices (£12.99 Europe, £16.99 rest of world) are made up for the demo. Take every method, price and date from the platform's shipping rules (`SHIPPING` in `js/checkout.js`). Dates don't know about bank holidays.
+4. **Address finder:** it only knows the Blue Banana head office (`DEMO_ADDRESSES`). Connect the UK address lookup the live checkout uses.
+5. **Tax:** the VAT line is a sixth of the total for every country. Take tax from the platform, especially for orders going outside the UK.
+6. **Sign In and accounts:** prefill the form for signed-in customers, and connect Create An Account on the confirmation to registration for guest orders.
+7. **Discount codes and gift cards:** the same demo rules as the cart page (`DEMO_CODES`; gift cards are always rejected).
+8. **Christmas notice:** example text, set from the CMS like the cart page's notice.
+9. **Remove the meeting demo:** the "Fill In Demo Details" strip (`co-demo` in `checkout.html`, `DEMO_DETAILS` in `js/checkout.js`, marked MEETING DEMO) and the `noindex` tag.
 
 ## Taxon page (`taxon.html`)
 

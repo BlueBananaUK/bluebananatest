@@ -337,6 +337,9 @@
     out.barSaving.hidden = saving <= 0;
     out.barSaving.textContent = `Saved ${gbp.format(saving)}`;
 
+    // Hand the basket to checkout.html (same tab only). Hand-off: the basket API replaces this.
+    try { sessionStorage.setItem('bb-cart', JSON.stringify({ items: cart, discount })); } catch (e) { /* storage blocked */ }
+
     out.bagCount.textContent = String(count);
     out.bagCount.hidden = count === 0;
     out.bag.setAttribute('aria-label', count ? `Cart, ${plural(count, 'item')}` : 'Cart, empty');

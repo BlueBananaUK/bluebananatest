@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | Blue Banana</title>
+  <meta name="description" content="Check out securely at Blue Banana: delivery, payment and your order on one page.">
+  <meta name="theme-color" content="#1d1c1b">
+  <!-- Preview copy: keeps search engines from indexing it. Remove when this goes into the live site. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="https://cdn.bluebanana.com/prod/build/shop/assets/images/bluebanana/favicon/favicon.f28c8ea2.ico">
+  <link rel="apple-touch-icon" href="https://cdn.bluebanana.com/prod/build/shop/assets/images/bluebanana/favicon/apple-touch-icon.adec6893.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@800&amp;family=Montserrat:wght@400;500;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script src="js/checkout.js" defer></script>
+</head>
+<body class="checkout-body">
+
+<!-- Icon sprite. Search, user, bag and star glyphs:
+     Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com
+     License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc. -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="64 64 512 512"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z"/></symbol>
+  <symbol id="i-bag" viewBox="96 32 448 512"><path d="M256 144C256 108.7 284.7 80 320 80C355.3 80 384 108.7 384 144L384 192L256 192L256 144zM208 192L144 192C117.5 192 96 213.5 96 240L96 448C96 501 139 544 192 544L448 544C501 544 544 501 544 448L544 240C544 213.5 522.5 192 496 192L432 192L432 144C432 82.1 381.9 32 320 32C258.1 32 208 82.1 208 144L208 192zM232 240C245.3 240 256 250.7 256 264C256 277.3 245.3 288 232 288C218.7 288 208 277.3 208 264C208 250.7 218.7 240 232 240zM384 264C384 250.7 394.7 240 408 240C421.3 240 432 250.7 432 264C432 277.3 421.3 288 408 288C394.7 288 384 277.3 384 264z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M8.5 4.5 16 12l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 5.5h12v10H2zM14 9h4.2l3.3 3.6v2.9H14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="17.5" r="2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="17.5" r="2" fill="#fff" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h8.5L21 12.5 12.5 21 3 11.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="7.6" cy="7.6" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M3.5 8.5h17v4h-17zM5 12.5h14V21H5zM12 8.5V21M12 8.5C10 4 6.5 4 6.5 6.3S10 8.5 12 8.5zM12 8.5c2-4.5 5.5-4.5 5.5-2.2S14 8.5 12 8.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M8 4 4 8l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 8H14a6 6 0 0 1 0 12H8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <!-- Checkout icons -->
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 9.5h19" stroke="currentColor" stroke-width="2.6"/><path d="M6 15h4" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3A2.1 2.1 0 0 1 18.3 20 15.8 15.8 0 0 1 4 5.7 2.1 2.1 0 0 1 6.6 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.8" r="2.3" fill="currentColor"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============================== CHECKOUT HEADER ==============================
+     A focused header with no menus, so nothing pulls people away from paying
+     (the same idea as the Disturbia checkout). The logo still goes home. -->
+<header class="co-header">
+  <div class="co-header__bar">
+    <a class="co-header__back" href="cart.html">
+      <svg class="icon icon--back" aria-hidden="true"><use href="#i-chevron"></use></svg>
+      <span class="co-header__back-label">Back to Cart</span>
+      <span class="sr-only co-header__back-sr">Back to cart</span>
+    </a>
+    <a class="site-logo co-header__logo" href="index.html">
+      <img src="images/brand/blue-banana-logo.png" width="327" height="27" alt="Blue Banana">
+    </a>
+    <p class="co-header__secure">
+      <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+      <span>Secure Checkout</span>
+    </p>
+  </div>
+</header>
+
+<noscript>
+  <p class="co-noscript">Checkout needs JavaScript to work out delivery and take payment. Please turn it on, or call us on <a href="tel:+441579341907">+44 (0)1579 341907</a> (Monday to Friday, 08:30 to 16:30) to order by phone.</p>
+</noscript>
+
+<!-- ============================== MAIN ============================== -->
+<main id="main" class="co" data-checkout>
+
+  <!-- Phones and tablets: the order summary folds away under this bar (Disturbia style) -->
+  <button class="co-summary-toggle" type="button" aria-expanded="false" aria-controls="co-summary" data-summary-toggle>
+    <span class="co-summary-toggle__label">
+      <svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg>
+      <span data-summary-toggle-text>Show Order Summary</span>
+      <svg class="icon co-summary-toggle__chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+    </span>
+    <strong class="co-summary-toggle__total" data-out-total-mini>£0.00</strong>
+  </button>
+
+  <div class="co-layout">
+
+    <!-- ============ LEFT: the one-page form ============ -->
+    <div class="co-main">
+      <div class="co-main__inner">
+
+        <h1 class="sr-only" data-co-title>Checkout</h1>
+
+        <form class="co-form" id="checkout-form" novalidate data-checkout-form>
+
+          <!-- MEETING DEMO: fills the form with demo details. Remove before go-live (see README). -->
+          <p class="co-demo">
+            <span>Preview only:</span>
+            <button class="text-link" type="button" data-demo-fill>Fill In Demo Details</button>
+          </p>
+
+          <!-- ---------- Express checkout ----------
+               Hand-off: replace with the Apple Pay, Google Pay and PayPal SDK buttons.
+               Show Apple Pay only where ApplePaySession exists and Google Pay only where
+               the Google Pay API says it's ready. The wallet supplies the address. -->
+          <section class="co-express" aria-labelledby="express-title">
+            <h2 class="co-express__title" id="express-title">Express Checkout</h2>
+            <div class="co-express__btns">
+              <button class="express__btn express__btn--apple" type="button" data-express="Apple Pay">
+                <span class="apple-mark">Apple&nbsp;Pay</span>
+              </button>
+              <button class="express__btn express__btn--gpay" type="button" data-express="Google Pay">
+                <span class="gpay-mark" aria-hidden="true"><b>G</b> Pay</span>
+                <span class="sr-only">Google Pay</span>
+              </button>
+              <button class="express__btn express__btn--paypal" type="button" data-express="PayPal">
+                <span class="paypal-mark" aria-hidden="true"><b>Pay</b><b>Pal</b></span>
+                <span class="sr-only">PayPal</span>
+              </button>
+            </div>
+            <p class="co-express__msg" role="status" aria-live="polite" data-express-msg></p>
+            <p class="summary__or"><span>Or check out below</span></p>
+          </section>
+
+          <!-- ---------- 1. Contact ---------- -->
+          <section class="co-section" aria-labelledby="contact-title">
+            <div class="co-section__head">
+              <h2 class="co-section__title" id="contact-title">Contact</h2>
+              <a class="text-link co-section__aside" href="https://www.bluebanana.com/en_GB/login">Sign In</a>
+            </div>
+            <div class="co-fields">
+              <div class="co-field">
+                <input class="co-input" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder=" " required aria-describedby="email-hint email-error">
+                <label for="email">Email address</label>
+                <p class="co-hint" id="email-hint">We’ll send your order confirmation and tracking here.</p>
+                <p class="co-error" id="email-error" hidden></p>
+              </div>
+              <label class="co-check">
+                <input type="checkbox" name="marketing_consent" value="1">
+                <span>Email me new arrivals, offers and Inner Circle news. Unsubscribe any time.</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- ---------- 2. Delivery address ---------- -->
+          <section class="co-section" aria-labelledby="delivery-title">
+            <div class="co-section__head">
+              <h2 class="co-section__title" id="delivery-title">Delivery</h2>
+            </div>
+            <div class="co-fields" data-address="delivery">
+              <div class="co-field co-field--select">
+                <select class="co-input" id="country" name="country" autocomplete="country" data-country required>
+                  <option value="GB" selected>United Kingdom</option>
+                  <option value="IE">Ireland</option>
+                  <option value="FR">France</option>
+                  <option value="DE">Germany</option>
+                  <option value="IT">Italy</option>
+                  <option value="ES">Spain</option>
+                  <option value="NL">Netherlands</option>
+                  <option value="US">United States</option>
+                  <option value="CA">Canada</option>
+                  <option value="AU">Australia</option>
+                </select>
+                <label for="country">Country / Region</label>
+              </div>
+
+              <div class="co-grid2">
+                <div class="co-field">
+                  <input class="co-input" id="first-name" name="first_name" type="text" autocomplete="given-name" placeholder=" " required aria-describedby="first-name-error">
+                  <label for="first-name">First name</label>
+                  <p class="co-error" id="first-name-error" hidden></p>
+                </div>
+                <div class="co-field">
+                  <input class="co-input" id="last-name" name="last_name" type="text" autocomplete="family-name" placeholder=" " required aria-describedby="last-name-error">
+                  <label for="last-name">Last name</label>
+                  <p class="co-error" id="last-name-error" hidden></p>
+                </div>
+              </div>
+
+              <!-- Address line 1 doubles as the address finder (the live site's "Lookup Address").
+                   Hand-off: connect the UK address lookup the live checkout uses (DEMO_ADDRESSES in checkout.js). -->
+              <div class="co-field co-field--lookup" data-lookup>
+                <input class="co-input" id="address1" name="address1" type="text" autocomplete="address-line1" placeholder=" " required
+                       role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="address-results" aria-describedby="address1-hint address1-error" data-lookup-input>
+                <label for="address1">Address</label>
+                <svg class="icon co-field__icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                <ul class="co-lookup" id="address-results" role="listbox" aria-label="Matching addresses" hidden data-lookup-list></ul>
+                <p class="co-hint" id="address1-hint">Start typing your postcode or street to find your address.</p>
+                <p class="co-error" id="address1-error" hidden></p>
+              </div>
+
+              <div class="co-field">
+                <input class="co-input" id="address2" name="address2" type="text" autocomplete="address-line2" placeholder=" ">
+                <label for="address2">Apartment, unit, building (optional)</label>
+              </div>
+
+              <!-- Company: on the live checkout, folded away here because few people need it -->
+              <details class="co-more" data-company>
+                <summary>Add a company name</summary>
+                <div class="co-field">
+                  <input class="co-input" id="company" name="company" type="text" autocomplete="organization" placeholder=" ">
+                  <label for="company">Company (optional)</label>
+                </div>
+              </details>
+
+              <div class="co-grid3">
+                <div class="co-field">
+                  <input class="co-input" id="city" name="city" type="text" autocomplete="address-level2" placeholder=" " required aria-describedby="city-error">
+                  <label for="city">Town / City</label>
+                  <p class="co-error" id="city-error" hidden></p>
+                </div>
+                <div class="co-field">
+                  <input class="co-input" id="county" name="county" type="text" autocomplete="address-level1" placeholder=" " aria-describedby="county-error" data-county>
+                  <label for="county" data-county-label>County (optional)</label>
+                  <p class="co-error" id="county-error" hidden></p>
+                </div>
+                <div class="co-field">
+                  <input class="co-input co-input--upper" id="postcode" name="postcode" type="text" autocomplete="postal-code" placeholder=" " required aria-describedby="postcode-error" data-postcode>
+                  <label for="postcode" data-postcode-label>Postcode</label>
+                  <p class="co-error" id="postcode-error" hidden></p>
+                </div>
+              </div>
+
+              <div class="co-field">
+                <input class="co-input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required aria-describedby="phone-hint phone-error">
+                <label for="phone">Phone number</label>
+                <p class="co-hint" id="phone-hint">In case the courier needs to reach you about your delivery.</p>
+                <p class="co-error" id="phone-error" hidden></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ---------- 3. Delivery method ----------
+               Hand-off: methods, prices and dates should come from the platform's shipping
+               rules (see SHIPPING in checkout.js). -->
+          <section class="co-section" aria-labelledby="method-title">
+            <div class="co-section__head">
+              <h2 class="co-section__title" id="method-title">Delivery Method</h2>
+            </div>
+
+            <!-- Hand-off: set from the CMS, the same as the cart page's basket notice. -->
+            <div class="cart-notice co-notice" role="note">
+              <svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg>
+              <p><strong>Christmas delivery:</strong> order by <strong>Thursday 17 December</strong> for standard UK delivery before Christmas, or by 2pm on <strong>Tuesday 22 December</strong> with Next Day Delivery.</p>
+            </div>
+
+            <p class="co-placeholder" data-methods-empty>Enter your delivery address to see delivery options and dates.</p>
+            <fieldset class="co-options" data-methods hidden>
+              <legend class="sr-only">Choose a delivery method</legend>
+              <div data-methods-list></div>
+            </fieldset>
+            <p class="co-free-note" data-free-note hidden></p>
+            <p class="co-error" id="method-error" hidden></p>
+          </section>
+
+          <!-- ---------- 4. Payment ---------- -->
+          <section class="co-section" aria-labelledby="payment-title">
+            <div class="co-section__head">
+              <h2 class="co-section__title" id="payment-title">Payment</h2>
+            </div>
+            <p class="co-section__sub">
+              <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+              All transactions are secure and encrypted.
+            </p>
+
+            <fieldset class="co-pay" data-pay>
+              <legend class="sr-only">Choose how to pay</legend>
+              <div class="co-pay__tiles">
+                <label class="co-pay__tile">
+                  <input type="radio" name="payment" value="card" checked data-pay-option>
+                  <span class="co-pay__body">
+                    <svg class="icon co-pay__icon" aria-hidden="true"><use href="#i-card"></use></svg>
+                    <span class="co-pay__name">Card</span>
+                  </span>
+                </label>
+                <label class="co-pay__tile">
+                  <input type="radio" name="payment" value="paypal" data-pay-option>
+                  <span class="co-pay__body">
+                    <span class="co-pay__logo co-pay__logo--paypal" aria-hidden="true"><b>P</b></span>
+                    <span class="co-pay__name">PayPal</span>
+                  </span>
+                </label>
+                <label class="co-pay__tile">
+                  <input type="radio" name="payment" value="klarna" data-pay-option>
+                  <span class="co-pay__body">
+                    <span class="co-pay__logo co-pay__logo--klarna" aria-hidden="true">Klarna.</span>
+                    <span class="co-pay__name">Pay with Klarna</span>
+                  </span>
+                </label>
+              </div>
+
+              <!-- Card. Hand-off: these four fields are stand-ins. Replace them with the payment
+                   provider's hosted card fields (Opayo, formerly Sage Pay, or Mollie Components)
+                   so card numbers never touch our servers. -->
+              <div class="co-pay__panel" data-pay-panel="card">
+                <p class="co-cards" aria-label="Accepted cards: Visa, Mastercard, Maestro and American Express">
+                  <span class="co-cards__badge co-cards__badge--visa" aria-hidden="true">VISA</span>
+                  <span class="co-cards__badge co-cards__badge--mc" aria-hidden="true"><i></i><i></i></span>
+                  <span class="co-cards__badge co-cards__badge--maestro" aria-hidden="true"><i></i><i></i></span>
+                  <span class="co-cards__badge co-cards__badge--amex" aria-hidden="true">AMEX</span>
+                </p>
+                <div class="co-fields">
+                  <div class="co-field">
+                    <input class="co-input co-input--mono" id="card-number" name="card_number" type="text" inputmode="numeric" autocomplete="cc-number" placeholder=" " maxlength="23" aria-describedby="card-number-error" data-card-number>
+                    <label for="card-number">Card number</label>
+                    <svg class="icon co-field__icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                    <p class="co-error" id="card-number-error" hidden></p>
+                  </div>
+                  <div class="co-grid2">
+                    <div class="co-field">
+                      <input class="co-input co-input--mono" id="card-expiry" name="card_expiry" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder=" " maxlength="7" aria-describedby="card-expiry-error" data-card-expiry>
+                      <label for="card-expiry">Expiry date (MM / YY)</label>
+                      <p class="co-error" id="card-expiry-error" hidden></p>
+                    </div>
+                    <div class="co-field">
+                      <input class="co-input co-input--mono" id="card-cvc" name="card_cvc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder=" " maxlength="4" aria-describedby="card-cvc-hint card-cvc-error" data-card-cvc>
+                      <label for="card-cvc">Security code</label>
+                      <p class="co-hint" id="card-cvc-hint">The last 3 digits on the back (4 on the front for Amex).</p>
+                      <p class="co-error" id="card-cvc-error" hidden></p>
+                    </div>
+                  </div>
+                  <div class="co-field">
+                    <input class="co-input" id="card-name" name="card_name" type="text" autocomplete="cc-name" placeholder=" " aria-describedby="card-name-error" data-card-name>
+                    <label for="card-name">Name on card</label>
+                    <p class="co-error" id="card-name-error" hidden></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="co-pay__panel" data-pay-panel="paypal" hidden>
+                <p>After you press <strong>Continue to PayPal</strong> you’ll sign in to PayPal to pay, then come back here to see your order confirmation.</p>
+                <details class="summary__help">
+                  <summary>PayPal says it can't deliver to my country</summary>
+                  <p>Update your PayPal address so every field is filled in. Older saved PayPal addresses can be missing details such as the country, which causes this message. Once your address is updated you can carry on with your order.</p>
+                </details>
+              </div>
+
+              <div class="co-pay__panel" data-pay-panel="klarna" hidden>
+                <p>Pay in 3 interest-free payments of <strong data-klarna-split>£0.00</strong>. After you press <strong>Continue to Klarna</strong> you’ll finish on Klarna, then come back here.</p>
+                <p class="co-small">18+, UK residents only. Klarna may run a credit check. Missed payments may affect your ability to use Klarna. <a class="text-link" href="https://www.klarna.com/uk/terms-and-conditions/" target="_blank" rel="noopener">Klarna terms</a></p>
+              </div>
+            </fieldset>
+
+            <!-- Billing address: the same as delivery unless unticked -->
+            <label class="co-check co-check--billing">
+              <input type="checkbox" name="billing_same" value="1" checked data-billing-same>
+              <span>Use my delivery address as my billing address</span>
+            </label>
+
+            <div class="co-billing" data-billing hidden>
+              <h3 class="co-billing__title">Billing Address</h3>
+              <div class="co-fields" data-address="billing">
+                <div class="co-field co-field--select">
+                  <select class="co-input" id="b-country" name="b_country" autocomplete="billing country">
+                    <option value="GB" selected>United Kingdom</option>
+                    <option value="IE">Ireland</option>
+                    <option value="FR">France</option>
+                    <option value="DE">Germany</option>
+                    <option value="IT">Italy</option>
+                    <option value="ES">Spain</option>
+                    <option value="NL">Netherlands</option>
+                    <option value="US">United States</option>
+                    <option value="CA">Canada</option>
+                    <option value="AU">Australia</option>
+                  </select>
+                  <label for="b-country">Country / Region</label>
+                </div>
+                <div class="co-grid2">
+                  <div class="co-field">
+                    <input class="co-input" id="b-first-name" name="b_first_name" type="text" autocomplete="billing given-name" placeholder=" " data-billing-required aria-describedby="b-first-name-error">
+                    <label for="b-first-name">First name</label>
+                    <p class="co-error" id="b-first-name-error" hidden></p>
+                  </div>
+                  <div class="co-field">
+                    <input class="co-input" id="b-last-name" name="b_last_name" type="text" autocomplete="billing family-name" placeholder=" " data-billing-required aria-describedby="b-last-name-error">
+                    <label for="b-last-name">Last name</label>
+                    <p class="co-error" id="b-last-name-error" hidden></p>
+                  </div>
+                </div>
+                <div class="co-field">
+                  <input class="co-input" id="b-address1" name="b_address1" type="text" autocomplete="billing address-line1" placeholder=" " data-billing-required aria-describedby="b-address1-error">
+                  <label for="b-address1">Address</label>
+                  <p class="co-error" id="b-address1-error" hidden></p>
+                </div>
+                <div class="co-field">
+                  <input class="co-input" id="b-address2" name="b_address2" type="text" autocomplete="billing address-line2" placeholder=" ">
+                  <label for="b-address2">Apartment, unit, building (optional)</label>
+                </div>
+                <div class="co-grid2">
+                  <div class="co-field">
+                    <input class="co-input" id="b-city" name="b_city" type="text" autocomplete="billing address-level2" placeholder=" " data-billing-required aria-describedby="b-city-error">
+                    <label for="b-city">Town / City</label>
+                    <p class="co-error" id="b-city-error" hidden></p>
+                  </div>
+                  <div class="co-field">
+                    <input class="co-input co-input--upper" id="b-postcode" name="b_postcode" type="text" autocomplete="billing postal-code" placeholder=" " data-billing-required aria-describedby="b-postcode-error">
+                    <label for="b-postcode">Postcode</label>
+                    <p class="co-error" id="b-postcode-error" hidden></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ---------- 5. Place order ---------- -->
+          <section class="co-section co-section--place" aria-labelledby="place-title">
+            <h2 class="sr-only" id="place-title">Place your order</h2>
+
+            <!-- Phones and tablets: the totals again, right above the button -->
+            <dl class="co-review" aria-label="Order total">
+              <div><dt>Subtotal</dt><dd data-out-subtotal-2>£0.00</dd></div>
+              <div><dt>Delivery</dt><dd data-out-delivery-2>—</dd></div>
+              <div class="co-review__total"><dt>Total</dt><dd data-out-total-2>£0.00</dd></div>
+            </dl>
+
+            <label class="co-check co-check--terms" data-terms>
+              <input type="checkbox" name="terms" value="1" required aria-describedby="terms-error" data-terms-input>
+              <span>I accept Blue Banana’s <a class="text-link" href="https://www.bluebanana.com/en_GB/terms-and-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a> and have read the <a class="text-link" href="https://www.bluebanana.com/en_GB/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+            </label>
+            <p class="co-error" id="terms-error" hidden></p>
+
+            <p class="co-form-msg" role="alert" data-form-msg hidden></p>
+
+            <button class="btn btn--dark btn--block co-place" type="submit" data-place>
+              <svg class="icon icon--lock" aria-hidden="true"><use href="#i-lock"></use></svg>
+              <span data-place-label>Pay Securely</span>
+            </button>
+
+            <a class="text-link co-return" href="cart.html">
+              <svg class="icon icon--back" aria-hidden="true"><use href="#i-chevron"></use></svg>
+              Return to Cart
+            </a>
+          </section>
+        </form>
+
+        <!-- ============ Order confirmation (shown after Place Order) ============ -->
+        <section class="co-done" tabindex="-1" aria-labelledby="done-title" hidden data-done>
+          <div class="co-done__head">
+            <span class="co-done__tick" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+            <div>
+              <p class="co-done__order">Order <strong data-done-number></strong></p>
+              <h2 class="section-title co-done__title" id="done-title">Thank You<span data-done-name></span>!</h2>
+            </div>
+          </div>
+          <div class="co-done__box">
+            <h3>Your order is confirmed</h3>
+            <p>We’ve emailed a confirmation to <strong data-done-email></strong>. We’ll send tracking details as soon as it’s on its way.</p>
+          </div>
+          <dl class="co-done__details">
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Delivering to</dt>
+              <dd data-done-address></dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg> Delivery</dt>
+              <dd data-done-method></dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-card"></use></svg> Paid with</dt>
+              <dd data-done-payment></dd>
+            </div>
+          </dl>
+          <div class="co-done__account">
+            <h3>Save your details for next time</h3>
+            <p>Create an account to track this order, check out faster and collect Inner Circle points.</p>
+            <a class="btn btn--light btn--wide" href="https://www.bluebanana.com/en_GB/register">Create An Account</a>
+          </div>
+          <div class="co-done__actions">
+            <a class="btn btn--dark btn--wide" href="index.html">Continue Shopping</a>
+            <a class="text-link" href="https://www.bluebanana.com/en_GB/tracking">Track My Order</a>
+          </div>
+        </section>
+
+        <!-- Empty cart -->
+        <section class="cart-empty-state co-empty" hidden data-co-empty>
+          <svg class="cart-empty-state__icon" aria-hidden="true"><use href="#i-bag"></use></svg>
+          <h2 class="cart-empty-state__title">Your cart is empty</h2>
+          <p>Add something to your cart to check out.</p>
+          <div class="cart-empty-state__actions">
+            <a class="btn btn--dark btn--wide" href="new-in.html">Shop New In</a>
+            <a class="btn btn--light btn--wide" href="cart.html">Back to Cart</a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ============ RIGHT: order summary ============ -->
+    <aside class="co-side" id="co-summary" aria-labelledby="co-summary-title" data-summary>
+      <div class="co-side__inner">
+        <h2 class="summary__title co-side__title" id="co-summary-title">Order Summary <span class="summary__muted" data-out-count></span></h2>
+
+        <ul class="co-items" data-items></ul>
+
+        <!-- Hand-off: point these at the platform's promotion-coupon and gift-card endpoints. -->
+        <details class="summary__drawer" data-code-panel>
+          <summary>
+            <svg class="icon icon--tag" aria-hidden="true"><use href="#i-tag"></use></svg>
+            Add a discount code
+            <svg class="icon summary__chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </summary>
+          <form class="code-form" novalidate data-code-form>
+            <label class="sr-only" for="discount-code">Discount code</label>
+            <input class="code-form__input" id="discount-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter your code">
+            <button class="btn btn--dark code-form__btn" type="submit">Apply</button>
+            <p class="code-form__msg" role="status" aria-live="polite" data-code-msg></p>
+          </form>
+        </details>
+        <details class="summary__drawer" data-gift-panel>
+          <summary>
+            <svg class="icon icon--gift" aria-hidden="true"><use href="#i-gift"></use></svg>
+            Add a gift card
+            <svg class="icon summary__chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </summary>
+          <form class="code-form" novalidate data-gift-form>
+            <label class="sr-only" for="gift-card">Gift card code</label>
+            <input class="code-form__input" id="gift-card" name="giftcard" type="text" autocomplete="off" spellcheck="false" placeholder="Enter gift card code">
+            <button class="btn btn--dark code-form__btn" type="submit">Apply</button>
+            <p class="code-form__msg" role="status" aria-live="polite" data-gift-msg></p>
+          </form>
+        </details>
+
+        <dl class="summary__rows">
+          <div class="summary__row">
+            <dt>Subtotal</dt>
+            <dd data-out-subtotal>£0.00</dd>
+          </div>
+          <div class="summary__row summary__row--saving" data-out-saving-row hidden>
+            <dt>Sale savings</dt>
+            <dd data-out-saving>£0.00</dd>
+          </div>
+          <div class="summary__row summary__row--saving" data-out-discount-row hidden>
+            <dt>
+              Discount <span class="summary__code" data-out-code></span>
+              <button class="text-link text-link--muted summary__remove-code" type="button" data-code-remove>Remove<span class="sr-only"> discount code</span></button>
+            </dt>
+            <dd data-out-discount>£0.00</dd>
+          </div>
+          <div class="summary__row">
+            <dt>Delivery <span class="summary__muted co-side__method" data-out-method></span></dt>
+            <dd data-out-delivery>Enter address</dd>
+          </div>
+        </dl>
+        <div class="summary__total">
+          <span>Total</span>
+          <span><span class="co-side__currency">GBP</span> <span data-out-total>£0.00</span></span>
+        </div>
+        <p class="summary__vat">Including <span data-out-vat>£0.00</span> VAT</p>
+
+        <!-- The live checkout's "Phone Lines Open" box, with today's status worked out from the opening times -->
+        <div class="co-help">
+          <p class="co-help__status" data-phone-status>
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+            <span data-phone-status-text>Need Help?</span>
+          </p>
+          <p class="co-help__text">Call us on <a class="text-link" href="tel:+441579341907">+44 (0)1579 341907</a> or <a class="text-link" href="https://www.bluebanana.com/en_GB/contact-forms/contact-us">open a support ticket</a>.</p>
+          <details class="co-help__hours">
+            <summary>Opening Times</summary>
+            <dl>
+              <div><dt>Monday to Friday</dt><dd>08:30 – 16:30</dd></div>
+              <div><dt>Saturday and Sunday</dt><dd>Closed</dd></div>
+            </dl>
+          </details>
+        </div>
+
+        <ul class="assurances co-side__assurances">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg>
+            <span><strong>Free UK delivery over £50</strong> Standard delivery, excludes footwear</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-return"></use></svg>
+            <span><strong>Easy returns</strong> <a class="text-link" href="https://www.bluebanana.com/en_GB/returning-items-to-blue-banana">Returns information</a></span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<p class="sr-only" role="status" aria-live="polite" data-announce></p>
+
+<!-- ============================== CHECKOUT FOOTER ============================== -->
+<footer class="co-footer">
+  <ul class="co-footer__links">
+    <li><a href="https://www.bluebanana.com/en_GB/delivery-information">Delivery Information</a></li>
+    <li><a href="https://www.bluebanana.com/en_GB/returning-items-to-blue-banana">Returns Information</a></li>
+    <li><a href="https://www.bluebanana.com/en_GB/terms-and-conditions">Terms &amp; Conditions</a></li>
+    <li><a href="https://www.bluebanana.com/en_GB/privacy-policy">Privacy Policy</a></li>
+    <li><a href="https://www.bluebanana.com/en_GB/contact-forms/contact-us">Contact Us</a></li>
+  </ul>
+  <p class="co-footer__copy">&copy; 2026 - Blue Banana</p>
+</footer>
+
+</body>
+</html>
