@@ -31,8 +31,9 @@
   Hand-off before sending:
     - images/email/20261127_email_header_sale_564.jpg is a local file. Upload it to Keap and swap
       the src for the Keap URL (data-todo-url) before sending, or it won't show for anyone.
-    - Logo, social icons and the clothing photo are hot-linked from the GitHub Pages preview.
-      Upload them to Keap (or the live site) and swap the URLs.
+    - In this project copy the logo, social icons, clothing photo and header image use
+      relative paths (images/...), so they keep working wherever the project is hosted.
+      For the Keap copy, upload them to Keap (or the live site) and use full URLs.
     - The accessories photo is the Keap-hosted image from the Halloween email. It showed a
       different product on different loads (bat necklace, spider necklace, panda hat), so
       swap in a fixed sale-accessories image before sending.
@@ -100,7 +101,7 @@
     <tr>
       <td align="center" style="padding:24px 20px 20px; background:#ffffff;">
         <a href="index.html" style="display:inline-block;">
-          <img class="logo" src="https://finleyobrien99-maker.github.io/bluebananatest/images/brand/blue-banana-logo.png" width="260" height="21" alt="Blue Banana" style="width:260px; height:auto; display:block; color:#1d1c1b; font-family:'Karla',Arial,sans-serif; font-size:24px; font-weight:800;">
+          <img class="logo" src="images/brand/blue-banana-logo.png" width="260" height="21" alt="Blue Banana" style="width:260px; height:auto; display:block; color:#1d1c1b; font-family:'Karla',Arial,sans-serif; font-size:24px; font-weight:800;">
         </a>
       </td>
     </tr>
@@ -165,7 +166,7 @@
           <tr>
             <td class="stack stack-img" width="300" valign="top" style="width:300px; padding:0;">
               <a href="https://www.bluebanana.com/en_GB/section/sale" target="_blank" style="display:block;">
-                <img src="https://finleyobrien99-maker.github.io/bluebananatest/images/gallery/banned-pinstripe-ambrosia-840.jpg" width="300" height="300" alt="Pinstripe zip dress styled with a corset belt" style="width:300px; height:300px; display:block; background:#ffffff;">
+                <img src="images/gallery/banned-pinstripe-ambrosia-840.jpg" width="300" height="300" alt="Pinstripe zip dress styled with a corset belt" style="width:300px; height:300px; display:block; background:#ffffff;">
               </a>
             </td>
             <td class="stack stack-pad" width="300" valign="middle" style="width:300px; padding:24px 30px;">
@@ -293,12 +294,12 @@
         <!-- Social icons -->
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
           <tr>
-            <td style="padding:0 11px;"><a href="https://www.facebook.com/pages/Blue-Banana/55678746667" target="_blank"><img src="https://finleyobrien99-maker.github.io/bluebananatest/images/icons/facebook.png" width="10" height="18" alt="Facebook" style="width:10px; height:18px;"></a></td>
-            <td style="padding:0 11px;"><a href="https://twitter.com/BlueBananaUK" target="_blank"><img src="https://finleyobrien99-maker.github.io/bluebananatest/images/icons/x-twitter.png" width="20" height="18" alt="X" style="width:20px; height:18px;"></a></td>
-            <td style="padding:0 11px;"><a href="https://www.youtube.com/user/BlueBananaUK" target="_blank"><img src="https://finleyobrien99-maker.github.io/bluebananatest/images/icons/youtube.png" width="26" height="18" alt="YouTube" style="width:26px; height:18px;"></a></td>
-            <td style="padding:0 11px;"><a href="https://pinterest.com/BlueBananaUK/" target="_blank"><img src="https://finleyobrien99-maker.github.io/bluebananatest/images/icons/pinterest.png" width="14" height="18" alt="Pinterest" style="width:14px; height:18px;"></a></td>
-            <td style="padding:0 11px;"><a href="https://instagram.com/bluebananauk" target="_blank"><img src="https://finleyobrien99-maker.github.io/bluebananatest/images/icons/instagram.png" width="18" height="18" alt="Instagram" style="width:18px; height:18px;"></a></td>
-            <td style="padding:0 11px;"><a href="https://www.tiktok.com/@bluebananauk" target="_blank"><img src="https://finleyobrien99-maker.github.io/bluebananatest/images/icons/tiktok.png" width="16" height="18" alt="TikTok" style="width:16px; height:18px;"></a></td>
+            <td style="padding:0 11px;"><a href="https://www.facebook.com/pages/Blue-Banana/55678746667" target="_blank"><img src="images/icons/facebook.png" width="10" height="18" alt="Facebook" style="width:10px; height:18px;"></a></td>
+            <td style="padding:0 11px;"><a href="https://twitter.com/BlueBananaUK" target="_blank"><img src="images/icons/x-twitter.png" width="20" height="18" alt="X" style="width:20px; height:18px;"></a></td>
+            <td style="padding:0 11px;"><a href="https://www.youtube.com/user/BlueBananaUK" target="_blank"><img src="images/icons/youtube.png" width="26" height="18" alt="YouTube" style="width:26px; height:18px;"></a></td>
+            <td style="padding:0 11px;"><a href="https://pinterest.com/BlueBananaUK/" target="_blank"><img src="images/icons/pinterest.png" width="14" height="18" alt="Pinterest" style="width:14px; height:18px;"></a></td>
+            <td style="padding:0 11px;"><a href="https://instagram.com/bluebananauk" target="_blank"><img src="images/icons/instagram.png" width="18" height="18" alt="Instagram" style="width:18px; height:18px;"></a></td>
+            <td style="padding:0 11px;"><a href="https://www.tiktok.com/@bluebananauk" target="_blank"><img src="images/icons/tiktok.png" width="16" height="18" alt="TikTok" style="width:16px; height:18px;"></a></td>
           </tr>
         </table>
 
