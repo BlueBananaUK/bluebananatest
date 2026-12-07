@@ -197,14 +197,13 @@
   transform-origin: 0 0;
   transition: transform .15s var(--ease-out), line-height .15s var(--ease-out);
 }
+/* The small floated label sits 6px lower than Disturbia's, for more room under the top edge */
 .co-input:focus + label,
 .co-input:not(:placeholder-shown) + label,
 .co-field--select > label {
   line-height: 30px;
-  transform: translateY(-5px) scale(.8);
+  transform: translateY(1px) scale(.8);
 }
-/* Country / Region: the small label sits 6px lower, for more room under the top edge */
-.co-field.co-field--select > label { transform: translateY(1px) scale(.8); }
 .co-input::placeholder { color: transparent; }
 
 .co-field--select .co-input {
