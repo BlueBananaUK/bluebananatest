@@ -9,11 +9,12 @@
 .checkout-body { display: flex; flex-direction: column; min-height: 100vh; }
 
 /* ---------- Header: logo, Back to Cart, Secure Checkout. No menus. ---------- */
+/* The soft shadow the homepage header gets once you scroll (.site-header.is-stuck), shown all the time */
 .co-header {
   position: relative;
   z-index: 10;
-  border-bottom: 1px solid var(--bb-ink);
   background: var(--bb-paper);
+  box-shadow: 0 8px 18px -14px rgba(0, 0, 0, .45);
 }
 .co-header__bar {
   display: grid;
@@ -57,24 +58,37 @@
 }
 .co-noscript a { font-weight: 700; text-decoration: underline; }
 
-/* ---------- Layout: white form half, grey summary half (Disturbia) ---------- */
+/* ---------- Layout: white form side, grey summary side (Disturbia) ----------
+   The content sits in the same centred 1200px column as the header, so the form
+   lines up under Back to Cart and the summary under Secure Checkout. The grey
+   runs from the split out to the right edge of the window.
+   Columns: side margin | form 660 | summary 540 | side margin. */
 .co { flex: 1; }
 .co-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(var(--gutter), 1fr) minmax(0, 660px) minmax(0, 540px) minmax(var(--gutter), 1fr);
   min-height: 100%;
 }
-.co-main { padding: 34px 48px 64px var(--gutter); }
-.co-main__inner { max-width: 600px; margin-left: auto; }
+.co-main {
+  grid-column: 1 / 3;
+  display: grid;
+  grid-template-columns: subgrid;
+  padding: 34px 0 64px;
+}
+.co-main__inner { grid-column: 2; min-width: 0; padding-right: 60px; }
 .co-side {
-  border-left: 1px solid var(--bb-rule);
+  grid-column: 3 / 5;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
   background: var(--bb-block);
 }
 .co-side__inner {
   position: sticky;
   top: 0;
-  max-width: calc(440px + 48px + var(--gutter));
-  padding: 34px var(--gutter) 48px 48px;
+  grid-column: 1;
+  min-width: 0;
+  padding: 34px 0 48px 60px;
 }
 
 /* Phones and tablets: summary toggle bar (desktop never shows it) */
@@ -189,6 +203,8 @@
   line-height: 30px;
   transform: translateY(-5px) scale(.8);
 }
+/* Country / Region: the small label sits 6px lower, for more room under the top edge */
+.co-field.co-field--select > label { transform: translateY(1px) scale(.8); }
 .co-input::placeholder { color: transparent; }
 
 .co-field--select .co-input {
@@ -404,6 +420,7 @@
 }
 .co-pay__tile { position: relative; cursor: pointer; }
 .co-pay__tile input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+/* Unselected: light grey, no outline. Selected: the same grey with a thick ink outline. */
 .co-pay__body {
   display: flex;
   flex-direction: column;
@@ -413,14 +430,12 @@
   height: 100%;
   min-height: 78px;
   padding: 12px 14px;
-  border: 1px solid var(--bb-rule-strong);
-  background: var(--bb-paper);
-  transition: background-color .15s, border-color .15s;
+  background: var(--bb-block);
+  transition: background-color .15s, box-shadow .15s;
 }
-.co-pay__tile:hover .co-pay__body { border-color: #a9a9a9; }
+.co-pay__tile:hover .co-pay__body { background: #ededed; }
 .co-pay__tile input:checked + .co-pay__body {
-  border-color: var(--bb-ink);
-  box-shadow: inset 0 0 0 1px var(--bb-ink);
+  box-shadow: inset 0 0 0 2px var(--bb-ink);
   background: var(--bb-block);
 }
 .co-pay__tile input:focus-visible + .co-pay__body { outline: 2px solid var(--bb-blue); outline-offset: 2px; }
@@ -443,15 +458,12 @@
 }
 
 .co-pay__panel {
-  margin-top: -1px;
+  margin-top: 8px;
   padding: 18px;
-  border: 1px solid var(--bb-rule-strong);
-  border-top-color: transparent;
   background: var(--bb-block);
   font-size: 13px;
   line-height: 19px;
 }
-.co-pay__tiles + .co-pay__panel { margin-top: 8px; border-top-color: var(--bb-rule-strong); }
 .co-pay__panel[hidden] { display: none; }
 .co-pay__panel strong { font-weight: 800; }
 .co-pay__panel .summary__help { margin-top: 10px; }
@@ -533,8 +545,11 @@
   gap: 14px;
   padding: 10px 0;
 }
-.co-item__media { position: relative; width: 64px; height: 64px; border: 1px solid var(--bb-rule); background: #fff; }
+/* No outline; the shop's 10% grey wash over the white product shots, as on product cards */
+.co-item__media { position: relative; width: 64px; height: 64px; background: #fff; }
 .co-item__media img { width: 100%; height: 100%; object-fit: cover; }
+.co-item__media::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .1); }
+.co-item__qty { z-index: 1; }
 .co-item__qty {
   position: absolute;
   top: -8px;
@@ -566,7 +581,6 @@
 .co-help {
   margin-top: 22px;
   padding: 16px 18px;
-  border: 1px solid var(--bb-rule-strong);
   background: var(--bb-paper);
 }
 .co-help__status { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; }
@@ -631,8 +645,8 @@
 .co.is-empty .co-form,
 .co.is-empty .co-side,
 .co.is-empty .co-summary-toggle { display: none; }
-.co.is-empty .co-layout { grid-template-columns: minmax(0, 1fr); }
-.co.is-empty .co-main__inner { margin: 0 auto; }
+.co.is-empty .co-main { grid-column: 1 / -1; }
+.co.is-empty .co-main__inner { grid-column: 2 / 4; width: 100%; max-width: 600px; margin: 0 auto; padding-right: 0; }
 
 /* After the order is placed the summary can't be edited */
 .co.is-done .co-side .summary__drawer,
@@ -658,8 +672,11 @@
   .co-header__logo img { width: clamp(150px, 40vw, 220px); }
 
   .co-layout { grid-template-columns: minmax(0, 1fr); }
+  .co-main,
+  .co-side { display: block; grid-column: 1; }
   .co-main { padding: 22px 16px 48px; }
-  .co-main__inner { margin: 0 auto; }
+  .co-main__inner { max-width: 600px; margin: 0 auto; padding-right: 0; }
+  .co.is-empty .co-main__inner { max-width: 600px; }
 
   .co-summary-toggle {
     display: flex;
@@ -680,11 +697,8 @@
   .co-summary-toggle[aria-expanded="true"] .co-summary-toggle__chevron { transform: rotate(-90deg); }
   .co-summary-toggle__total { font-size: 17px; font-weight: 800; }
 
-  .co-side {
-    grid-row: 1;
-    border-left: 0;
-    border-bottom: 1px solid var(--bb-rule-strong);
-  }
+  /* No line between the grey summary and the white form here either */
+  .co-side { grid-row: 1; }
   .js .co-side:not(.is-open) { display: none; }
   .co-side__inner { position: static; max-width: 600px; margin: 0 auto; padding: 18px 16px 24px; }
   .co-side.is-open { animation: co-in .25s var(--ease-out); }

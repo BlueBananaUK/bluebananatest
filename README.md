@@ -186,7 +186,8 @@ Changes from the live cart page:
 The live checkout is four steps on separate pages (Address, Shipping, Payment, Complete). This one puts everything on **one page**, after the Disturbia checkout, so people can see the whole thing at once and finish in one go. Everything the live steps do is still there, in the shop's colours, type and square corners.
 
 Layout:
-- **Desktop (1000px and wider):** the form on the left on white, the order summary on the right on the light grey `#f6f6f6`, which stays in view while you scroll (Disturbia's split).
+- **Desktop (1000px and wider):** the form on the left on white, the order summary on the right on the light grey `#f6f6f6`, which stays in view while you scroll (Disturbia's split, with no dividing line). Both sit in the header's centred 1200px column, so the form lines up under Back to Cart and the summary under Secure Checkout.
+- **Look (from "Checkout Page Template Changes", Dec 2026):** the header has the homepage's scrolled-header shadow instead of a black line. Product thumbnails have no outline and the shop's 10% grey wash. The card details box and the Phone Lines box have no outline. Unselected payment options are light grey with no outline; the selected one has a thick ink outline. The small "Country / Region" label sits 6px lower than the other floating labels.
 - **Phones and tablets:** one column. The order summary folds away under a "Show Order Summary" bar with the total, at the top. Subtotal, delivery and total are repeated right above the pay button.
 - **Header and footer:** a focused checkout header (Back to Cart, logo, Secure Checkout) and a slim footer with the help and policy links. There are no menus, so nothing pulls people away while they pay. The logo still goes to the homepage. There's no Key Pages menu on this page; use Back to Cart or the logo.
 
