@@ -73,7 +73,7 @@ barcode to scan at the till, in that concept's colours.
 
 - £1 spent = 1 point; 100 points = £2
 - 50 bonus points on sign-up (added later in November 2026)
-- Welcome reward: 10% off or a free jewellery upgrade
+- Welcome reward: 10% off your first order
 - In-store only for now. Members join at the till and save a digital loyalty card to Apple Wallet
   or Google Wallet with Wallet Crew. They collect points on in-store purchases, spend them on later in-store
   purchases, and see their balance on their phone, not on the website. So the page has no online
@@ -116,7 +116,7 @@ the newest material in the loyalty scheme artwork folder:
 - 2 points per £1, in all 18 stores and online
 - 100 points = £2 off
 - 10% off all piercings, jewellery included
-- Free to join; welcome reward is 10% off the first order or a free jewellery upgrade
+- Free to join; welcome reward is 10% off your first order
 - No tiers, one account across till / app / web
 - Beyond points (from the 26 September deck): 24–48h early access to drops, aftercare check-ins
   at day 3 / 14 / 30 / 60, referral rewards for both people, points for reviews and tagged
