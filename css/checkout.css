@@ -98,8 +98,9 @@
 .co-demo {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 8px;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
   margin-bottom: 18px;
   padding: 8px 12px;
   border: 1px dashed var(--bb-rule-strong);
@@ -107,6 +108,24 @@
   font-size: 12px;
 }
 .co-demo .text-link { color: var(--bb-ink); font-weight: 700; }
+
+/* PREVIEW ONLY: One Step / Multi-step switch (both checkout pages) */
+.co-version { display: flex; align-items: center; gap: 8px; }
+.co-version__label { margin-right: 2px; }
+.co-version__opt {
+  display: inline-grid;
+  place-items: center;
+  min-height: 30px;
+  padding: 0 12px;
+  background: var(--bb-block);
+  color: var(--bb-ink);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background-color .2s, color .2s;
+}
+.co-version__opt:hover { background: var(--bb-button-light); }
+.co-version__opt[aria-current="page"] { background: var(--bb-ink); color: var(--bb-paper); }
+.co-version__opt + .co-version__opt { margin-left: -8px; }
 
 /* ---------- Express checkout ---------- */
 .co-express__title {

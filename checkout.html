@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/cart.css">
   <link rel="stylesheet" href="css/checkout.css">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script src="js/checkout-core.js" defer></script>
   <script src="js/checkout.js" defer></script>
 </head>
 <body class="checkout-body">
@@ -89,11 +90,16 @@
 
         <form class="co-form" id="checkout-form" novalidate data-checkout-form>
 
-          <!-- MEETING DEMO: fills the form with demo details. Remove before go-live (see README). -->
-          <p class="co-demo">
-            <span>Preview only:</span>
+          <!-- PREVIEW ONLY: switch between the One Step and Multi-step checkouts, and the MEETING DEMO
+               button that fills the form with demo details. Remove before go-live (see README). -->
+          <div class="co-demo">
+            <nav class="co-version" aria-label="Checkout version">
+              <span class="co-version__label">Preview:</span>
+              <a class="co-version__opt" href="checkout.html" aria-current="page">One Step</a>
+              <a class="co-version__opt" href="checkout-steps.html">Multi-step</a>
+            </nav>
             <button class="text-link" type="button" data-demo-fill>Fill In Demo Details</button>
-          </p>
+          </div>
 
           <!-- ---------- Express checkout ----------
                Hand-off: replace with the Apple Pay, Google Pay and PayPal SDK buttons.

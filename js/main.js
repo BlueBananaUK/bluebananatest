@@ -16,6 +16,16 @@
   let lastPointerType = 'mouse';
   document.addEventListener('pointerdown', (e) => { lastPointerType = e.pointerType; }, true);
 
+  /* PREVIEW ONLY: two checkout versions. The cart's and drawer's Checkout buttons
+     (marked data-checkout-link) open whichever one was viewed last, saved by
+     js/checkout-core.js as bb-checkout-version. One Step is the default.
+     Before go-live: delete this block and point the buttons at the real checkout. */
+  try {
+    if (localStorage.getItem('bb-checkout-version') === 'multi') {
+      $$('a[data-checkout-link]').forEach((link) => { link.setAttribute('href', 'checkout-steps.html'); });
+    }
+  } catch (e) { /* storage blocked: keep One Step */ }
+
   /* ==========================================================================
      EASTER EGG: SECRET DARK MODE. NOT A FEATURE.
      Just us messing around. The site is light for everyone and there's no theme switch.

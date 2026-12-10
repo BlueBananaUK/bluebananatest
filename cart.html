@@ -779,7 +779,8 @@
                   <li><a href="taxon.html">Category Page (Clothing)</a></li>
                   <li><a href="product.html">Product Page</a></li>
                   <li><a href="cart.html">Cart Page</a></li>
-                  <li><a href="checkout.html">Checkout Page</a></li>
+                  <li><a href="checkout.html">Checkout (One Step)</a></li>
+                  <li><a href="checkout-steps.html">Checkout (Multi-step)</a></li>
                   <li><a href="style-inspo.html">Style Gallery</a></li>
                   <li><a href="loyalty/inner-circle.html">Inner Circle Landing Page</a></li>
                   <li><a href="inner-circle-till-display.html">Inner Circle Till Display</a></li>
@@ -1052,10 +1053,10 @@
 
           <!-- Hand-off: replace with the Apple Pay and PayPal SDK buttons. Only show Apple Pay where ApplePaySession is available. -->
           <div class="express">
-            <a class="express__btn express__btn--apple" href="checkout.html">
+            <a class="express__btn express__btn--apple" href="checkout.html" data-checkout-link>
               Buy with <span class="apple-mark">Apple&nbsp;Pay</span>
             </a>
-            <a class="express__btn express__btn--paypal" href="checkout.html">
+            <a class="express__btn express__btn--paypal" href="checkout.html" data-checkout-link>
               <span class="paypal-mark" aria-hidden="true"><b>Pay</b><b>Pal</b></span>
               <span class="sr-only">PayPal</span> Checkout
             </a>
@@ -1063,7 +1064,7 @@
 
           <p class="summary__or"><span>Or</span></p>
 
-          <a class="btn btn--dark btn--block summary__checkout" href="checkout.html" data-summary-checkout>
+          <a class="btn btn--dark btn--block summary__checkout" href="checkout.html" data-checkout-link data-summary-checkout>
             <svg class="icon icon--lock" aria-hidden="true"><use href="#i-lock"></use></svg>
             Checkout Securely
           </a>
@@ -1163,7 +1164,7 @@
     </span>
   </p>
   <!-- Opens the Express Checkout pop-up; without JavaScript it goes straight to checkout -->
-  <a class="btn btn--dark checkout-bar__btn" href="checkout.html" aria-haspopup="dialog" data-express-open>
+  <a class="btn btn--dark checkout-bar__btn" href="checkout.html" data-checkout-link aria-haspopup="dialog" data-express-open>
     <svg class="icon icon--lock" aria-hidden="true"><use href="#i-lock"></use></svg>
     Checkout
   </a>
@@ -1180,16 +1181,16 @@
     </div>
     <!-- Hand-off: the same SDK buttons as the order summary. -->
     <div class="express">
-      <a class="express__btn express__btn--apple" href="checkout.html">
+      <a class="express__btn express__btn--apple" href="checkout.html" data-checkout-link>
         Buy with <span class="apple-mark">Apple&nbsp;Pay</span>
       </a>
-      <a class="express__btn express__btn--paypal" href="checkout.html">
+      <a class="express__btn express__btn--paypal" href="checkout.html" data-checkout-link>
         <span class="paypal-mark" aria-hidden="true"><b>Pay</b><b>Pal</b></span>
         <span class="sr-only">PayPal</span> Checkout
       </a>
     </div>
     <p class="summary__or"><span>Or</span></p>
-    <a class="btn btn--dark btn--block summary__checkout" href="checkout.html">
+    <a class="btn btn--dark btn--block summary__checkout" href="checkout.html" data-checkout-link>
       <svg class="icon icon--lock" aria-hidden="true"><use href="#i-lock"></use></svg>
       Checkout Securely
     </a>

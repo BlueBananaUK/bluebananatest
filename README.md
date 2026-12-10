@@ -23,10 +23,14 @@ The design source files (XD, PSDs) aren't in this repository, only the finished 
 | `sale-email.html` | The Sale email (selected clothing and accessories, plus the 2 for £65 band hoodies offer) in the new site style: a 600px table-based email with inline styles, so it can be pasted into Keap. Header image in `images/email/`. In this copy the Blue Banana logo links to the project homepage; the copy that gets sent should link to bluebanana.com. `noindex`. Linked from Key Pages as "Sale Email", under New Order Leaflet. Hand-off notes for sending are in the comment at the top of the file |
 | `product.html` | Product page for a piercing product: gallery, sizes, Add to Cart with an "Added to Cart" panel, pop-ups, accordions, reviews, range block |
 | `css/styles.css` | All styles. Brand colours from the XD document library are variables at the top |
-| `checkout.html` | Checkout: one page (after the Disturbia checkout) with express buttons, contact, delivery address, delivery method, payment, billing address and the order confirmation (see [Checkout page](#checkout-page-checkouthtml)) |
+| `checkout.html` | One Step checkout: one page (after the Disturbia checkout) with express buttons, contact, delivery address, delivery method, payment, billing address and the order confirmation (see [Checkout page](#checkout-page-checkouthtml)) |
 | `css/cart.css` | Cart page styles, built on the tokens and components in `styles.css` |
-| `css/checkout.css` | Checkout styles. The page also loads `cart.css` for the order summary, discount drawers, express buttons and notice |
-| `js/checkout.js` | Checkout: address finder, delivery methods and dates, checks, payment options, discount code, order summary toggle, phone lines status, confirmation |
+| `css/checkout.css` | Checkout styles, shared by both checkout versions. The pages also load `cart.css` for the order summary, discount drawers, express buttons and notices |
+| `checkout-steps.html` | Multi-step checkout: the live checkout's four steps (Address, Shipping, Payment, Complete) with the full shop header (see [Multi-step checkout](#multi-step-checkout-checkout-stepshtml)) |
+| `css/checkout-steps.css` | Multi-step checkout styles: steps bar, step panels, switches, delivery and payment options, order review |
+| `js/checkout-core.js` | Shared by both checkouts: delivery methods and dates, free delivery rule, county lists, demo cart and details, address finder, field checks, phone lines status |
+| `js/checkout-steps.js` | Multi-step checkout: steps and their web addresses, address forms, delivery methods, Sagepay / Mollie / PayPal, order review, confirmation |
+| `js/checkout.js` | One Step checkout: address finder, delivery methods and dates, checks, payment options, discount code, order summary toggle, phone lines status, confirmation |
 | `css/taxon.css` | Taxon page styles, built on the tokens and components in `styles.css` |
 | `css/gallery.css` | Style Gallery styles, built on the tokens and components in `styles.css` |
 | `css/product.css` | Product page styles. The page also loads `taxon.css` for the Customer Reviews, Related Posts, Instagram and SEO blocks |
@@ -78,7 +82,7 @@ The yellow Loyalty button has gone from the header (as asked in the Word documen
 
 ## Key Pages menu (preview only)
 
-"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with one list of the key page types: Homepage, New In, Category Page (Clothing), Product Page, Cart Page, Checkout Page, Style Gallery, Inner Circle Landing Page, Inner Circle Till Display, Piercing Booking, New Order Leaflet and Sale Email. (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
+"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with one list of the key page types: Homepage, New In, Category Page (Clothing), Product Page, Cart Page, Checkout (One Step), Checkout (Multi-step), Style Gallery, Inner Circle Landing Page, Inner Circle Till Display, Piercing Booking, New Order Leaflet and Sale Email. (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
 
 On phones it's an accordion in the burger menu. `loyalty/index.html` has no shop menu, so it has a small Key Pages dropdown in its header instead. Between 1180px and 1300px wide the category text drops to 11px so the extra item fits.
 
@@ -99,7 +103,7 @@ The colour variables it relies on (`--bb-paper` for backgrounds, `--bb-ink` for 
 
 ## Before this goes live
 
-1. **Cart drawer:** it runs on demo data (`DEMO_CART` / `DEMO_UPSELL` in `js/main.js`) and needs connecting to the basket API. "Checkout" (in the drawer and on the cart page) now opens the preview's `checkout.html`; on the live site point it at the real checkout URL (`/en_GB/checkout/` is the Sylius default).
+1. **Cart drawer:** it runs on demo data (`DEMO_CART` / `DEMO_UPSELL` in `js/main.js`) and needs connecting to the basket API. "Checkout" (in the drawer and on the cart page) opens the preview's checkout: the One Step `checkout.html`, or `checkout-steps.html` if the Multi-step version was the last one viewed (see [Two checkout versions](#two-checkout-versions-preview-only)); on the live site point it at the real checkout URL (`/en_GB/checkout/` is the Sylius default).
 2. **Newsletter forms:** the homepage block, the Inner Circle page's "Unlock Member Exclusive Offers" block, the desktop In-Store panel's sign-up and the menu's "Stay In The Loop" sign-up all check the email address, then send people to `/en_GB/form/mailing-list-signup`. The menu form also needs its opt-in box ticked; it's sent as `marketing_consent`. Both need connecting to the real mailing-list service.
 3. **Piercing Studio Reviews:** the figures (4.96 average, 71,282 reviews, 18 studios) are copied from the XD. They appear in the mobile In-store menu and the desktop In-Store panel, so they need to come from the studios' review source. The block doesn't link anywhere yet. Point it at a reviews page if there is one.
 4. **Get Pierced links:** six of them have no page on the live site yet. They're marked `data-todo-url` in Get Pierced and point at the closest existing page for now:
@@ -181,9 +185,18 @@ Changes from the live cart page:
 6. **Basket notice:** the Christmas delivery dates are example text in `cart.html`. Set the notice from the CMS, and leave it out when there's nothing to say.
 7. **Teasers:** the three offers are made-up examples in `cart.html`. Fill the list from the Teasers functionality, update the count, and leave the dropdown out when the cart hasn't missed any offers.
 
+## Two checkout versions (preview only)
+
+There are two checkouts to compare: the **One Step** checkout (`checkout.html`) and the **Multi-step** checkout (`checkout-steps.html`), which works like the live site's. Both are in the Key Pages menu, as Checkout (One Step) and Checkout (Multi-step).
+
+- **Switching:** a "Preview: One Step | Multi-step" switch at the top of both checkouts jumps between them.
+- **Which one the cart opens:** each checkout remembers that it was the last one viewed (`localStorage`, key `bb-checkout-version`). The Checkout buttons on the cart page and in the cart drawer (marked `data-checkout-link`) then open that version; a few lines in `js/main.js` swap the link. One Step is the default.
+- **Shared code:** delivery methods, prices and dates, the free delivery rule, the demo cart, demo customer and address finder, and the field checks are in `js/checkout-core.js`, so both versions always agree. The fields, radios, Phone Lines box and confirmation share `css/checkout.css`.
+- **Before go-live:** pick one version. Delete the switch (`co-version` in both pages), the `bb-checkout-version` block in `js/main.js` and `rememberVersion` in `js/checkout-core.js`, the other version's files, and its Key Pages entry. Point the Checkout buttons at the real checkout.
+
 ## Checkout page (`checkout.html`)
 
-The live checkout is four steps on separate pages (Address, Shipping, Payment, Complete). This one puts everything on **one page**, after the Disturbia checkout, so people can see the whole thing at once and finish in one go. Everything the live steps do is still there, in the shop's colours, type and square corners.
+The live checkout is four steps on separate pages (Address, Shipping, Payment, Complete). The One Step checkout puts everything on **one page**, after the Disturbia checkout, so people can see the whole thing at once and finish in one go. Everything the live steps do is still there, in the shop's colours, type and square corners.
 
 Layout:
 - **Desktop (1000px and wider):** the form on the left on white, the order summary on the right on the light grey `#f6f6f6`, which stays in view while you scroll (Disturbia's split, with no dividing line). Both sit in the header's centred 1200px column, so the form lines up under Back to Cart and the summary under Secure Checkout.
@@ -212,13 +225,44 @@ How it behaves:
 
 1. **Payment:** no payment is taken; Place Order goes straight to the confirmation. The four card fields are stand-ins: replace them with the payment provider's hosted card fields (Opayo, formerly Sage Pay, or Mollie Components) so card numbers never touch our servers. Connect the PayPal and Klarna redirects and show the confirmation when people come back.
 2. **Express checkout:** the Apple Pay, Google Pay and PayPal buttons only show a message. Swap them for the SDK buttons, and only show Apple Pay where `ApplePaySession` exists and Google Pay where the Google Pay API says it's ready.
-3. **Delivery methods:** the UK methods and prices are from the live checkout (3 Dec 2026). The international method and its prices (£12.99 Europe, £16.99 rest of world) are made up for the demo. Take every method, price and date from the platform's shipping rules (`SHIPPING` in `js/checkout.js`). Dates don't know about bank holidays.
+3. **Delivery methods:** the UK methods and prices are from the live checkout (3 Dec 2026). The international method and its prices (£12.99 Europe, £16.99 rest of world) are made up for the demo. Take every method, price and date from the platform's shipping rules (`SHIPPING` in `js/checkout-core.js`). Dates don't know about bank holidays.
 4. **Address finder:** it only knows the Blue Banana head office (`DEMO_ADDRESSES`). Connect the UK address lookup the live checkout uses.
 5. **Tax:** the VAT line is a sixth of the total for every country. Take tax from the platform, especially for orders going outside the UK.
 6. **Sign In and accounts:** prefill the form for signed-in customers, and connect Create An Account on the confirmation to registration for guest orders.
 7. **Discount codes and gift cards:** the same demo rules as the cart page (`DEMO_CODES`; gift cards are always rejected).
 8. **Christmas notice:** example text, set from the CMS like the cart page's notice.
-9. **Remove the meeting demo:** the "Fill In Demo Details" strip (`co-demo` in `checkout.html`, `DEMO_DETAILS` in `js/checkout.js`, marked MEETING DEMO) and the `noindex` tag.
+9. **Remove the meeting demo:** the "Fill In Demo Details" strip (`co-demo` in `checkout.html`, `DEMO_DETAILS` in `js/checkout-core.js`, marked MEETING DEMO), the One Step / Multi-step switch and the `noindex` tag.
+
+## Multi-step checkout (`checkout-steps.html`)
+
+The live checkout's four steps, with the same fields, options and order as the live pages (checked against screenshots from 3 Dec 2026), in the new site's colours, type and square corners. The steps are on one page and only one shows at a time. Each has its own web address (`#address`, `#shipping`, `#payment`, `#complete`), so the browser's Back button goes back a step.
+
+Layout:
+- **Header and footer:** the full shop header (menus, In-Store Services, search, Key Pages) and footer, like the live checkout. They're copied from `cart.html`; keep them in step with the other pages.
+- **Steps bar:** Address, Shipping, Payment and Complete, each with the live subtitle. The current step is white with an ink bar under it; finished steps get a green tick and a green bar, and you can click them to go back. Later steps can't be opened until the ones before them are done. On tablets the subtitles hide; on phones the four steps are small tiles.
+- **Desktop (1024px and wider):** the step on the left, and on the right the Summary box and the Phone Lines box, which stay in view while you scroll. Phones and tablets: one column, with the summary under the step.
+
+The steps:
+1. **Address:** "Billing Address" with email, first and last name, Lookup Address (the address finder: type a postcode or street and pick an address to fill in the fields below it), company, street address, line 2, country, county (a required list), city, postcode and phone. The county list follows the country: UK counties grouped by England, Scotland, Wales and Northern Ireland; Irish counties; US states; Canadian provinces; Australian states. Other countries get a free-text Region. The "Use different address for shipping?" switch shows a second address form for shipping. Buttons: Back To Store and Next.
+2. **Shipping:** "Shipment" with Royal Mail 48 Tracked (£4.99), Royal Mail 24 Tracked (£5.99) and Royal Mail Special Next Day Delivery by 1pm (£19.99), with the expected delivery dates written as on the live site ("12 December 2026 - 14 December 2026"). As on the live site, nothing is chosen at first and you have to pick one. The options follow the shipping country. A line says whether the order qualifies for free standard delivery, or how much more to spend. Buttons: Change Address and Next.
+3. **Payment:** Sagepay ("Accepts all major credit and debit cards.", chosen at first), Mollie with its two choices (Card + Apple & Google Pay, and Pay with Klarna; choosing Mollie picks Card) and PayPal. There are no card fields here: as on the live site, people pay on the provider's page after Place Order. Buttons: Change Shipping Method and Next.
+4. **Complete:** "Summary Of Your Order" with the billing and shipping addresses, the items table (item with picture, unit price with the old price struck through, quantity, total), subtotal, discount, shipping, the free standard delivery discount, and "Total (Sagepay):" (or Mollie or PayPal). Then the Terms & Conditions switch (required), the mailing list switch, the "Subscribe To Our Mailing List" box, the "Spend £50 And Get Free Standard Delivery" box and the full-width Place Order button.
+
+How it behaves:
+- **Summary:** Cart Total, the discount code from the cart page if there is one, "Estimated shipping cost" once a delivery method is chosen, and the Order Total. Free standard delivery (Royal Mail 48 on £50 or more of non-footwear items, UK only) is taken off at the Complete step, as the live site says: "Discounted at the final checkout step".
+- **Phone Lines box:** the live text and phone number, whether the lines are open right now (UK time), and the opening times for every day.
+- **Checking:** each field is checked when you leave it. Next checks the whole step, says how many fields need fixing and moves to the first one.
+- **Keeping your place:** what you've typed and the step you're on are kept for this tab (`sessionStorage`, key `bb-checkout-steps`), so reloading the page doesn't lose them. They're cleared when the order is placed.
+- **Confirmation:** after Place Order the page shows the same order confirmation as the One Step checkout, and every step gets a tick.
+- **Cart and demo:** the basket comes from the cart page (`bb-cart`) or the demo items, as on the One Step page. "Fill In Demo Details" fills in the Address step with the demo customer.
+
+### Before the Multi-step checkout goes live
+
+1. **Payment:** no payment is taken. After Place Order, create the order and send people to Sagepay (Opayo), Mollie or PayPal, then show the confirmation when they come back.
+2. **County lists:** the lists are in `PROVINCES` in `js/checkout-core.js`. Use the platform's own province list so the values match Sylius, and add the countries the shop delivers to.
+3. **Address finder, delivery methods, tax, accounts, discount codes:** the same hand-offs as the One Step checkout (2 to 7 above). Lookup Address only shows for the UK in the demo.
+4. **Mailing list:** send the opt-in with the order.
+5. **Remove the meeting demo:** the preview strip (`co-demo`, with the version switch and Fill In Demo Details) and the `noindex` tag.
 
 ## Taxon page (`taxon.html`)
 

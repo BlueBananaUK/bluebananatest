@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Blue Banana Multi-step checkout (checkout-steps.html)
+   The live checkout's four steps in the new site style. Loaded after
+   styles.css, cart.css (summary box, notices) and checkout.css (fields,
+   address finder, radios, Phone Lines box, confirmation), so both checkout
+   versions share their pieces.
+   ========================================================================== */
+
+.cs {
+  max-width: calc(var(--content) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 30px var(--gutter) 64px;
+}
+.cs-demo { margin-bottom: 22px; }
+
+/* ---------- Steps bar ---------- */
+.cs-steps { margin-bottom: 30px; }
+.cs-steps ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-step__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 78px;
+  padding: 14px 16px 18px;
+  background: var(--bb-block);
+  color: var(--bb-muted);
+  text-align: left;
+  transition: background-color .2s, color .2s;
+}
+/* The bar along the bottom: grey to come, ink for this step, green when done */
+.cs-step__btn::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: var(--bb-rule-strong);
+  transition: background-color .2s;
+}
+.cs-step__btn:disabled { cursor: default; }
+.cs-step__icon { position: relative; display: grid; flex-shrink: 0; place-items: center; width: 32px; height: 32px; }
+.cs-step__icon .icon { width: 28px; height: 28px; }
+.cs-step__tick { display: none; }
+.cs-step__text { display: grid; gap: 2px; min-width: 0; }
+.cs-step__title { font-size: 15px; font-weight: 700; line-height: 19px; }
+.cs-step__sub { font-size: 12px; line-height: 16px; }
+
+.cs-step.is-current .cs-step__btn { background: var(--bb-paper); color: var(--bb-ink); box-shadow: inset 0 0 0 1px var(--bb-rule); }
+.cs-step.is-current .cs-step__btn::after { background: var(--bb-ink); }
+.cs-step.is-done .cs-step__btn { color: var(--bb-ink); }
+.cs-step.is-done .cs-step__btn:not(:disabled):hover { background: var(--bb-button-light); }
+.cs-step.is-done .cs-step__btn:not(:disabled):hover .cs-step__title { text-decoration: underline; text-underline-offset: 3px; }
+.cs-step.is-done .cs-step__btn::after { background: var(--bb-success); }
+.cs-step.is-done .cs-step__icon > .icon:first-child { display: none; }
+.cs-step.is-done .cs-step__tick { display: block; color: var(--bb-success-text); }
+
+/* ---------- Layout: steps left, summary right (the live layout) ---------- */
+.cs-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+.cs-main { min-width: 0; }
+@media (min-width: 1024px) {
+  .cs-layout { grid-template-columns: minmax(0, 1fr) 390px; column-gap: 40px; align-items: start; }
+  .cs-side { position: sticky; top: calc(var(--bar-h) + var(--nav-h) + 24px); }
+}
+@media (min-width: 1024px) and (max-width: 1179.98px) {
+  .cs-side { top: calc(var(--bar-h) + 20px); }
+}
+
+/* ---------- Step panels ---------- */
+.cs-panel[hidden] { display: none; }
+.cs-panel__title {
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--bb-ink);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 26px;
+}
+.cs-panel__title:focus { outline: none; }
+.cs-panel__subtitle { margin: 26px 0 14px; font-size: 17px; font-weight: 700; }
+.cs-panel__lead { margin: -6px 0 16px; color: var(--bb-muted); font-size: 13px; }
+.cs-panel__lead strong { color: var(--bb-ink); font-weight: 700; }
+.cs-panel .co-field[hidden] { display: none; }
+
+.cs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px;
+}
+.cs-actions .btn { gap: 10px; min-width: 170px; font-size: 16px; }
+.cs-actions .btn .icon { width: 13px; height: 13px; }
+.cs-actions__next { margin-left: auto; }
+.cs-panel .co-form-msg { margin-top: 24px; }
+
+/* Toggle switch (the live checkout's switches), square like the rest of the site */
+.cs-switch {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.cs-switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.cs-switch__track {
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  height: 22px;
+  background: var(--bb-button-light);
+  transition: background-color .2s;
+}
+.cs-switch__track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  transition: transform .2s var(--ease-out);
+}
+.cs-switch input:checked + .cs-switch__track { background: var(--bb-ink); }
+.cs-switch input:checked + .cs-switch__track::after { transform: translateX(20px); }
+.cs-switch input:focus-visible + .cs-switch__track { outline: 2px solid var(--bb-blue); outline-offset: 2px; }
+.cs-switch input[aria-invalid="true"] + .cs-switch__track { background: var(--bb-sale); }
+.cs-switch .text-link { font-weight: 700; }
+.cs-switch--ship { margin-top: 24px; }
+.cs-required { color: var(--bb-sale-text); font-weight: 700; }
+
+/* ---------- Choices (delivery and payment) ----------
+   Light grey, no outline; the chosen one gets a thick ink outline. */
+.cs-choices { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.cs-choices [data-methods-list] { display: grid; gap: 8px; }
+.cs-choice { position: relative; display: block; cursor: pointer; }
+.cs-choice input,
+.cs-subchoice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.cs-choice__body {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 14px;
+  min-height: 64px;
+  padding: 14px 16px;
+  background: var(--bb-block);
+  transition: background-color .15s, box-shadow .15s;
+}
+.cs-choice:hover .cs-choice__body { background: #ededed; }
+.cs-choice input:checked + .cs-choice__body { box-shadow: inset 0 0 0 2px var(--bb-ink); background: var(--bb-block); }
+.cs-choice input:focus-visible + .cs-choice__body { outline: 2px solid var(--bb-blue); outline-offset: 2px; }
+.cs-choice input:checked + .cs-choice__body .co-radio::after { transform: scale(1); }
+.cs-choice .co-radio { margin-top: 0; }
+.cs-choice__text { display: grid; gap: 3px; min-width: 0; }
+.cs-choice__name { font-size: 15px; font-weight: 700; line-height: 20px; }
+.cs-choice__desc { font-size: 13px; line-height: 18px; }
+.cs-choice__date { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; }
+.cs-choice__date .icon { width: 17px; height: 17px; }
+.cs-choice__date strong { font-weight: 700; }
+.cs-choice__price { font-size: 15px; font-weight: 800; white-space: nowrap; }
+.cs-choice__aside { justify-self: end; }
+.cs-choice .co-cards { margin: 0; }
+.cs-choice .paypal-mark { font-size: 20px; }
+.cs-choices .co-error { margin-top: 2px; }
+
+/* Mollie: Card or Klarna under the Mollie option */
+.cs-choice-group { display: grid; gap: 0; }
+.cs-subchoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px 16px 16px 50px;
+  background: var(--bb-block);
+}
+.cs-choice-group:has(input[value="mollie"]:checked) .cs-subchoices { box-shadow: inset 2px 0 0 var(--bb-ink), inset -2px 0 0 var(--bb-ink), inset 0 -2px 0 var(--bb-ink); }
+.cs-choice-group:has(input[value="mollie"]:checked) .cs-choice__body { box-shadow: inset 2px 0 0 var(--bb-ink), inset -2px 0 0 var(--bb-ink), inset 0 2px 0 var(--bb-ink); }
+.cs-subchoice { position: relative; cursor: pointer; }
+.cs-subchoice__body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 14px;
+  background: var(--bb-paper);
+  font-size: 14px;
+  font-weight: 700;
+  transition: box-shadow .15s;
+}
+.cs-subchoice__body .icon { width: 22px; height: 20px; }
+.cs-subchoice:hover .cs-subchoice__body { box-shadow: inset 0 0 0 1px var(--bb-rule-strong); }
+.cs-subchoice input:checked + .cs-subchoice__body { box-shadow: inset 0 0 0 2px var(--bb-ink); }
+.cs-subchoice input:focus-visible + .cs-subchoice__body { outline: 2px solid var(--bb-blue); outline-offset: 2px; }
+
+.cs-note { margin-top: 12px; font-size: 13px; line-height: 19px; }
+.cs-note[hidden] { display: none; }
+.cs-note strong { font-weight: 800; }
+
+/* ---------- Complete: summary of your order ---------- */
+.cs-review__title { margin-bottom: 22px; text-align: left; }
+.cs-review__title:focus { outline: none; }
+.cs-addresses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cs-address { padding: 18px 20px; background: var(--bb-block); }
+.cs-address h3 {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--bb-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.cs-address address { font-size: 13px; font-style: normal; line-height: 20px; }
+.cs-address strong { font-weight: 700; }
+.cs-address__country { margin-top: 2px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+
+.cs-lines { width: 100%; margin-top: 26px; border-collapse: collapse; font-size: 13px; }
+.cs-lines th {
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--bb-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cs-lines th:first-child { text-align: left; }
+.cs-lines th + th,
+.cs-lines td + td { padding-left: 20px; }
+.cs-lines td { padding: 14px 0; border-bottom: 1px solid var(--bb-rule); font-weight: 700; text-align: right; vertical-align: middle; white-space: nowrap; }
+.cs-lines td:first-child { width: 100%; text-align: left; white-space: normal; }
+.cs-line { display: flex; align-items: center; gap: 14px; }
+.cs-line .co-item__media { flex-shrink: 0; }
+.cs-line__name { font-size: 13px; font-weight: 700; line-height: 18px; }
+.cs-line__variant { margin-top: 2px; color: var(--bb-muted); font-size: 12px; font-weight: 500; }
+.cs-lines .price--was { display: block; margin: 2px 0 0; color: var(--bb-muted); font-size: 11px; font-weight: 500; }
+.cs-lines .cs-qty-label { display: none; }
+
+.cs-totals { margin: 0 0 0 auto; max-width: 400px; padding-top: 10px; }
+.cs-totals div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; font-size: 14px; line-height: 20px; }
+.cs-totals dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.cs-totals .is-saving dd { color: var(--bb-sale-text); }
+.cs-totals .cs-totals__total { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--bb-ink); font-size: 21px; font-weight: 800; line-height: 26px; }
+.cs-totals .cs-totals__total dt span { color: var(--bb-muted); font-size: 13px; font-weight: 500; }
+.cs-totals .cs-totals__total dd { font-weight: 800; }
+
+.cs-confirm { display: grid; gap: 14px; margin: 30px 0 22px; }
+.cs-confirm .co-error { margin: -6px 0 0 54px; }
+.cs-notice { margin: 0 0 10px; }
+.cs-notice p strong { display: block; }
+.cs-place { margin-top: 18px; }
+.cs-place .icon { width: 18px; height: 18px; }
+
+/* ---------- Summary column ---------- */
+.cs-side { display: grid; gap: 16px; }
+.cs-side .summary__rows { padding-top: 12px; }
+.cs-help { margin-top: 0; background: var(--bb-block); }
+.cs-help__title { margin-top: 14px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.cs-hours { margin: 6px 0 0; font-size: 12px; }
+.cs-hours div { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+.cs-hours dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.cs-done { padding-top: 0; }
+.cs.is-empty .cs-side,
+.cs.is-empty .cs-steps { display: none; }
+.cs.is-done .cs-steps .cs-step__btn { cursor: default; }
+
+/* ==========================================================================
+   Smaller screens
+   ========================================================================== */
+@media (max-width: 1023.98px) {
+  .cs-step__sub { display: none; }
+  .cs-step__btn { min-height: 62px; padding: 10px 12px 14px; gap: 10px; }
+  .cs-step__icon { width: 24px; height: 24px; }
+  .cs-step__icon .icon { width: 22px; height: 22px; }
+}
+
+@media (max-width: 767.98px) {
+  .cs { padding-top: 20px; }
+  .cs-steps { margin-bottom: 22px; }
+  .cs-steps ol { gap: 4px; }
+  .cs-step__btn { flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px 12px; text-align: center; }
+  .cs-step__title { font-size: 12px; line-height: 15px; }
+  .cs-addresses { grid-template-columns: minmax(0, 1fr); }
+  .cs-subchoices { grid-template-columns: minmax(0, 1fr); padding-left: 16px; }
+  .cs-actions { flex-direction: column-reverse; align-items: stretch; }
+  .cs-actions .btn { width: 100%; }
+  .cs-actions__next { margin-left: 0; }
+
+  /* Items: the table becomes a list */
+  .cs-lines thead { display: none; }
+  .cs-lines,
+  .cs-lines tbody,
+  .cs-lines tr,
+  .cs-lines td { display: block; width: 100%; }
+  .cs-lines tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--bb-rule); }
+  .cs-lines td { padding: 0 !important; border: 0; text-align: left; }
+  .cs-lines td:first-child { grid-column: 1 / -1; }
+  .cs-lines td:nth-child(2) { display: none; }
+  .cs-lines td:nth-child(3) { color: var(--bb-muted); font-weight: 500; padding-left: 78px !important; }
+  .cs-lines td:last-child { text-align: right; }
+  .cs-lines .cs-qty-label { display: inline; }
+  .cs-totals { max-width: none; }
+  .cs-confirm .co-error { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-switch__track, .cs-switch__track::after, .cs-step__btn, .cs-step__btn::after { transition: none; }
+}
