@@ -104,6 +104,25 @@
 .cs-actions .btn { gap: 10px; min-width: 170px; font-size: 16px; }
 .cs-actions .btn .icon { width: 13px; height: 13px; }
 .cs-actions__next { margin-left: auto; }
+
+/* Back link: the same as the Booking pages' "Back" (.bk-back in booking/assets/booking.css) */
+.cs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 52px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--bb-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cs-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cs-back svg { width: 18px; height: 18px; flex-shrink: 0; }
 .cs-panel .co-form-msg { margin-top: 24px; }
 
 /* Toggle switch (the live checkout's switches), square like the rest of the site */
@@ -301,6 +320,7 @@
   .cs-actions { flex-direction: column-reverse; align-items: stretch; }
   .cs-actions .btn { width: 100%; }
   .cs-actions__next { margin-left: 0; }
+  .cs-back { align-self: center; }
 
   /* Items: the table becomes a list */
   .cs-lines thead { display: none; }

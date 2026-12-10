@@ -257,6 +257,7 @@ The live checkout's four steps, with the same fields, options and order as the l
 Layout:
 - **Header and footer:** the full shop header (menus, In-Store Services, search, Key Pages) and footer, like the live checkout. They're copied from `cart.html`; keep them in step with the other pages.
 - **Steps bar:** Address, Shipping, Payment and Complete, each with the live subtitle. The current step is white with an ink bar under it; finished steps get a green tick and a green bar, and you can click them to go back. Later steps can't be opened until the ones before them are done. All four boxes are the same height, whatever the length of their subtitles. On tablets the subtitles hide; on phones the four steps are small tiles.
+- **Back links:** the way back on each step (Back To Store, Change Address, Change Shipping Method) is styled like the Booking pages' "Back": a plain bold link with a chevron, no box, underlined on hover. It sits to the left of Next; on phones it sits centred under Next.
 - **Desktop (1024px and wider):** the step on the left, and on the right the Summary box and the Phone Lines box, which stay in view while you scroll. Phones and tablets: one column, with the summary under the step.
 
 The steps:
