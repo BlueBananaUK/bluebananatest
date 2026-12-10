@@ -82,6 +82,8 @@
   }
   .delivery-meter { grid-area: meter; }
   .cart-main { grid-area: main; }
+  /* Empty cart: the summary is hidden, so the empty message spans both columns */
+  .cart-page.is-empty .cart-main { grid-column: 1 / -1; }
   .summary {
     grid-area: summary;
     position: sticky;
