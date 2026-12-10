@@ -629,17 +629,18 @@
 .co-done[hidden] { display: none; }
 @keyframes co-in { from { opacity: 0; transform: translateY(8px); } }
 .co-done__head { display: flex; align-items: center; gap: 16px; }
+/* Filled green circle with a white tick, the same as the "Booking Confirmed" page (.bk-done-tick) */
 .co-done__tick {
   display: grid;
   flex-shrink: 0;
   place-items: center;
   width: 56px;
   height: 56px;
-  border: 2px solid var(--bb-success);
   border-radius: 50%;
-  color: var(--bb-success);
+  background: var(--bb-success);
+  color: #fff;
 }
-.co-done__tick .icon { width: 28px; height: 28px; }
+.co-done__tick svg { width: 30px; height: 30px; }
 .co-done__order { color: var(--bb-muted); font-size: 13px; }
 .co-done__order strong { color: var(--bb-ink); font-weight: 700; }
 .co-done__title { margin-top: 2px; text-align: left; }

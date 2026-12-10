@@ -216,7 +216,7 @@ The order summary has the items with their quantity, sale prices and the footwea
 
 How it behaves:
 - **Checking:** each field is checked when you leave it and again as you fix it. Place Order shows every problem at once, says how many there are, and moves to the first one.
-- **Confirmation:** after Place Order the page shows the order number, delivery address, delivery method and date, how it was paid, a Create An Account prompt and Continue Shopping. The header's Back to Cart becomes Continue Shopping.
+- **Confirmation:** after Place Order the page shows a filled green circle with a white tick (the same as the "Booking Confirmed" page), the order number, delivery address, delivery method and date, how it was paid, a Create An Account prompt and Continue Shopping. The header's Back to Cart becomes Continue Shopping.
 - **Cart:** the cart page saves the basket for this tab (`sessionStorage`, key `bb-cart`), so removing an item or adding a code there shows up in checkout. Opening checkout directly uses the same demo items as the cart page.
 - **Meeting demo:** "Fill In Demo Details" at the top fills in a demo customer (the Blue Banana head office address and the standard Visa test card). In the address finder, type `PL14` to see a match.
 - **Without JavaScript:** a notice says checkout needs JavaScript and gives the phone number for ordering by phone.
@@ -239,7 +239,7 @@ The live checkout's four steps, with the same fields, options and order as the l
 
 Layout:
 - **Header and footer:** the full shop header (menus, In-Store Services, search, Key Pages) and footer, like the live checkout. They're copied from `cart.html`; keep them in step with the other pages.
-- **Steps bar:** Address, Shipping, Payment and Complete, each with the live subtitle. The current step is white with an ink bar under it; finished steps get a green tick and a green bar, and you can click them to go back. Later steps can't be opened until the ones before them are done. On tablets the subtitles hide; on phones the four steps are small tiles.
+- **Steps bar:** Address, Shipping, Payment and Complete, each with the live subtitle. The current step is white with an ink bar under it; finished steps get a green tick and a green bar, and you can click them to go back. Later steps can't be opened until the ones before them are done. All four boxes are the same height, whatever the length of their subtitles. On tablets the subtitles hide; on phones the four steps are small tiles.
 - **Desktop (1024px and wider):** the step on the left, and on the right the Summary box and the Phone Lines box, which stay in view while you scroll. Phones and tablets: one column, with the summary under the step.
 
 The steps:

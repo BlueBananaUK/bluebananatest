@@ -23,6 +23,8 @@
   padding: 0;
   list-style: none;
 }
+/* Every box is as tall as the tallest one, whatever the length of its subtitle */
+.cs-step { display: grid; }
 .cs-step__btn {
   position: relative;
   display: flex;
