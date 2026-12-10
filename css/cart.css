@@ -528,8 +528,10 @@ html:has(.express-dialog[open]) { overflow: hidden; }
   display: flex;
   align-items: center;
   gap: 18px;
+  /* max-content: centred with left: 50%, the toast would otherwise be squeezed to half the screen */
+  width: max-content;
   max-width: calc(100% - 32px);
-  padding: 12px 14px 12px 20px;
+  padding: 12px 38px 12px 20px; /* room on the right for the close X */
   background: var(--bb-ink);
   color: var(--bb-paper);
   box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
@@ -550,6 +552,20 @@ html:has(.express-dialog[open]) { overflow: hidden; }
   text-transform: uppercase;
 }
 .toast__undo:hover { background: #ffd62b; }
+.toast__close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: inherit;
+  opacity: .7;
+}
+.toast__close:hover,
+.toast__close:focus-visible { opacity: 1; }
+.toast__close .icon { width: 10px; height: 10px; }
 
 /* ==========================================================================
    Smaller screens

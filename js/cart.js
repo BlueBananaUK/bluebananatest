@@ -203,6 +203,9 @@
     if (restore) restore();
   });
 
+  // The X closes the toast early; the item stays removed.
+  $('[data-toast-close]').addEventListener('click', hideToast);
+
   /* ---------- Add from "You May Also Like" ---------- */
   $$('[data-add]').forEach((button) => {
     let resetTimer = 0;
