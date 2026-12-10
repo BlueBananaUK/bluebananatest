@@ -27,10 +27,13 @@ The design source files (XD, PSDs) aren't in this repository, only the finished 
 | `css/cart.css` | Cart page styles, built on the tokens and components in `styles.css` |
 | `css/checkout.css` | Checkout styles, shared by both checkout versions. The pages also load `cart.css` for the order summary, discount drawers, express buttons and notices |
 | `checkout-steps.html` | Multi-step checkout: the live checkout's four steps (Address, Shipping, Payment, Complete) with the full shop header (see [Multi-step checkout](#multi-step-checkout-checkout-stepshtml)) |
+| `login.html` | Login page, rebuilt from bluebanana.com/en_GB/login (copied 10 December 2026): Registered Customers sign-in (email, password with Show/Hide, Remember Me, Forgot Password?), New Customers (Create An Account, Login With Facebook / Google / Amazon), the Phone Lines box, account benefits and Account FAQs. Same header, footer and cart drawer as the homepage. Linked from Key Pages as "Login Page", under Checkout (Multi-step) (see [Login page](#login-page-loginhtml)) |
 | `css/checkout-steps.css` | Multi-step checkout styles: steps bar, step panels, switches, delivery and payment options, order review |
+| `css/login.css` | Login page styles, built on the tokens and components in `styles.css` (fields copied from `checkout.css`, breadcrumbs from the taxon page) |
 | `js/checkout-core.js` | Shared by both checkouts: delivery methods and dates, free delivery rule, county lists, demo cart and details, address finder, field checks, phone lines status |
 | `js/checkout-steps.js` | Multi-step checkout: steps and their web addresses, address forms, delivery methods, Sagepay / Mollie / PayPal, order review, confirmation |
 | `js/checkout.js` | One Step checkout: address finder, delivery methods and dates, checks, payment options, discount code, order summary toggle, phone lines status, confirmation |
+| `js/login.js` | Login page: email and password checks, Show/Hide password, Phone Lines Open / Closed |
 | `css/taxon.css` | Taxon page styles, built on the tokens and components in `styles.css` |
 | `css/gallery.css` | Style Gallery styles, built on the tokens and components in `styles.css` |
 | `css/product.css` | Product page styles. The page also loads `taxon.css` for the Customer Reviews, Related Posts, Instagram and SEO blocks |
@@ -82,11 +85,25 @@ The yellow Loyalty button has gone from the header (as asked in the Word documen
 
 ## Key Pages menu (preview only)
 
-"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with one list of the key page types: Homepage, New In, Category Page (Clothing), Product Page, Cart Page, Checkout (One Step), Checkout (Multi-step), Style Gallery, Inner Circle Landing Page, Inner Circle Till Display, Piercing Booking, New Order Leaflet and Sale Email. (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
+"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with one list of the key page types: Homepage, New In, Category Page (Clothing), Product Page, Cart Page, Checkout (One Step), Checkout (Multi-step), Login Page, Style Gallery, Inner Circle Landing Page, Inner Circle Till Display, Piercing Booking, New Order Leaflet and Sale Email. (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
 
 On phones it's an accordion in the burger menu. `loyalty/index.html` has no shop menu, so it has a small Key Pages dropdown in its header instead. Between 1180px and 1300px wide the category text drops to 11px so the extra item fits.
 
 It's there so the pages are easy to show in meetings. **Remove it before any of these pages go live** (search for `KEY PAGES` / `mega-key-pages` and the `keys` block in `loyalty/index.html`).
+
+## Login page (`login.html`)
+
+Rebuilt from the live login page (bluebanana.com/en_GB/login, copied 10 December 2026) with the same fields, links and copy, in the new site style.
+
+- **Layout:** the taxon page's column (up to 1240px wide, 20px each side) and its breadcrumb style ("|" dividers, 14px). Registered Customers (the sign-in form) on the left, New Customers on a grey block on the right. On phones the sign-in form comes first, as most people on this page already have an account. Then Your Account Benefits (the live page's four benefits) and FAQs, styled exactly like the Inner Circle page's FAQs block (960px wide, grey rules, light chevron).
+- **Sign-in form:** Email address and Password with floating labels (the checkout's fields), a Show / Hide password button, Remember Me and Forgot Password?. Empty or badly typed fields get a red message under the field when you leave it or press Login.
+- **New Customers:** Create An Account, then Login With Facebook, Google and Amazon (square outline buttons with the partners' own logo colours), then the Phone Lines box, which shows Open or Closed from the opening times like the checkout.
+- **Sign In links:** every Sign In / Register link in the project (header, mobile menu, menu footer and the checkout's Contact "Sign In") opens `login.html`. At go-live, point them back at the real login page.
+- **Before go-live (hand-off):**
+  - The form posts to `/en_GB/login-check` with `_username`, `_password` and `_remember_me`, like the live form. Render the `_csrf_shop_security_token` value server-side and add Google reCAPTCHA back in (the reCAPTCHA notice is already under the Login button).
+  - Delete the PREVIEW ONLY block in `js/login.js`, which stops the form being sent and shows a note instead.
+  - Show the server's "wrong email or password" and "verify your account" messages in the `data-login-alert` box (add `login-alert--error` for errors).
+  - The Facebook, Google and Amazon buttons use the live `/oauth/connect/...` links.
 
 ## Secret dark mode (easter egg, not a feature)
 
