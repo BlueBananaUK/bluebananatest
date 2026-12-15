@@ -125,27 +125,11 @@
 .looks__head { margin-bottom: 30px; padding: 0 var(--gallery-pad); text-align: center; }
 .looks__sub { margin-top: 7px; font-size: 14px; line-height: 18px; }
 
-/* Look card: a product card with "Shop The Look" in place of the price.
-   The Latest Additions cards also have a brand line above the name. */
+/* Look card: a product card with "Shop The Look" in place of the price */
 .look-card[hidden] { display: none; }
 .look-card.is-new { animation: look-in .4s var(--ease-out) both; }
 @keyframes look-in { from { opacity: 0; transform: translateY(8px); } }
 
-.look-card__brand {
-  display: block;
-  margin-top: 12px;
-  overflow: hidden;
-  color: var(--bb-menu);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 14px;
-  letter-spacing: .08em;
-  text-align: center;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.look-card__brand + .card__name { margin-top: 4px; }
 .look-card__cta {
   display: block;
   margin-top: 6px;
@@ -161,17 +145,37 @@
 .feature__banner img { transition: transform .6s var(--ease-out); }
 .feature__banner:hover img { transform: scale(1.03); }
 
-/* Featured Looks on desktop: the 2 x 2 grid fills the height of the square banner, so the top of
-   the first row of photos lines up with the top of th/* Featured Looks: the homepage feature block as it is (css/styles.css .feature and .scroller--grid).
+/* Featured Looks: the homepage feature block as it is (css/styles.css .feature and .scroller--grid).
    The cards are the homepage's wide product cards, with no brand line, and "Shop The Look" sits
    where the price goes: same size, weight and spacing. */
 @media (min-width: 768px) {
   .card--wide .look-card__cta { margin-top: 3px; }
 }
 
-: 34px 20px;
+/* Latest Additions grid: 3 across on desktop and tablets, 2 on phones. Gaps, name and
+   "Shop The Look" follow the taxon page's product grid (css/taxon.css .taxon-grid, .tile__name,
+   .tile__price): the name shows in full on as many lines as it needs, and "Shop The Look" sits
+   where the price goes. */
+.look-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 20px;
 }
-.look-grid .card__name { font-size: 13px; }
+.look-grid .card__name {
+  display: block;
+  min-height: 0;
+  margin-top: 8px;
+  overflow: visible;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  -webkit-line-clamp: none;
+}
+.look-grid .look-card__cta { margin-top: 10px; font-size: 14px; line-height: 18px; }
+@media (max-width: 1023.98px) {
+  .look-grid .card__name { font-size: 13px; line-height: 17px; }
+  .look-grid .look-card__cta { margin-top: 8px; font-size: 13px; }
+}
 
 /* ---------- Load More (same as the taxon page) ---------- */
 .pager {
@@ -520,9 +524,6 @@
 /* ==========================================================================
    Breakpoints
    ========================================================================== */
-@media (max-width: 1023.98px) {
-  .look-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 
 @media (max-width: 767.98px) {
   .looks { margin-top: 48px; }
@@ -556,9 +557,9 @@
   .styles { margin-top: 24px; }
   .style-tile__label { font-size: 12px; line-height: 15px; }
 
-  .look-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 10px; }
-  .look-grid .card__name { font-size: 11px; }
-  .look-card__brand { margin-top: 10px; font-size: 10px; }
+  .look-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px; }
+  .look-grid .card__name { margin-top: 10px; font-size: 11px; line-height: 16px; }
+  .look-grid .look-card__cta { margin-top: 8px; font-size: 11px; line-height: 18px; }
   .pager { margin-top: 40px; }
 
   .reels,
