@@ -29,6 +29,9 @@ The design source files (XD, PSDs) aren't in this repository, only the finished 
 | `checkout-steps.html` | Multi-step checkout: the live checkout's four steps (Address, Shipping, Payment, Complete) with the full shop header (see [Multi-step checkout](#multi-step-checkout-checkout-stepshtml)) |
 | `login.html` | Login page, rebuilt from bluebanana.com/en_GB/login (copied 10 December 2026): Registered Customers sign-in (email, password with Show/Hide, Remember Me, Forgot Password?), New Customers (Create An Account, Login With Facebook / Google / Amazon), the Phone Lines box, account benefits and Account FAQs. Same header, footer and cart drawer as the homepage. Linked from Key Pages as "Login Page", under Checkout (Multi-step) (see [Login page](#login-page-loginhtml)) |
 | `css/checkout-steps.css` | Multi-step checkout styles: steps bar, step panels, switches, delivery and payment options, order review |
+| `account.html`, `account-profile.html`, `account-password.html`, `account-addresses.html`, `account-orders.html`, `account-gift-cards.html` | The six My Account pages (Dashboard, Personal Information, Change Password, Address Book, Order History, Gift Cards), rebuilt from the live account pages in the new site style. Same header, footer and cart drawer as the login page, with the header's Sign In swapped for My Account. Linked from Key Pages as "My Account Pages" (see [My Account pages](#my-account-pages-accounthtml)) |
+| `css/account.css` | My Account page styles, built on the tokens and components in `styles.css` (fields, breadcrumbs and Phone Lines box copied from `login.css`, undo toast from `cart.css`) |
+| `js/account.js` | My Account pages: form checks, Show/Hide password, address book add / edit / delete / default with Undo, order filters and details, gift card Copy Code, Phone Lines Open / Closed, and the preview state switch |
 | `css/login.css` | Login page styles, built on the tokens and components in `styles.css` (fields copied from `checkout.css`, breadcrumbs from the taxon page) |
 | `js/checkout-core.js` | Shared by both checkouts: delivery methods and dates, free delivery rule, county lists, demo cart and details, address finder, field checks, phone lines status |
 | `js/checkout-steps.js` | Multi-step checkout: steps and their web addresses, address forms, delivery methods, Sagepay / Mollie / PayPal, order review, confirmation |
@@ -85,7 +88,7 @@ The yellow Loyalty button has gone from the header (as asked in the Word documen
 
 ## Key Pages menu (preview only)
 
-"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with one list of the key page types: Homepage, New In, Category Page (Clothing), Product Page, Cart Page, Checkout (One Step), Checkout (Multi-step), Login Page, Style Gallery, Inner Circle Landing Page, Inner Circle Till Display, Piercing Booking, New Order Leaflet and Sale Email. (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
+"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with one list of the key page types: Homepage, New In, Category Page (Clothing), Product Page, Cart Page, Checkout (One Step), Checkout (Multi-step), Login Page, My Account Pages, Style Gallery, Inner Circle Landing Page, Inner Circle Till Display, Piercing Booking, New Order Leaflet and Sale Email. (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
 
 On phones it's an accordion in the burger menu. `loyalty/index.html` has no shop menu, so it has a small Key Pages dropdown in its header instead. Between 1180px and 1300px wide the category text drops to 11px so the extra item fits.
 
@@ -104,6 +107,29 @@ Rebuilt from the live login page (bluebanana.com/en_GB/login, copied 10 December
   - Delete the PREVIEW ONLY block in `js/login.js`, which stops the form being sent and shows a note instead.
   - Show the server's "wrong email or password" and "verify your account" messages in the `data-login-alert` box (add `login-alert--error` for errors).
   - The Facebook, Google and Amazon buttons use the live `/oauth/connect/...` links.
+
+## My Account pages (`account.html`)
+
+Rebuilt from the live account pages (screenshots of /en_GB/account supplied 11 December 2026) with the same sections and fields, in the new site style. **The customer, addresses, orders and gift cards are demo data** (customer "Alex Morgan", alex.morgan@example.com). Product names and prices are copied from the live site (10 December 2026), as in the cart.
+
+- **Layout:** the login page's 1240px column, breadcrumbs and centred title. The account menu sits on the left (current page in ink) with the Phone Lines box under it; the live site's big Phone Lines box on every page is now this smaller box, still showing Open / Closed from the opening times. Under 900px the menu becomes a sideways-scrolling strip above the page and the Phone Lines box moves to the bottom.
+- **Dashboard (`account.html`):** Personal Information (with the live page's Prices Shown / Newsletter / Verified details), Default Address, Latest Order (with Track My Order and View Order, which opens that order on Order History), Gift Cards balance, a Newsletter sign-up prompt, then Book A Piercing and Join The Inner Circle tiles (images in `images/account/`, 448 x 290). Hovering zooms the image inside its box, like the product images on the Category page. The unverified view shows a yellow notice with Resend Verification Email (the live FAQ says orders and details unlock once verified).
+- **Personal Information (`account-profile.html`):** First name, Last name, Email, Phone number, Preferred language and the newsletter switch (a square on / off switch over a real checkbox). Checks each field and shows "Your details have been saved."
+- **Change Password (`account-password.html`):** Current, New and Confirm, each with Show / Hide. The new password must be at least 8 characters, different from the current one, and the two must match; the tips tick off as you type. Forgotten it? links to the live reset page.
+- **Address Book (`account-addresses.html`):** default address first (ink border, Default chip), then saved addresses. Add Address and Edit open the form on the page (the checkout's address fields); Delete has an Undo toast like the cart; Set As Default swaps them over. Deleting the default makes the next address the default. `?add=1` opens the form straight away (the dashboard's Add Address button).
+- **Order History (`account-orders.html`):** filter by status or search by order number / product, then each order with its status, thumbnails, Track Order (open orders) and View Details (items, delivery address and method, payment and totals; Return An Item on delivered orders). The live page's only filter, "Rx check state", comes from a prescription-check plugin and means nothing to shoppers, so it's swapped for these. `?order=<number>` opens that order.
+- **Gift Cards (`account-gift-cards.html`):** each card with its balance, original value, expiry or used date, and a Copy Code button for checkout, then How Gift Cards Work.
+- **Preview states:** a dashed Preview bar on the Dashboard, Address Book, Order History and Gift Cards switches to the Not Verified / empty views (`?state=unverified` or `?state=empty`). **PREVIEW ONLY**: remove the bars and the state block at the top of `js/account.js`.
+
+### Before the My Account pages go live
+
+1. Render the signed-in customer's real details, addresses, orders and gift cards server-side, and remove the demo data.
+2. Each form has a `Hand-off:` comment with the live Sylius route and field names (`/en_GB/account/profile/edit`, `/en_GB/account/change-password`, `/en_GB/account/address-book/...`). Render the CSRF `_token` values, check the preferred language field name, and delete the PREVIEW ONLY blocks in `js/account.js` so the forms post.
+3. Set the password `data-minlength` (and its tip) to the server's minimum length, and show the server's "wrong current password" message in the form's alert box.
+4. Address book: send add / edit / delete / set default to the routes listed in `js/account.js`. Without JavaScript the buttons already go to (or post to) those routes.
+5. Order History: filter server-side for the no-JS `?status=&q=` form. Point Track Order at each order's tracking link.
+6. Logout and Resend Verification Email are marked `data-todo-url`: point Logout at `/en_GB/logout` (it goes to the login page in the preview) and the resend link at the live route.
+7. The header's My Account link could show the customer's first name, as the live header does.
 
 ## Secret dark mode (easter egg, not a feature)
 
