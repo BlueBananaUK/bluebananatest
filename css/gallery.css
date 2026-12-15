@@ -125,7 +125,8 @@
 .looks__head { margin-bottom: 30px; padding: 0 var(--gallery-pad); text-align: center; }
 .looks__sub { margin-top: 7px; font-size: 14px; line-height: 18px; }
 
-/* Look card: a product card with a brand line and "Shop The Look" in place of the price */
+/* Look card: a product card with "Shop The Look" in place of the price.
+   The Latest Additions cards also have a brand line above the name. */
 .look-card[hidden] { display: none; }
 .look-card.is-new { animation: look-in .4s var(--ease-out) both; }
 @keyframes look-in { from { opacity: 0; transform: translateY(8px); } }
@@ -144,9 +145,7 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
-.look-card .card__name { margin-top: 4px; }
-/* Look titles are longer than product names, so the wide cards keep two lines */
-.look-card.card--wide .card__name { min-height: 36px; -webkit-line-clamp: 2; }
+.look-card__brand + .card__name { margin-top: 4px; }
 .look-card__cta {
   display: block;
   margin-top: 6px;
@@ -163,37 +162,14 @@
 .feature__banner:hover img { transform: scale(1.03); }
 
 /* Featured Looks on desktop: the 2 x 2 grid fills the height of the square banner, so the top of
-   the first row of photos lines up with the top of the banner and the "Shop The Look" line of the
-   second row lines up with its bottom.
-   --feature-h is the banner's height (it is square: 945/1920 of the block's width). It is registered
-   as a length so it resolves against .feature, then passes down as px. The tiles stay square and are
-   sized so two rows of photo + text fit that height; the spare width goes between the columns. */
-@property --feature-h {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-@media (min-width: 1180px) {
-  .looks--featured .feature { container-type: inline-size; }
-  .looks--featured .feature__products { --feature-h: calc(100cqw * 945 / 1920); }
-  .looks--featured .scroller--grid .scroller__track {
-    --look-text: 90px;   /* brand 12 + 14, name 4 + 36, Shop The Look 6 + 18 */
-    --look-row-gap: 15px;
-    --look-col: calc((var(--feature-h) - var(--look-row-gap)) / 2 - var(--look-text));
-    grid-auto-columns: var(--look-col);
-    column-gap: calc(100% - 2 * var(--look-col));
-    row-gap: var(--look-row-gap);
-    align-content: space-between;
-    height: var(--feature-h);
-    overflow-y: hidden;
-  }
+   the first row of photos lines up with the top of th/* Featured Looks: the homepage feature block as it is (css/styles.css .feature and .scroller--grid).
+   The cards are the homepage's wide product cards, with no brand line, and "Shop The Look" sits
+   where the price goes: same size, weight and spacing. */
+@media (min-width: 768px) {
+  .card--wide .look-card__cta { margin-top: 3px; }
 }
 
-/* Latest Additions grid: 4 across, 3 on tablets, 2 on phones */
-.look-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 34px 20px;
+: 34px 20px;
 }
 .look-grid .card__name { font-size: 13px; }
 
