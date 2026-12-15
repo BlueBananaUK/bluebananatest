@@ -983,6 +983,27 @@
 
       <h2 class="sr-only">Account overview</h2>
       <div class="dash-grid">
+        <!-- Latest order: first on the dashboard, full width -->
+        <section class="acc-card dash-grid__wide" aria-labelledby="dash-order-title">
+          <div class="acc-card__head">
+            <h3 class="acc-card__title" id="dash-order-title"><svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg>Latest Order</h3>
+            <a class="acc-card__link" href="account-orders.html">View All Orders</a>
+          </div>
+          <div class="acc-card__body dash-order">
+            <div class="dash-order__meta">
+              <strong>Order #1290184</strong>
+              <span>Placed 9 December 2026</span>
+              <span>2 items · £75.98</span>
+              <span class="chip chip--processing">Processing</span>
+            </div>
+            <div class="order__actions">
+              <a class="btn btn--outline btn--sm" href="https://www.bluebanana.com/en_GB/tracking"><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg>Track My Order</a>
+              <a class="btn btn--dark btn--sm" href="account-orders.html?order=1290184">View Order</a>
+            </div>
+            <div class="dash-order__thumbs"><ul class="thumbs" aria-label="Items in this order"><li class="thumbs__item"><img src="images/products/killstar-chapel-iris-dress-480.jpg" width="72" height="72" alt="Killstar Chapel Iris Dress (Black)" loading="lazy" decoding="async"></li><li class="thumbs__item"><img src="images/products/pro-pierce-ultimate-advanced-aftercare-solution-480.jpg" width="72" height="72" alt="Pro Pierce Ultimate Advanced Aftercare Solution" loading="lazy" decoding="async"></li></ul></div>
+          </div>
+        </section>
+
         <!-- Personal information: the live dashboard's details and its small preferences table -->
         <section class="acc-card dash-person" aria-labelledby="dash-person-title">
           <div class="acc-card__head">
@@ -1018,26 +1039,6 @@
           </div>
           <div class="acc-card__foot">
             <a class="btn btn--outline btn--sm" href="account-addresses.html?add=1"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add Address</a>
-          </div>
-        </section>
-
-        <section class="acc-card dash-grid__wide" aria-labelledby="dash-order-title">
-          <div class="acc-card__head">
-            <h3 class="acc-card__title" id="dash-order-title"><svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg>Latest Order</h3>
-            <a class="acc-card__link" href="account-orders.html">View All Orders</a>
-          </div>
-          <div class="acc-card__body dash-order">
-            <div class="dash-order__meta">
-              <strong>Order #1290184</strong>
-              <span>Placed 9 December 2026</span>
-              <span>2 items · £75.98</span>
-              <span class="chip chip--processing">Processing</span>
-            </div>
-            <div class="order__actions">
-              <a class="btn btn--outline btn--sm" href="https://www.bluebanana.com/en_GB/tracking"><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg>Track My Order</a>
-              <a class="btn btn--dark btn--sm" href="account-orders.html?order=1290184">View Order</a>
-            </div>
-            <div class="dash-order__thumbs"><ul class="thumbs" aria-label="Items in this order"><li class="thumbs__item"><img src="images/products/killstar-chapel-iris-dress-480.jpg" width="72" height="72" alt="Killstar Chapel Iris Dress (Black)" loading="lazy" decoding="async"></li><li class="thumbs__item"><img src="images/products/pro-pierce-ultimate-advanced-aftercare-solution-480.jpg" width="72" height="72" alt="Pro Pierce Ultimate Advanced Aftercare Solution" loading="lazy" decoding="async"></li></ul></div>
           </div>
         </section>
 
