@@ -947,17 +947,8 @@
      Hand-off: render the signed-in customer's real data server-side. -->
 <main id="main" class="account-page">
 
-  <nav class="crumbs" aria-label="Breadcrumb">
-    <ol class="crumbs__list">
-      <li><a class="crumbs__home" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-house"></use></svg><span class="sr-only">Home</span></a></li>
-      <li><a href="account.html" aria-current="page">My Account</a></li>
-    </ol>
-  </nav>
-
-  <header class="account-head">
-    <h1 class="section-title account-head__title">My Account</h1>
-    <p class="account-head__sub">Hi Alex, Manage Your Details, Addresses &amp; Orders</p>
-  </header>
+  <!-- No breadcrumbs or visible title on this page; the h1 stays for screen readers -->
+  <h1 class="sr-only">My Account</h1>
 
   <div class="account-layout">
     <nav class="account-nav" aria-labelledby="account-nav-title">
