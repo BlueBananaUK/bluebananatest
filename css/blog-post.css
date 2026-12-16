@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Blue Banana blog post (blog-post.html)
+   A rebuild of a live blog post in the upgraded style. Loads after styles.css and gallery.css:
+   breadcrumbs, Featured Looks (.looks--featured, the homepage feature block) and the Shop The Look
+   panel come from gallery.css. This file adds the article itself and Related Posts.
+   ========================================================================== */
+
+:root {
+  --entry-w: 760px;   /* reading column */
+  --entry-pad: 20px;
+}
+@media (min-width: 768px) {
+  :root { --entry-pad: 40px; }
+}
+
+.post-page { overflow-x: clip; }
+
+.entry-head,
+.entry-body,
+.entry-foot {
+  width: min(var(--entry-w), 100% - 2 * var(--entry-pad));
+  margin-inline: auto;
+}
+
+/* ---------- Title block ---------- */
+.entry-head { text-align: center; }
+/* Black text on yellow, as the blog's Featured Article tag */
+.entry-flag {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 5px 9px;
+  background: var(--bb-yellow);
+  color: var(--bb-black);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.entry-title {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 36px;
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+}
+.entry-standfirst {
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+/* Header image at its full live size (925 x 462) */
+.entry-hero {
+  width: min(925px, 100% - 2 * var(--entry-pad));
+  margin: 30px auto 0;
+  background: var(--bb-block);
+}
+.entry-hero img { width: 100%; height: auto; aspect-ratio: 925 / 462; object-fit: cover; }
+
+/* ---------- Article copy ----------
+   The body is plain rich text from the blog editor (paragraphs, h2, h3, bold, italic, links and
+   bulleted / numbered lists), so everything here styles bare elements, not custom classes. */
+.entry-body {
+  margin-top: 36px;
+  font-size: 16px;
+  line-height: 26px;
+}
+.entry-body > * + * { margin-top: 18px; }
+.entry-body strong { font-weight: 700; }
+.entry-body p a,
+.entry-body li a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.entry-body p a:hover,
+.entry-body li a:hover { text-decoration-thickness: 2px; }
+.entry-body > h2 {
+  margin-top: 56px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 30px;
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+}
+.entry-body > h2 + * { margin-top: 16px; }
+.entry-body > h3 { margin-top: 32px; font-size: 18px; font-weight: 700; line-height: 24px; }
+.entry-body > h3 + * { margin-top: 10px; }
+
+/* Lists: bullets and numbers in ink, the text hanging clear of them */
+.entry-body ul,
+.entry-body ol { padding-left: 24px; }
+.entry-body ul { list-style: disc; }
+.entry-body ol { list-style: decimal; }
+.entry-body li + li { margin-top: 8px; }
+.entry-body li::marker { font-weight: 700; }
+
+/* After the Featured Looks block */
+.looks--featured + .entry-body { margin-top: 0; }
+.looks--featured + .entry-body > h2:first-child { margin-top: 60px; }
+
+/* Sale callout: an ink block (as the footer and newsletter) with a yellow button */
+.entry-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 30px;
+  margin-top: 30px;
+  padding: 30px 34px;
+  background: var(--bb-band);
+  color: #fff;
+}
+.entry-body > .entry-offer { margin-top: 30px; }
+.entry-offer__copy { flex: 1 1 320px; }
+.entry-offer__label {
+  color: var(--bb-yellow);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.entry-offer__title {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 30px;
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+}
+.entry-offer__text { margin-top: 8px; font-size: 14px; line-height: 21px; }
+.entry-offer__btn { flex: none; }
+
+/* ---------- Appears In + Back To The Blog ---------- */
+.entry-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 30px;
+  margin-top: 50px;
+  padding-top: 24px;
+  border-top: 1px solid var(--bb-ink);
+}
+.entry-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.entry-tags__label {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.entry-tags__list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+/* Small pills, as the blog's topic pills */
+.entry-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  background: var(--bb-button-light);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+  transition: background-color .2s, color .2s;
+}
+.entry-tag:hover { background: var(--bb-ink); color: var(--bb-paper); }
+.entry-back {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.entry-back::before { content: "\2039  "; }
+.entry-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ==========================================================================
+   Related Posts: the blog's post cards in a scroller, 3 across
+   ========================================================================== */
+.related { margin-top: 70px; }
+.related .looks__head { padding: 0 var(--entry-pad); }
+.scroller--related { width: min(1240px, 100% - 2 * var(--entry-pad)); margin: 0 auto; }
+.scroller--related .scroller__track { --n: 3; --gap: 20px; }
+/* Arrows centred on the 2:1 images */
+.scroller--related .scroller__btn { top: calc((100cqw - 2 * 20px) / 3 / 4); }
+@container (max-width: 819px) {
+  .scroller--related .scroller__track { --n: 2; }
+  .scroller--related .scroller__btn { top: calc((100cqw - 20px) / 2 / 4); }
+}
+/* Phones: part of the next card shows, so it's clear the row swipes */
+@container (max-width: 539px) {
+  .scroller--related .scroller__track { --n: 1.15; --gap: 12px; }
+  .scroller--related .scroller__btn { display: none; }
+}
+
+.rel-card { min-width: 0; scroll-snap-align: start; }
+.rel-card__link { display: flex; flex-direction: column; height: 100%; }
+.rel-card__link:focus-visible { outline-offset: 3px; }
+.rel-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: var(--bb-block);
+}
+.rel-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+.rel-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .1);
+  transition: background-color .3s;
+}
+.rel-card__link:hover .rel-card__media img { transform: scale(1.05); }
+.rel-card__link:hover .rel-card__media::after { background: rgba(0, 0, 0, .16); }
+.rel-card__title { display: block; margin-top: 16px; font-size: 16px; font-weight: 700; line-height: 22px; }
+.rel-card__link:hover .rel-card__title { text-decoration: underline; text-underline-offset: 3px; }
+.rel-card__text {
+  display: -webkit-box;
+  margin-top: 8px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 21px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.rel-card__more {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.rel-card__more::after { content: " \203A"; }
+
+.post-page .newsletter { margin-top: 70px; }
+
+/* ==========================================================================
+   Breakpoints
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  .entry-body > h2 { margin-top: 46px; font-size: 26px; line-height: 26px; }
+  .looks--featured + .entry-body > h2:first-child { margin-top: 48px; }
+  .related { margin-top: 56px; }
+}
+
+@media (max-width: 599.98px) {
+  .entry-flag { margin-top: 22px; }
+  .entry-title { font-size: 30px; line-height: 30px; }
+  .entry-standfirst { font-size: 15px; line-height: 22px; }
+  .entry-hero { width: 100%; margin-top: 24px; }
+  .entry-body { margin-top: 28px; font-size: 15px; line-height: 24px; }
+  .entry-offer { padding: 24px 20px; }
+  .entry-offer__title { font-size: 26px; line-height: 26px; }
+  .entry-offer__btn { width: 100%; }
+  .entry-foot { margin-top: 40px; }
+  .post-page .newsletter { margin-top: 50px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rel-card__media img { transition: none; }
+}

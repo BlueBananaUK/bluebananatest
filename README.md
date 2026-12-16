@@ -21,6 +21,8 @@ The design source files (XD, PSDs) aren't in this repository, only the finished 
 | `blog.html` | Main Blog Page: the live blog index rebuilt in the new style, with topic filters and Load More (see [Main Blog Page](#main-blog-page-bloghtml)) |
 | `css/blog.css` | Main Blog Page styles, built on the tokens and components in `styles.css` (breadcrumbs and Load More copied from `gallery.css`, the topic pills placed as the taxon page's sub taxon pills) |
 | `js/blog.js` | Main Blog Page: topic filters (kept in the address), Load More, Older Posts and the topic links |
+| `blog-post.html` | Blog Post: the Xmas 2026 Gift Guide post rebuilt in the new style, with the Style Gallery's Featured Looks block and Shop The Look (see [Blog Post](#blog-post-blog-posthtml)) |
+| `css/blog-post.css` | Blog Post styles: the title block, the article text (plain editor elements), sale box, tags and Related Posts. Loads after `gallery.css`, which gives it the breadcrumbs, Featured Looks and Shop The Look |
 | `new-order-leaflet.html` | The A7 trifold piercing leaflet, outside and inside, scaled to fill the window. It's the leaflet's HTML export as supplied, with a fit-to-window script, the `noindex` tag and a "Back to Homepage" text link (same style as the till display page) added. Linked from Key Pages as "New Order Leaflet" |
 | `inner-circle-till-display.html` | The Inner Circle till display graphic (`images/display/inner-circle-till-display.jpg`, 1920 x 1080) shown as large as it fits on a white page, with a plain "Back to Homepage" text link above it. `noindex`. Linked from Key Pages as "Inner Circle Till Display", under Inner Circle Landing Page |
 | `sale-email.html` | The Sale email (selected clothing and accessories, plus the 2 for £65 band hoodies offer) in the new site style: a 600px table-based email with inline styles, so it can be pasted into Keap. Header image in `images/email/`. In this copy the Blue Banana logo links to the project homepage; the copy that gets sent should link to bluebanana.com. `noindex`. Linked from Key Pages as "Sale Email", under New Order Leaflet. Hand-off notes for sending are in the comment at the top of the file |
@@ -91,7 +93,7 @@ The yellow Loyalty button has gone from the header (as asked in the Word documen
 
 ## Key Pages menu (preview only)
 
-"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with the key page types grouped under headings: **Shop** (Homepage, New In, Category Page (Clothing), Product Page), **Basket & Checkout** (Cart Page, Checkout (One Step), Checkout (Multi-step)), **Customer Account** (Login Page, My Account Pages), **Style Galleries** (Style Gallery, Style Gallery (Witchy), Brand Profiles), **Blog** (Main Blog Page), **Inner Circle** (Inner Circle Landing Page, Inner Circle Till Display), **Piercing** (Piercing Booking, New Order Leaflet) and **Email Marketing** (Sale Email). (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
+"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with the key page types grouped under headings: **Shop** (Homepage, New In, Category Page (Clothing), Product Page), **Basket & Checkout** (Cart Page, Checkout (One Step), Checkout (Multi-step)), **Customer Account** (Login Page, My Account Pages), **Style Galleries** (Style Gallery, Style Gallery (Witchy), Brand Profiles), **Blog** (Main Blog Page, Blog Post), **Inner Circle** (Inner Circle Landing Page, Inner Circle Till Display), **Piercing** (Piercing Booking, New Order Leaflet) and **Email Marketing** (Sale Email). (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
 
 On phones it's an accordion in the burger menu. `loyalty/index.html` has no shop menu, so it has a small Key Pages dropdown in its header instead. Between 1180px and 1300px wide the category text drops to 11px so the extra item fits.
 
@@ -412,6 +414,34 @@ Changes from the live page:
 3. **Category pages and Older Posts:** they link to the live blog and are marked `data-todo-url`. Point them at the rebuilt pages when they exist.
 4. **Images:** `images/blog` has 480 / 840 copies (2:1) of the live 925 x 462 header images. Three file names were tidied from the live ones (`festival-seaosn`, `footwear-promotino`, `dm-s-faq`). Six piercing posts share the same generic header image on the live site.
 5. **Search engines:** the page has the same `noindex` tag as the other pages, plus a canonical link to the live blog URL.
+
+The Your Xmas 2026 Gift Guide card opens the rebuilt [Blog Post](#blog-post-blog-posthtml); every other post links to its live page.
+
+## Blog Post (`blog-post.html`)
+
+A rebuild of the live post [Your Xmas 2026 Gift Guide: Spend & Save with the New Offer!](https://www.bluebanana.com/en_GB/blog/your-xmas-2026-gift-guide-spend-save-with-the-new-offer), to show how a blog post looks in the new style. There's no XD for this page. The copy, header image, Featured Images, tags and Related Posts were copied from the live post on 16 Dec 2026. It's linked from Key Pages as "Blog Post" and from its card on the Main Blog Page.
+
+From top to bottom:
+- Breadcrumbs (Home | Blog | Xmas 2026 Gift Guide), a yellow Featured Article tag, the title and the post's one-line summary.
+- **Header image** at its full live size (925 x 462), then the article in a 760px reading column (16px text). The article text is kept to what the blog's basic text editor can write (paragraphs, headings, bold, italic, links, bulleted and numbered lists), and the stylesheet styles those plain elements, so any post the content team writes will look the same.
+- **Spend & Save Gift Sale:** an ink box with a yellow Shop The Sale button, in place of the live post's embedded link to the sale page.
+- **Featured Looks:** the live post's 21 Featured Images in the Style Gallery's Featured Looks block (grey backing, the homepage feature block: a square banner plus a two-row scroller). Each look opens Shop The Look, as on the Style Gallery, with its products, its brand profile and the full-size photo. It uses `css/gallery.css` and `js/gallery.js` as they are; the look data is the JSON in `#looks-data`.
+- **How The Sale Works** and the **gift guide:** the live copy, with the two offers as a bulleted list and the five ranges as a numbered list of links, each followed by its paragraph, as the live editor writes them.
+- **Appears In:** the live post's categories as small pills, and Back To The Blog.
+- **Related Posts:** the live post's six related posts as the blog's post cards in a scroller (three across on desktop, two on tablets, one and a bit on phones).
+- The homepage's Newsletter Sign Up block.
+
+Changes from the live page:
+- The Hot Topics and Latest side lists are left out.
+- "Featured Images" is called Featured Looks, to match the Style Gallery. Each look card says Shop The Look, or View The Look when no products are tagged (Hell Bunny Mourning Dress).
+- Small copy tidies: headings in Title Case ("Spend & Save: How The Sale Works"), dashes used as colons are now colons, "Siver" is now "Silver" in the Crosses & Spiders Choker caption, and the two "here" links now say where they go ("gifts and accessories", "stocking stuffers").
+
+### Before the Blog Post goes live
+
+1. **Template (CMS):** the post is written into `blog-post.html`. Use it as the blog post template and render the title, summary, header image, body text, looks, tags and related posts from the blog CMS. The body text needs nothing beyond the editor. The Spend & Save sale box is the one custom block: make it an optional CMS block (heading, line of text, button) or drop it.
+2. **Looks:** `images/gallery` has 480 / 840 copies of the look photos (plus 1000 for the banner look). 13 of the 21 were already used on the Style Gallery pages, so the same files are shared. H&R London has no brand profile, so its looks show the brand name without a link.
+3. **Links:** the Appears In categories link to the live blog and are marked `data-todo-url`. Related Posts, product, range and sale links go to the live site.
+4. **Search engines:** the page has the same `noindex` tag as the other pages, plus a canonical link to the live post URL.
 
 ## New In page (`new-in.html`)
 
