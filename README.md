@@ -88,7 +88,7 @@ The yellow Loyalty button has gone from the header (as asked in the Word documen
 
 ## Key Pages menu (preview only)
 
-"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with one list of the key page types: Homepage, New In, Category Page (Clothing), Product Page, Cart Page, Checkout (One Step), Checkout (Multi-step), Login Page, My Account Pages, Style Gallery, Inner Circle Landing Page, Inner Circle Till Display, Piercing Booking, New Order Leaflet and Sale Email. (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
+"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with the key page types grouped under headings: **Shop** (Homepage, New In, Category Page (Clothing), Product Page), **Basket & Checkout** (Cart Page, Checkout (One Step), Checkout (Multi-step)), **Customer Account** (Login Page, My Account Pages), **Style Galleries** (Style Gallery, Style Gallery (Witchy), Brand Profiles), **Inner Circle** (Inner Circle Landing Page, Inner Circle Till Display), **Piercing** (Piercing Booking, New Order Leaflet) and **Email Marketing** (Sale Email). (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
 
 On phones it's an accordion in the burger menu. `loyalty/index.html` has no shop menu, so it has a small Key Pages dropdown in its header instead. Between 1180px and 1300px wide the category text drops to 11px so the extra item fits.
 
