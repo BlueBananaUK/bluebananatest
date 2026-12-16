@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Blue Banana Style Gallery (style-inspo.html)
-   A rebuild of bluebanana.com/en_GB/gallery/style-inspo in the upgraded style.
+   Blue Banana Style Gallery (style-inspo.html) and its style galleries (witchy-outfit-ideas.html)
+   Rebuilds of bluebanana.com/en_GB/gallery/style-inspo and its sub-galleries in the upgraded style.
    Uses the tokens and components in styles.css: header, footer, scrollers,
    product cards, the feature block, the product row and the newsletter block.
    ========================================================================== */
@@ -18,7 +18,8 @@
 .gallery-head,
 .styles,
 .look-grid,
-.brands {
+.brands,
+.profiles {
   width: min(var(--gallery-w), 100% - 2 * var(--gallery-pad));
   margin-inline: auto;
 }
@@ -117,6 +118,8 @@
   text-transform: uppercase;
 }
 .style-tile__link:hover .style-tile__label { text-decoration: underline; text-underline-offset: 3px; }
+/* The style gallery you're on (e.g. Witchy on witchy-outfit-ideas.html): its label keeps a 2px underline */
+.style-tile__link[aria-current] .style-tile__label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* ==========================================================================
    Look sections: Featured Looks (feature block) and Latest Additions (grid)
@@ -313,6 +316,56 @@
 .pill:hover { background: var(--bb-ink); color: var(--bb-paper); }
 .pill--dark { background: var(--bb-ink); color: var(--bb-paper); }
 .pill--dark:hover { background: var(--bb-button-light); color: var(--bb-ink); }
+/* The brand profile you're on keeps an ink outline */
+.pill[aria-current] { box-shadow: inset 0 0 0 2px var(--bb-ink); }
+
+/* On brand profile pages and the Brand Profiles index, Browse The Styles follows the brands */
+.brands + .styles,
+.profiles + .styles { margin-top: 50px; }
+
+/* ==========================================================================
+   Brand profile pages (profile-*.html): logo, name, description and a shop button
+   ========================================================================== */
+.brand-head { display: flex; flex-direction: column; align-items: center; }
+.brand-head .crumbs { align-self: stretch; }
+.brand-head__logo { width: auto; height: 100px; margin-top: 24px; object-fit: contain; }
+.brand-head .gallery-title { margin-top: 14px; }
+.brand-head__text { max-width: 980px; }
+.brand-head__text p + p { margin-top: 12px; }
+.brand-head__text strong { font-weight: 700; }
+.brand-head__shop { margin-top: 24px; }
+
+/* ==========================================================================
+   Brand Profiles index (profiles.html): one card per brand
+   ========================================================================== */
+.profiles { margin-top: 40px; }
+.profiles__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 20px; }
+.profile-card__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 28px 24px 24px;
+  border: 1px solid var(--bb-rule);
+  text-align: center;
+  transition: border-color .2s;
+}
+.profile-card__link:hover { border-color: var(--bb-ink); }
+.profile-card__link:focus-visible { outline-offset: 3px; }
+.profile-card__logo { display: grid; place-items: center; height: 100px; }
+.profile-card__logo img { width: auto; max-height: 100px; object-fit: contain; }
+.profile-card__name {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 22px;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+}
+.profile-card__text { flex: 1; margin-top: 10px; font-size: 14px; line-height: 21px; }
+.profile-card__btn { margin-top: 20px; }
+.profile-card__link:hover .profile-card__btn { background: var(--bb-button-light); color: var(--bb-ink); }
 
 /* ==========================================================================
    SEO copy: a scrollable text box, as on the live gallery page. Same box and
@@ -346,6 +399,8 @@
 .gallery-copy__text > :first-child,
 .gallery-copy__text h2 + p { margin-top: 0; }
 .gallery-copy__text strong { font-weight: 700; }
+.gallery-copy__text ul { margin-top: 22px; padding-left: 20px; list-style: disc; }
+.gallery-copy__text li + li { margin-top: 11px; }
 .gallery-copy__text a { text-decoration: underline; text-underline-offset: 2px; }
 .gallery-copy__text a:hover { text-decoration-thickness: 2px; }
 
@@ -549,6 +604,10 @@
    Breakpoints
    ========================================================================== */
 
+@media (max-width: 1023.98px) {
+  .profiles__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 899.98px) {
   .looks--featured { padding: 34px 0 30px; }
 }
@@ -608,6 +667,13 @@
   .brands__list::-webkit-scrollbar { display: none; }
   .brands__list li { flex: none; }
 
+  .brand-head__logo { height: 80px; margin-top: 20px; }
+  .profiles { margin-top: 30px; }
+  .profiles__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .profile-card__link { padding: 22px 20px 20px; }
+  .brands + .styles,
+  .profiles + .styles { margin-top: 40px; }
+
   .get-featured .newsletter__bg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .get-featured__actions { gap: 14px; }
   .get-featured__actions .btn { min-width: 0; width: 100%; max-width: 318px; }
@@ -624,6 +690,9 @@
    EASTER EGG, NOT A FEATURE: secret dark mode overrides (see the note in styles.css).
    Just us messing around. Developers: don't ship these rules; delete this block.
    ========================================================================== */
+/* Brand logos are drawn for white, so they keep a white plate */
+[data-theme="dark"] .brand-head__logo,
+[data-theme="dark"] .profile-card__logo { padding: 8px; background: #fff; }
 /* The SEO box scrollbar, as on the taxon page */
 [data-theme="dark"] .gallery-copy__text::-webkit-scrollbar-track { background: var(--bb-block); }
 [data-theme="dark"] .gallery-copy__text::-webkit-scrollbar-thumb { background: var(--bb-rule-strong); }
