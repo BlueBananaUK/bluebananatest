@@ -366,6 +366,9 @@
   text-transform: uppercase;
 }
 .profile-card__text { flex: 1; margin-top: 10px; font-size: 14px; line-height: 21px; }
+/* The logo is the card's title; the name text only shows when there's no logo */
+.profile-card__name:first-child { margin-top: 0; }
+.profile-card__logo + .profile-card__name + .profile-card__text { margin-top: 20px; }
 .profile-card__btn { margin-top: 20px; }
 .profile-card__link:hover .profile-card__btn { background: var(--bb-button-light); color: var(--bb-ink); }
 
