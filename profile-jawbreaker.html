@@ -1000,7 +1000,11 @@
   <section class="brands" aria-labelledby="brands-title">
     <h2 class="sr-only" id="brands-title">Brand Profiles</h2>
     <a class="brands__banner" href="profiles.html">
-      <img src="images/gallery/brand-profiles-1240.jpg" width="1240" height="180" alt="Brand Profiles: New Rock, Heartless, Manic Panic, Dr Martens, Banned, Buffalo, Jawbreaker, Killstar and Hell Bunny" loading="lazy" decoding="async">
+      <picture>
+        <!-- Phones get the square banner -->
+        <source media="(max-width: 599px)" srcset="images/gallery/brand-profiles-564.jpg" width="564" height="564">
+        <img src="images/gallery/brand-profiles-1240.jpg" width="1240" height="180" alt="Brand Profiles: New Rock, Heartless, Manic Panic, Dr Martens, Banned, Buffalo, Jawbreaker, Killstar and Hell Bunny" loading="lazy" decoding="async">
+      </picture>
     </a>
     <ul class="brands__list">
       <li><a class="pill" href="profile-banned.html">Banned</a></li>

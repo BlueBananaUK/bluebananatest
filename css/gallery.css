@@ -291,6 +291,7 @@
    ========================================================================== */
 .brands { margin-top: 70px; }
 .brands__banner { display: block; overflow: hidden; background: var(--bb-band); }
+.brands__banner picture { display: block; }
 .brands__banner img { width: 100%; transition: opacity .2s; }
 .brands__banner:hover img { opacity: .88; }
 
