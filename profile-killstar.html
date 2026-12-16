@@ -936,8 +936,8 @@
       </ol>
     </nav>
 
-    <img class="brand-head__logo" src="images/gallery/brands/killstar.png" alt="" width="180" height="100">
-    <h1 class="gallery-title">Killstar</h1>
+    <!-- The logo is the title; its alt text is the heading's text. If the image fails, the onerror swaps in the brand name as plain text. -->
+    <h1 class="gallery-title brand-head__title"><img class="brand-head__logo" src="images/gallery/brands/killstar.png" alt="Killstar" width="180" height="100" onerror="this.replaceWith(this.alt)"></h1>
     <div class="gallery-intro brand-head__text">
       We love the new <strong>Killstar collection</strong>, and we know you&rsquo;ll love it too! Founded in 2010, <strong>Killstar</strong> is much more recent than some of our other, long-established brands, but this doesn&rsquo;t make it any less iconic. Full of dark, dramatic statement pieces, the Killstar range is ideal for making a splash with your <strong>alternative wardrobe</strong>. Check out their gorgeous tops, jumpers, and bottoms below, styled with our other pieces so that you can get a little <strong>outfit inspo</strong>!
     </div>

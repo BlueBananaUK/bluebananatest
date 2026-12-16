@@ -936,8 +936,8 @@
       </ol>
     </nav>
 
-    <img class="brand-head__logo" src="images/gallery/brands/hell-bunny.png" alt="" width="180" height="100">
-    <h1 class="gallery-title">Hell Bunny</h1>
+    <!-- The logo is the title; its alt text is the heading's text. If the image fails, the onerror swaps in the brand name as plain text. -->
+    <h1 class="gallery-title brand-head__title"><img class="brand-head__logo" src="images/gallery/brands/hell-bunny.png" alt="Hell Bunny" width="180" height="100" onerror="this.replaceWith(this.alt)"></h1>
     <div class="gallery-intro brand-head__text">
       A UK-owned brand that has gone from strength to strength, <strong>Hell Bunny</strong> focuses on a whole range of alternative clothing, always offering the best and brightest when it comes to new designs. Not only do we supply brand new <strong>Hell Bunny dresses</strong> and skirts, but we also carry their Steampunk range, for those who are looking for something alternative. Here at Blue Banana, we have been a leading supplier of <strong>Hell Bunny clothing</strong> and apparel for years.
     </div>

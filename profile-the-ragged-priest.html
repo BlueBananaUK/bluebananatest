@@ -936,8 +936,8 @@
       </ol>
     </nav>
 
-    <img class="brand-head__logo" src="images/gallery/brands/the-ragged-priest.png" alt="" width="180" height="100">
-    <h1 class="gallery-title">The Ragged Priest</h1>
+    <!-- The logo is the title; its alt text is the heading's text. If the image fails, the onerror swaps in the brand name as plain text. -->
+    <h1 class="gallery-title brand-head__title"><img class="brand-head__logo" src="images/gallery/brands/the-ragged-priest.png" alt="The Ragged Priest" width="180" height="100" onerror="this.replaceWith(this.alt)"></h1>
     <div class="gallery-intro brand-head__text">
       Take a peek at our new <strong>The Ragged Priest</strong> products for a look that&rsquo;s as bold and iconic as your personality! Featuring knitted jumpers, alternative tops, and edgy jeans, this range of <strong>alt clothing</strong> is ideal for anyone seeking their next statement piece. We love The Ragged Priest and their gorgeous pieces- take a look at the images below for some <strong>styling inspo</strong>. Whether paired with some of our silver jewellery or a piece of <strong>gothic footwear</strong>, this clothing is perfect for you!
     </div>

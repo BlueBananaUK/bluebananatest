@@ -936,8 +936,8 @@
       </ol>
     </nav>
 
-    <img class="brand-head__logo" src="images/gallery/brands/heartless.png" alt="" width="180" height="100">
-    <h1 class="gallery-title">Heartless</h1>
+    <!-- The logo is the title; its alt text is the heading's text. If the image fails, the onerror swaps in the brand name as plain text. -->
+    <h1 class="gallery-title brand-head__title"><img class="brand-head__logo" src="images/gallery/brands/heartless.png" alt="Heartless" width="180" height="100" onerror="this.replaceWith(this.alt)"></h1>
     <div class="gallery-intro brand-head__text">
       Ideal for fans of the alternative movement, <strong>Heartless Clothing</strong> provides an option for every single person, allowing you to give your own individual spin to a <strong>Gothic style</strong>. Take a look below for all of our styling images. Heartless Clothing UK emerged as a streetwear brand and has quickly become one of the biggest names in alternative fashion retailing. Beloved by people worldwide, their <strong>edgy style</strong> is perfect for those looking for something a bit darker.
     </div>

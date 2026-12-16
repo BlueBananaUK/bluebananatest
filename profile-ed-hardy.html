@@ -936,8 +936,8 @@
       </ol>
     </nav>
 
-    <img class="brand-head__logo" src="images/gallery/brands/ed-hardy.jpg" alt="" width="180" height="100">
-    <h1 class="gallery-title">Ed Hardy</h1>
+    <!-- The logo is the title; its alt text is the heading's text. If the image fails, the onerror swaps in the brand name as plain text. -->
+    <h1 class="gallery-title brand-head__title"><img class="brand-head__logo" src="images/gallery/brands/ed-hardy.jpg" alt="Ed Hardy" width="180" height="100" onerror="this.replaceWith(this.alt)"></h1>
     <div class="gallery-intro brand-head__text">
       Missing <strong>Y2K fashion</strong>? Featuring clothing inspired by the 90s and 2000s, <strong>Ed Hardy</strong> is an iconic brand that you&#39;ll all remember. With <strong>Y2K tattoo-inspired</strong> pieces, this colourful and nostalgic brand is the perfect way to find vintage pieces that still fit your alternative vibe today. Shop our <strong>Ed Hardy tops</strong>, bottoms, and dresses, and get our latest styling tips on the <strong>Style Gallery</strong>!
     </div>

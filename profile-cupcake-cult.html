@@ -936,8 +936,8 @@
       </ol>
     </nav>
 
-    <img class="brand-head__logo" src="images/gallery/brands/cupcake-cult.png" alt="" width="180" height="100">
-    <h1 class="gallery-title">Cupcake Cult</h1>
+    <!-- The logo is the title; its alt text is the heading's text. If the image fails, the onerror swaps in the brand name as plain text. -->
+    <h1 class="gallery-title brand-head__title"><img class="brand-head__logo" src="images/gallery/brands/cupcake-cult.png" alt="Cupcake Cult" width="180" height="100" onerror="this.replaceWith(this.alt)"></h1>
     <div class="gallery-intro brand-head__text">
       While a lot of our featured brands are composed of dark, edgy pieces, we understand the importance of adding a little colour to an alternative look. Cupcake Cult features plenty of alternative clothing with a colourful, cutesy twist. Their printed graphic tees are always utterly adorable, pairing an alternative staple with some colourful cuteness. Take a look at our affiliates modelling the look below!
     </div>

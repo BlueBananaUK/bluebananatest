@@ -936,8 +936,8 @@
       </ol>
     </nav>
 
-    <img class="brand-head__logo" src="images/gallery/brands/bleeding-heart.png" alt="" width="180" height="100">
-    <h1 class="gallery-title">Bleeding Heart</h1>
+    <!-- The logo is the title; its alt text is the heading's text. If the image fails, the onerror swaps in the brand name as plain text. -->
+    <h1 class="gallery-title brand-head__title"><img class="brand-head__logo" src="images/gallery/brands/bleeding-heart.png" alt="Bleeding Heart" width="180" height="100" onerror="this.replaceWith(this.alt)"></h1>
     <div class="gallery-intro brand-head__text">
       Ready for something new? We created the <strong>Bleeding Heart range</strong> so that we could release some of our very own design ideas. This means that all of the <strong>Bleeding Heart clothing</strong> is perfectly alternative and made with love. With a range of dresses, coats and accessories, you can pick up a complete outfit at an affordable price, making your search for new designs much easier. All of the designs manage to successfully capture the themes of the alternative industry with complete ease.
     </div>

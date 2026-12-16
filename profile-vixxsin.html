@@ -936,8 +936,8 @@
       </ol>
     </nav>
 
-    <img class="brand-head__logo" src="images/gallery/brands/vixxsin.png" alt="" width="180" height="100">
-    <h1 class="gallery-title">Vixxsin</h1>
+    <!-- The logo is the title; its alt text is the heading's text. If the image fails, the onerror swaps in the brand name as plain text. -->
+    <h1 class="gallery-title brand-head__title"><img class="brand-head__logo" src="images/gallery/brands/vixxsin.png" alt="Vixxsin" width="180" height="100" onerror="this.replaceWith(this.alt)"></h1>
     <div class="gallery-intro brand-head__text">
       Considered one of the biggest worldwide retailers of <strong>alternative fashion</strong>, Vixxsin Clothing is at the forefront of the Gothic subculture. With dark, edgy designs and fun, innovative styles, Vixxsin is a brand that stands out from the rest. While <strong>Vixxsin Clothing</strong> offers the same dark hoodies and crop tops as other alternative brands, they also provide a variety of more unique clothing. From Victorian-inspired corsets to kooky, patterned cardigans, this brand is perfect for the dressed-up Goth, ready to experiment.
     </div>

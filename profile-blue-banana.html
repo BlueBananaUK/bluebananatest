@@ -936,8 +936,8 @@
       </ol>
     </nav>
 
-    <img class="brand-head__logo" src="images/gallery/brands/blue-banana.png" alt="" width="180" height="100">
-    <h1 class="gallery-title">Blue Banana</h1>
+    <!-- The logo is the title; its alt text is the heading's text. If the image fails, the onerror swaps in the brand name as plain text. -->
+    <h1 class="gallery-title brand-head__title"><img class="brand-head__logo" src="images/gallery/brands/blue-banana.png" alt="Blue Banana" width="180" height="100" onerror="this.replaceWith(this.alt)"></h1>
     <div class="gallery-intro brand-head__text">
       If you want <strong>alternative styling inspo</strong>, this is the place to find it. With plenty of outfits and aesthetics ranging from alternative to witchy to Kawaii, our <strong>Blue Banana</strong> own brand features the perfect clothing and accessories to build an entire alt look from scratch. Established in the 90s, we&rsquo;ve created a name for ourselves in the alternative fashion industry thanks to our iconic pieces and <strong>official merch</strong>. On this page, you can browse our favourite looks, styled by our models and affiliates!
     </div>

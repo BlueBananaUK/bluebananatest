@@ -329,8 +329,9 @@
    ========================================================================== */
 .brand-head { display: flex; flex-direction: column; align-items: center; }
 .brand-head .crumbs { align-self: stretch; }
-.brand-head__logo { width: auto; height: 100px; margin-top: 24px; object-fit: contain; }
-.brand-head .gallery-title { margin-top: 14px; }
+/* The logo is the h1. With no logo, the h1 falls back to the usual bold text title. */
+.brand-head__title { margin-top: 24px; }
+.brand-head__logo { display: block; width: auto; height: 100px; margin-inline: auto; object-fit: contain; }
 .brand-head__text { max-width: 980px; }
 .brand-head__text p + p { margin-top: 12px; }
 .brand-head__text strong { font-weight: 700; }
@@ -668,7 +669,7 @@
   .brands__list::-webkit-scrollbar { display: none; }
   .brands__list li { flex: none; }
 
-  .brand-head__logo { height: 80px; margin-top: 20px; }
+  .brand-head__logo { height: 80px; }
   .profiles { margin-top: 30px; }
   .profiles__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .profile-card__link { padding: 22px 20px 20px; }

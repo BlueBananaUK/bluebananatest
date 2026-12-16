@@ -936,8 +936,8 @@
       </ol>
     </nav>
 
-    <img class="brand-head__logo" src="images/gallery/brands/banned.png" alt="" width="180" height="100">
-    <h1 class="gallery-title">Banned</h1>
+    <!-- The logo is the title; its alt text is the heading's text. If the image fails, the onerror swaps in the brand name as plain text. -->
+    <h1 class="gallery-title brand-head__title"><img class="brand-head__logo" src="images/gallery/brands/banned.png" alt="Banned" width="180" height="100" onerror="this.replaceWith(this.alt)"></h1>
     <div class="gallery-intro brand-head__text">
       Check out our <strong>Banned clothing</strong>, modelled below by our affiliates! You&rsquo;ll love their range of <strong>alternative apparel</strong> that is packed with attitude but still accessible to many. Their stylish plaid jeans not only attract attention, but they&rsquo;re also affordable, plus their array of <strong>retro-inspired dresses</strong> and tops is the ideal way to complete any outfit. Find an excuse to wear this excellent range of alternative clothing, which features products with statement style.
     </div>

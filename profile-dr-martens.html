@@ -936,8 +936,8 @@
       </ol>
     </nav>
 
-    <img class="brand-head__logo" src="images/gallery/brands/dr-martens.png" alt="" width="180" height="100">
-    <h1 class="gallery-title">Dr Martens</h1>
+    <!-- The logo is the title; its alt text is the heading's text. If the image fails, the onerror swaps in the brand name as plain text. -->
+    <h1 class="gallery-title brand-head__title"><img class="brand-head__logo" src="images/gallery/brands/dr-martens.png" alt="Dr Martens" width="180" height="100" onerror="this.replaceWith(this.alt)"></h1>
     <div class="gallery-intro brand-head__text">
       Why is it that Dr Martens are so iconic? Firstly, classic <strong>Dr Martens boots</strong> have withstood the test of time for decades, and DM boots have always managed to be relevant and fashionable when all other boots fell by the wayside. <strong>Dr Martens Airwair boots</strong> have gone from a small business to a worldwide phenomenon, from the skinheads of East London to a wardrobe staple of those with a love of alternative fashion. Between the painstaking attention to detail, sleek and recognisable shape, and constant innovations, <strong>Dr Martens</strong> is an industry giant for a reason.
     </div>

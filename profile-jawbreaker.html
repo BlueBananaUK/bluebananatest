@@ -936,8 +936,8 @@
       </ol>
     </nav>
 
-    <img class="brand-head__logo" src="images/gallery/brands/jawbreaker.png" alt="" width="180" height="100">
-    <h1 class="gallery-title">Jawbreaker</h1>
+    <!-- The logo is the title; its alt text is the heading's text. If the image fails, the onerror swaps in the brand name as plain text. -->
+    <h1 class="gallery-title brand-head__title"><img class="brand-head__logo" src="images/gallery/brands/jawbreaker.png" alt="Jawbreaker" width="180" height="100" onerror="this.replaceWith(this.alt)"></h1>
     <div class="gallery-intro brand-head__text">
       Welcome to our <strong>Jawbreaker clothing</strong> profile, the place where you will find pictures of all of the awesome clothes from this legendary brand! Full of unique colours, prints and themes, this range is certainly one of our most versatile. We can&rsquo;t get enough of it here at BB, and we know you will feel the same once you&rsquo;ve jumped into the world of <strong>Jawbreaker fashion</strong>. Jawbreaker clothing for any style; Jawbreaker is an excellent <strong>UK alt brand</strong> that began in London in 2011.
     </div>

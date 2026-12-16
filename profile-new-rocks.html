@@ -936,8 +936,8 @@
       </ol>
     </nav>
 
-    <img class="brand-head__logo" src="images/gallery/brands/new-rocks.png" alt="" width="180" height="100">
-    <h1 class="gallery-title">New Rock</h1>
+    <!-- The logo is the title; its alt text is the heading's text. If the image fails, the onerror swaps in the brand name as plain text. -->
+    <h1 class="gallery-title brand-head__title"><img class="brand-head__logo" src="images/gallery/brands/new-rocks.png" alt="New Rock" width="180" height="100" onerror="this.replaceWith(this.alt)"></h1>
     <div class="gallery-intro brand-head__text">
       Founded in Spain in the late 70s, New Rock has quickly grown into one of the biggest household names for <strong>alternative footwear</strong>. Their success comes from their iconic and top-quality boots and shoes. Innovative, edgy, and stylish, <strong>New Rock footwear</strong> never misses. Our stunning range of <strong>gothic New Rock boots</strong> and shoes really does offer the finest that this company has produced, including the best boots, shoes and Gothic footwear that money can buy.
     </div>

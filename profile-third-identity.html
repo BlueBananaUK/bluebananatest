@@ -936,8 +936,8 @@
       </ol>
     </nav>
 
-    <img class="brand-head__logo" src="images/gallery/brands/third-identity.png" alt="" width="180" height="100">
-    <h1 class="gallery-title">Third Identity</h1>
+    <!-- The logo is the title; its alt text is the heading's text. If the image fails, the onerror swaps in the brand name as plain text. -->
+    <h1 class="gallery-title brand-head__title"><img class="brand-head__logo" src="images/gallery/brands/third-identity.png" alt="Third Identity" width="180" height="100" onerror="this.replaceWith(this.alt)"></h1>
     <div class="gallery-intro brand-head__text">
       Coming from the 90s and 2000s <strong>grunge</strong> scene, <strong>Third Identity</strong> is a brand renowned for its uniqueness. If your identity simply can&#39;t be defined by a single aesthetic, check out our <strong>Third Identity clothing</strong>. Styled by our talented models and affiliates, you can see the Third Identity clothing at its prime. From grunge-inspired trousers to <strong>gothic jumpers</strong> and tops, this brand has everything you need for the ultimate edgy look.
     </div>
