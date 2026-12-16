@@ -204,33 +204,52 @@
    Style Inspo Videos: a product row of reel cards on the grey block
    ========================================================================== */
 .reels { margin-top: 70px; background: var(--bb-block); }
-.reels .product-row__intro .btn { margin-top: 30px; }
+.reels .product-row__intro .btn { margin-top: 20px; }
+/* Centre the arrows on the 9:16 covers, not the whole card. The tile width follows the row's
+   own column count and gap (styles.css), and the cover's middle sits 8/9 of a tile width down. */
+.reels .scroller__btn {
+  --n: 6;
+  --gap: 30px;
+  top: calc((100cqw - (var(--n) - 1) * var(--gap)) / var(--n) * 8 / 9);
+}
+@container (max-width: 1399px) { .reels .scroller__btn { --n: 5; } }
+@container (max-width: 1149px) { .reels .scroller__btn { --n: 4; } }
+@container (max-width: 819px)  { .reels .scroller__btn { --n: 3; --gap: 20px; } }
+@container (max-width: 599px)  { .reels .scroller__btn { --n: 2; --gap: 12px; } }
 
 .reel { min-width: 0; scroll-snap-align: start; }
-.reel__link {
-  display: flex;
-  flex-direction: column;
-  aspect-ratio: 4 / 5;
-  padding: 14px;
+.reel__link { display: block; }
+.reel__link:focus-visible { outline-offset: 3px; }
+/* The reel cover, uncropped at Instagram's 9:16 so any text on it stays whole. A 10% black wash
+   as on product shots, and the cover zooms on hover. */
+.reel__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   background: var(--bb-band);
-  color: #fff;
-  transition: background-color .2s;
 }
-.reel__link:hover { background: #000; }
-.reel__link:focus-visible { outline-offset: 3px; }
-.reel__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.reel__date {
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 14px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  opacity: .7;
+.reel__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s var(--ease-out);
 }
+.reel__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .1);
+  transition: background-color .3s;
+}
+.reel__link:hover .reel__media img { transform: scale(1.05); }
+.reel__link:hover .reel__media::after { background: rgba(0, 0, 0, .16); }
 .reel__play {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
   display: grid;
-  flex: none;
   place-items: center;
   width: 38px;
   height: 37px;
@@ -240,25 +259,27 @@
 }
 .reel__play .icon { width: 14px; height: 14px; }
 .reel__link:hover .reel__play { background: #ffd62b; }
+/* Title and date / views under the cover, set like a product card's name and price */
 .reel__title {
   display: -webkit-box;
-  margin-top: auto;
-  overflow: hidden;
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 800;
-  line-height: 20px;
-  letter-spacing: -.05em;
-  text-transform: uppercase;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-}
-.reel__stats {
   margin-top: 10px;
+  overflow: hidden;
   font-size: 11px;
   font-weight: 500;
-  line-height: 14px;
-  opacity: .7;
+  line-height: 18px;
+  text-align: center;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.reel__link:hover .reel__title { text-decoration: underline; text-underline-offset: 3px; }
+/* Sits right under the title and drops a line when the title wraps to two */
+.reel__stats {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
@@ -573,7 +594,6 @@
   .brands,
   .gallery-copy,
   .get-featured { margin-top: 50px; }
-  .reel__title { font-size: 18px; line-height: 18px; }
   .gallery-copy__text { height: 320px; padding-right: 20px; }
 
   /* Brand buttons become one swipeable line that runs off the right edge */
@@ -596,6 +616,7 @@
 @media (prefers-reduced-motion: reduce) {
   .look-card.is-new { animation: none; }
   .style-tile__media img,
+  .reel__media img,
   .feature__banner img { transition: none; }
 }
 
@@ -603,9 +624,6 @@
    EASTER EGG, NOT A FEATURE: secret dark mode overrides (see the note in styles.css).
    Just us messing around. Developers: don't ship these rules; delete this block.
    ========================================================================== */
-/* The video cards would match the dark grey row, so lift them a step */
-[data-theme="dark"] .reel__link { background: var(--bb-button-light); }
-[data-theme="dark"] .reel__link:hover { background: var(--bb-button-light-hover); }
 /* The SEO box scrollbar, as on the taxon page */
 [data-theme="dark"] .gallery-copy__text::-webkit-scrollbar-track { background: var(--bb-block); }
 [data-theme="dark"] .gallery-copy__text::-webkit-scrollbar-thumb { background: var(--bb-rule-strong); }
