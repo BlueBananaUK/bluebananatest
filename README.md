@@ -18,6 +18,9 @@ The design source files (XD, PSDs) aren't in this repository, only the finished 
 | `taxon.html` | Taxon (product list) page for Alternative Clothing: same header, footer and cart drawer as the homepage |
 | `style-inspo.html` | Style Gallery page: the live style-inspo gallery rebuilt in the new style, with a Shop The Look panel |
 | `new-in.html` | New In page: new arrivals as a timeline of drops, with category and brand filters and "New Since Your Visit" |
+| `blog.html` | Main Blog Page: the live blog index rebuilt in the new style, with topic filters and Load More (see [Main Blog Page](#main-blog-page-bloghtml)) |
+| `css/blog.css` | Main Blog Page styles, built on the tokens and components in `styles.css` (breadcrumbs and Load More copied from `gallery.css`, the topic pills placed as the taxon page's sub taxon pills) |
+| `js/blog.js` | Main Blog Page: topic filters (kept in the address), Load More, Older Posts and the topic links |
 | `new-order-leaflet.html` | The A7 trifold piercing leaflet, outside and inside, scaled to fill the window. It's the leaflet's HTML export as supplied, with a fit-to-window script, the `noindex` tag and a "Back to Homepage" text link (same style as the till display page) added. Linked from Key Pages as "New Order Leaflet" |
 | `inner-circle-till-display.html` | The Inner Circle till display graphic (`images/display/inner-circle-till-display.jpg`, 1920 x 1080) shown as large as it fits on a white page, with a plain "Back to Homepage" text link above it. `noindex`. Linked from Key Pages as "Inner Circle Till Display", under Inner Circle Landing Page |
 | `sale-email.html` | The Sale email (selected clothing and accessories, plus the 2 for £65 band hoodies offer) in the new site style: a 600px table-based email with inline styles, so it can be pasted into Keap. Header image in `images/email/`. In this copy the Blue Banana logo links to the project homepage; the copy that gets sent should link to bluebanana.com. `noindex`. Linked from Key Pages as "Sale Email", under New Order Leaflet. Hand-off notes for sending are in the comment at the top of the file |
@@ -88,7 +91,7 @@ The yellow Loyalty button has gone from the header (as asked in the Word documen
 
 ## Key Pages menu (preview only)
 
-"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with the key page types grouped under headings: **Shop** (Homepage, New In, Category Page (Clothing), Product Page), **Basket & Checkout** (Cart Page, Checkout (One Step), Checkout (Multi-step)), **Customer Account** (Login Page, My Account Pages), **Style Galleries** (Style Gallery, Style Gallery (Witchy), Brand Profiles), **Inner Circle** (Inner Circle Landing Page, Inner Circle Till Display), **Piercing** (Piercing Booking, New Order Leaflet) and **Email Marketing** (Sale Email). (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
+"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with the key page types grouped under headings: **Shop** (Homepage, New In, Category Page (Clothing), Product Page), **Basket & Checkout** (Cart Page, Checkout (One Step), Checkout (Multi-step)), **Customer Account** (Login Page, My Account Pages), **Style Galleries** (Style Gallery, Style Gallery (Witchy), Brand Profiles), **Blog** (Main Blog Page), **Inner Circle** (Inner Circle Landing Page, Inner Circle Till Display), **Piercing** (Piercing Booking, New Order Leaflet) and **Email Marketing** (Sale Email). (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
 
 On phones it's an accordion in the burger menu. `loyalty/index.html` has no shop menu, so it has a small Key Pages dropdown in its header instead. Between 1180px and 1300px wide the category text drops to 11px so the extra item fits.
 
@@ -383,6 +386,32 @@ Changes from the live page:
 7. **Search engines:** the page has the same `noindex` tag as the other pages, plus a canonical link to the live gallery URL.
 
 Product photos: eight of the shots in `images/products` had a thin light-grey frame baked in from the live site (both sizes of each): the Banned Morena dress and Heartbreaker top, the Ragged Priest jeans and jorts, the Pierce The Veil and System Of A Down BYOB tees, and two hinged segment rings. The frame has been trimmed off the image files (cropped 2px, 3px on the 840 copies, and scaled back to size), so the homepage cards lose it too. Photos fetched from the live CDN may still have it.
+
+## Main Blog Page (`blog.html`)
+
+A rebuild of [bluebanana.com/en_GB/blogs](https://www.bluebanana.com/en_GB/blogs) using the components of the other pages. There's no XD for this page. The post titles, summaries, header images and categories were copied from the live blog on 16 Dec 2026: pages 1 to 4, the 40 newest posts, in the same order as the live listing. Every post links to its live page. It's linked from Key Pages as "Main Blog Page".
+
+From top to bottom:
+- Breadcrumbs (Home | Blog), the title and a short intro, which links to the Style Gallery.
+- **Topic pills:** All Posts plus the live blog's six categories (Style Guides, Gothic Style, Vintage Style, Festival Style, Cosplay Style, Piercing Style), with counts. They sit under the intro, placed and spaced as the taxon page's sub taxon pills, and the row scrolls sideways (swipe or mouse drag) when they don't fit. The choice is kept in the address (`blog.html?topic=piercing`), so a topic can be linked to. A filtered list ends with "View All N [Topic] Posts", linking to the live category, which also holds the older posts.
+- **Posts:** straight under the pills, in the live listing's order (newest first, top to bottom), 12 at a time with Load More: three across on desktop, two on tablets and one on phones. Each post shows its header image, its topic, title, summary and Read More.
+- **Older Posts:** once all the posts on the page show, Older Posts links to page 5 of the live blog.
+- The homepage's Newsletter Sign Up block.
+
+Without JavaScript every post shows, the pills are hidden and Older Posts is the only button.
+
+Changes from the live page:
+- The Hot Topics and Latest sidebar lists are gone. The five Hot Topics posts appear in the grid in their place in the live listing.
+- Posts are a grid with Load More and topic filters instead of ten posts a page with numbered pages.
+- Posts in no category show no topic (the five Featured Articles say "Featured Article" instead).
+
+### Before the Main Blog Page goes live
+
+1. **Posts (CMS):** the 40 posts are written into `blog.html` (built from the live listing). Render the posts (in the listing's order) and topic counts from the blog CMS, and page Load More / Older Posts from the server (the live listing pages with `?page=N`; there were 14 pages on 16 Dec 2026).
+2. **Topics:** each post's `data-cats` lists its categories, worked out from the live category pages. The pill counts are the posts on this page; "View All" uses each category's live total (`data-total`: 45, 15, 8, 11, 12 and 32). None of the 40 newest posts is in Vintage Style, so that pill shows 0 and a short notice with View All 8 Vintage Style Posts.
+3. **Category pages and Older Posts:** they link to the live blog and are marked `data-todo-url`. Point them at the rebuilt pages when they exist.
+4. **Images:** `images/blog` has 480 / 840 copies (2:1) of the live 925 x 462 header images. Three file names were tidied from the live ones (`festival-seaosn`, `footwear-promotino`, `dm-s-faq`). Six piercing posts share the same generic header image on the live site.
+5. **Search engines:** the page has the same `noindex` tag as the other pages, plus a canonical link to the live blog URL.
 
 ## New In page (`new-in.html`)
 
