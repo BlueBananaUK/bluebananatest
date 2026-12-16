@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Blue Banana Main Blog Page (blog.html)
+   A rebuild of bluebanana.com/en_GB/blogs in the upgraded style. Uses the tokens and components
+   in styles.css: header, footer, buttons, section titles, the newsletter block and the cart drawer.
+   Breadcrumbs, title and Load More are copied from css/gallery.css (the Style Gallery); the topic
+   pills are placed and spaced as the taxon page's sub taxon pills (css/taxon.css).
+   ========================================================================== */
+
+:root {
+  --blog-w: 1240px;
+  --blog-pad: 20px;
+}
+@media (min-width: 768px) {
+  :root { --blog-pad: 40px; }
+}
+
+.blog-page { overflow-x: clip; }
+
+.blog-head,
+.post-grid,
+.blog-empty {
+  width: min(var(--blog-w), 100% - 2 * var(--blog-pad));
+  margin-inline: auto;
+}
+
+/* ---------- Breadcrumbs (as css/gallery.css) ---------- */
+.crumbs { padding-top: 34px; }
+.crumbs__list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.crumbs__list::-webkit-scrollbar { display: none; }
+.crumbs__list li { display: flex; align-items: center; }
+.crumbs__list li:first-child { margin-left: auto; }
+.crumbs__list li:last-child { margin-right: auto; }
+.crumbs__list li + li::before { content: "|"; padding: 0 10px; }
+.crumbs__list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.crumbs__list a[aria-current] { text-decoration: none; cursor: default; }
+.crumbs__home { display: inline-grid; place-items: center; min-width: 24px; min-height: 24px; margin: -2px 0; }
+.crumbs__home .icon { width: 16px; height: 16px; }
+
+/* ---------- Title + intro (as .gallery-title and .gallery-intro) ---------- */
+.blog-title {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 36px;
+  letter-spacing: -.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.blog-intro {
+  max-width: 820px;
+  margin: 14px auto 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  text-align: center;
+}
+.blog-intro a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.blog-intro a:hover { text-decoration-thickness: 2px; }
+
+/* Small uppercase label over a post title (the table-style label spec) */
+.post-label {
+  display: block;
+  min-height: 14px;
+  color: var(--bb-muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* Post images: 2:1, as on the live blog. 10% black wash and a 5% zoom on hover, as product shots. */
+.post-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: var(--bb-block);
+}
+.post-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s var(--ease-out);
+}
+.post-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .1);
+  transition: background-color .3s;
+}
+.post-card__link:hover .post-card__media img { transform: scale(1.05); }
+.post-card__link:hover .post-card__media::after { background: rgba(0, 0, 0, .16); }
+
+.post-card__link:focus-visible { outline-offset: 3px; }
+
+/* ==========================================================================
+   Posts: straight under the title and intro
+   ========================================================================== */
+.latest { scroll-margin-top: calc(var(--header-h, 105px) + 20px); }
+
+/* Topic pills: placed and spaced as the taxon page's sub taxon pills (css/taxon.css .subtaxa):
+   inside the page column, 26px under the intro. Centred when they fit; when they don't, they start
+   at the column's left edge and the row scrolls sideways (swipe, trackpad or mouse drag). */
+.blog-bar {
+  width: min(var(--blog-w), 100% - 2 * var(--blog-pad));
+  margin: 26px auto 0;
+}
+.no-js .blog-bar { display: none; }
+.blog-bar__pills {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.blog-bar__pills::-webkit-scrollbar { display: none; }
+.blog-bar__pills > li { flex: none; }
+/* Centred while they all fit; from the left edge (and scrollable) when they don't */
+.blog-bar__pills > li:first-child { margin-left: auto; }
+.blog-bar__pills > li:last-child { margin-right: auto; }
+.blog-bar__pills.is-dragging { cursor: grabbing; user-select: none; }
+.blog-bar__pills.is-dragging .pill { pointer-events: none; }
+
+/* Pill (as css/taxon.css .pill, with the New In page's pressed state and count) */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 20px;
+  background: var(--bb-button-light);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+  transition: background-color .2s, color .2s;
+}
+.pill:hover,
+.pill[aria-pressed="true"] { background: var(--bb-ink); color: var(--bb-paper); }
+.pill__count { font-weight: 500; opacity: .65; font-variant-numeric: tabular-nums; }
+
+/* Post grid: 3 across on desktop, 2 on tablets, 1 on phones */
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 20px;
+  margin-top: 34px;
+}
+.post-grid > [hidden] { display: none; }
+.post-grid > .is-new { animation: post-in .4s var(--ease-out) both; }
+@keyframes post-in { from { opacity: 0; transform: translateY(8px); } }
+
+.post-card__inner { height: 100%; }
+.post-card__link { display: flex; flex-direction: column; height: 100%; }
+.post-card__link .post-label { margin-top: 16px; }
+.post-card__title {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.post-card__link:hover .post-card__title { text-decoration: underline; text-underline-offset: 3px; }
+.post-card__text {
+  display: -webkit-box;
+  margin-top: 8px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 21px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.post-card__more {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.post-card__more::after { content: " \203A"; }
+
+/* No posts for a topic in the newest 40: the basket notice style */
+.blog-empty {
+  margin-top: 34px;
+  padding: 14px 18px;
+  border-left: 4px solid var(--bb-yellow);
+  background: var(--bb-notice);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+}
+.blog-empty[hidden] { display: none; }
+
+/* ---------- Load More (as the Style Gallery) ---------- */
+.pager {
+  display: grid;
+  justify-items: center;
+  margin: 50px 0 0;
+  padding: 0 var(--blog-pad);
+  text-align: center;
+}
+.pager__status { font-size: 14px; font-weight: 500; line-height: 16px; font-variant-numeric: tabular-nums; }
+.pager__status:empty { display: none; }
+.pager__bar {
+  width: 200px;
+  height: 2px;
+  margin: 12px 0 18px;
+  background: var(--bb-button-light);
+}
+.pager__fill { display: block; height: 100%; background: var(--bb-ink); transition: width .4s var(--ease-out); }
+.pager__more { min-width: 160px; }
+.pager__cat { min-width: 215px; margin-top: 14px; }
+.pager [hidden] { display: none; }
+/* When the topic link is the only button, it sits where Load More would */
+.pager__more[hidden] + .pager__more[hidden] + .pager__cat { margin-top: 0; }
+
+.newsletter { margin-top: 70px; }
+
+/* ==========================================================================
+   Breakpoints
+   ========================================================================== */
+@media (max-width: 899.98px) {
+  .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; }
+  .post-card__title { font-size: 16px; line-height: 22px; }
+}
+
+@media (max-width: 599.98px) {
+  .crumbs { padding-top: 26px; }
+  .crumbs__list { font-size: 13px; }
+  .blog-title { margin-top: 18px; font-size: 30px; line-height: 34px; }
+  .blog-intro { margin-top: 12px; }
+  .blog-bar { margin-top: 24px; }
+  .post-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 26px; }
+  .post-card__link .post-label { margin-top: 14px; }
+  .pager { margin-top: 40px; }
+  .newsletter { margin-top: 50px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-grid > .is-new { animation: none; }
+  .post-card__media img { transition: none; }
+}
