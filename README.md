@@ -22,7 +22,8 @@ The design source files (XD, PSDs) aren't in this repository, only the finished 
 | `css/blog.css` | Main Blog Page styles, built on the tokens and components in `styles.css` (breadcrumbs and Load More copied from `gallery.css`, the topic pills placed as the taxon page's sub taxon pills) |
 | `js/blog.js` | Main Blog Page: topic filters (kept in the address), Load More, Older Posts and the topic links |
 | `blog-post.html` | Blog Post: the Xmas 2026 Gift Guide post rebuilt in the new style, with the Style Gallery's Featured Looks block and Shop The Look (see [Blog Post](#blog-post-blog-posthtml)) |
-| `css/blog-post.css` | Blog Post styles: the title block, the article text (plain editor elements), sale box, tags and Related Posts. Loads after `gallery.css`, which gives it the breadcrumbs, Featured Looks and Shop The Look |
+| `blog-<slug>.html` | The other 39 posts on the Main Blog Page, rebuilt the same way, one page each, named after the live post's URL (see [The other blog posts](#the-other-blog-posts-blog-slughtml)) |
+| `css/blog-post.css` | Styles for every blog post page: the title block, the article text (plain editor elements and the editor's extras), sale box, Featured Products, tags and Related Posts. Loads after `gallery.css`, which gives it the breadcrumbs, Featured Looks and Shop The Look |
 | `new-order-leaflet.html` | The A7 trifold piercing leaflet, outside and inside, scaled to fill the window. It's the leaflet's HTML export as supplied, with a fit-to-window script, the `noindex` tag and a "Back to Homepage" text link (same style as the till display page) added. Linked from Key Pages as "New Order Leaflet" |
 | `inner-circle-till-display.html` | The Inner Circle till display graphic (`images/display/inner-circle-till-display.jpg`, 1920 x 1080) shown as large as it fits on a white page, with a plain "Back to Homepage" text link above it. `noindex`. Linked from Key Pages as "Inner Circle Till Display", under Inner Circle Landing Page |
 | `sale-email.html` | The Sale email (selected clothing and accessories, plus the 2 for £65 band hoodies offer) in the new site style: a 600px table-based email with inline styles, so it can be pasted into Keap. Header image in `images/email/`. In this copy the Blue Banana logo links to the project homepage; the copy that gets sent should link to bluebanana.com. `noindex`. Linked from Key Pages as "Sale Email", under New Order Leaflet. Hand-off notes for sending are in the comment at the top of the file |
@@ -415,7 +416,7 @@ Changes from the live page:
 4. **Images:** `images/blog` has 480 / 840 copies (2:1) of the live 925 x 462 header images. Three file names were tidied from the live ones (`festival-seaosn`, `footwear-promotino`, `dm-s-faq`). Six piercing posts share the same generic header image on the live site.
 5. **Search engines:** the page has the same `noindex` tag as the other pages, plus a canonical link to the live blog URL.
 
-The Your Xmas 2026 Gift Guide card opens the rebuilt [Blog Post](#blog-post-blog-posthtml); every other post links to its live page.
+Every card opens its rebuilt post: the Your Xmas 2026 Gift Guide card opens [Blog Post](#blog-post-blog-posthtml), and the other 39 open their `blog-<slug>.html` page ([The other blog posts](#the-other-blog-posts-blog-slughtml)).
 
 ## Blog Post (`blog-post.html`)
 
@@ -428,7 +429,7 @@ From top to bottom:
 - **Featured Looks:** the live post's 21 Featured Images in the Style Gallery's Featured Looks block (grey backing, the homepage feature block: a square banner plus a two-row scroller). Each look opens Shop The Look, as on the Style Gallery, with its products, its brand profile and the full-size photo. It uses `css/gallery.css` and `js/gallery.js` as they are; the look data is the JSON in `#looks-data`.
 - **How The Sale Works** and the **gift guide:** the live copy, with the two offers as a bulleted list and the five ranges as a numbered list of links, each followed by its paragraph, as the live editor writes them.
 - **Appears In:** the live post's categories as small pills, and Back To The Blog.
-- **Related Posts:** the live post's six related posts as the blog's post cards in a scroller (three across on desktop, two on tablets, one and a bit on phones).
+- **Related Posts:** the live post's six related posts as the blog's post cards in a scroller (three across on desktop, two on tablets, one and a bit on phones). They open the rebuilt posts.
 - The homepage's Newsletter Sign Up block.
 
 Changes from the live page:
@@ -440,8 +441,36 @@ Changes from the live page:
 
 1. **Template (CMS):** the post is written into `blog-post.html`. Use it as the blog post template and render the title, summary, header image, body text, looks, tags and related posts from the blog CMS. The body text needs nothing beyond the editor. The Spend & Save sale box is the one custom block: make it an optional CMS block (heading, line of text, button) or drop it.
 2. **Looks:** `images/gallery` has 480 / 840 copies of the look photos (plus 1000 for the banner look). 13 of the 21 were already used on the Style Gallery pages, so the same files are shared. H&R London has no brand profile, so its looks show the brand name without a link.
-3. **Links:** the Appears In categories link to the live blog and are marked `data-todo-url`. Related Posts, product, range and sale links go to the live site.
+3. **Links:** the Appears In categories link to the live blog and are marked `data-todo-url`. Related Posts open the rebuilt posts; product, range and sale links go to the live site.
 4. **Search engines:** the page has the same `noindex` tag as the other pages, plus a canonical link to the live post URL.
+
+## The other blog posts (`blog-<slug>.html`)
+
+The other 39 posts on the Main Blog Page, rebuilt with the same layout and stylesheet as the [Blog Post](#blog-post-blog-posthtml). Each file is named after its live URL: `bluebanana.com/en_GB/blog/witchy-fashion-for-october` is `blog-witchy-fashion-for-october.html`. The copy, header images, Featured Images, Featured Products, tags and Related Posts were copied from the live posts on 17 Dec 2026. Each card on the Main Blog Page opens its post.
+
+Each page has, in the live post's order:
+- Breadcrumbs, the post's label as on its Main Blog Page card (the yellow Featured Article tag, or its topic such as Piercing Style in grey; six posts have no label), the title and the one-line summary, then the header image.
+- **The article text**, from the live editor. Headings are in Title Case, and a dash or colon at the end of a heading, or a dash used as a colon, is tidied ("Cursed Centrepieces- Tops" is now "Cursed Centrepieces: Tops"). Inline styles, empty paragraphs and the editor's wrappers are removed; the copy is otherwise as live.
+- **Featured Looks:** the live post's Featured Images in the Featured Looks block, with Shop The Look (38 posts; the Hair Dye Clearance post has none).
+- **Featured Products:** where the live post has a product slider (19 posts), the homepage product row with the same products and prices.
+- Appears In, Back To The Blog, **Related Posts** (up to 12, only posts that have a rebuilt page) and Newsletter Sign Up.
+
+The live editor can also place a few things besides text. Each gets one plain style in `css/blog-post.css`:
+- **Product cards:** the product photo beside its name, short description, price (sale price and was price, or Out Of Stock) and offer, on the grey block, the full width of the column. Several in a row stack.
+- **Link cards** (a link to a shop page shown as a preview): a dark button named after the page, such as Shop Alternative Footwear. The names are listed in `OEMBED_LABEL` in the build script.
+- **Images:** shown at their own size, at most the column width. The ear piercing chart has alt text describing it.
+- **YouTube video:** a 16:9 player from youtube-nocookie.com.
+- **Instagram posts** (three posts): Instagram's own embed, as on the live site. It shows a grey box with a link until Instagram's script loads.
+- **Tables** (the Piercing Size Guide): hairline borders and a grey header row, scrolling sideways on phones.
+
+### Before the other blog posts go live
+
+1. **Template (CMS):** these pages are written out from the live posts. They use the same template as `blog-post.html`; render them from the blog CMS rather than keeping 39 files.
+2. **Photos:** the look photos are in `images/gallery` (480 / 840, plus 1000 for each banner look). 44 are new; the rest were already used on the Style Gallery pages, so the files are shared. The product photos are in `images/products` at 480 only, the largest size the live site serves for them. In-article images are in `images/blog` as `body-*` files, and the new 925 header images sit beside their 480 / 840 copies.
+3. **Brands in Shop The Look:** looks already on the Style Gallery keep their brand. For new ones the brand comes from the caption: a brand with a profile page links to it, band tees link to Official Band Merch, and piercing photos have none.
+4. **Instagram:** the embeds load Instagram's script. Check it against the cookie policy before go-live.
+5. **Links:** Appears In categories are marked `data-todo-url`. Links to the 40 posts, the blog, New In and the Style Gallery pages open the rebuilt pages; everything else (products, ranges, two older posts) goes to the live site.
+6. **Search engines:** every page has the same `noindex` tag as the other pages, plus a canonical link to its live post.
 
 ## New In page (`new-in.html`)
 

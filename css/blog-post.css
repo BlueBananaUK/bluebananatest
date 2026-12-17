@@ -1,6 +1,6 @@
 /* ==========================================================================
    Blue Banana blog post (blog-post.html)
-   A rebuild of a live blog post in the upgraded style. Loads after styles.css and gallery.css:
+   Every rebuilt blog post (blog-post.html and blog-<slug>.html) in the upgraded style. Loads after styles.css and gallery.css:
    breadcrumbs, Featured Looks (.looks--featured, the homepage feature block) and the Shop The Look
    panel come from gallery.css. This file adds the article itself and Related Posts.
    ========================================================================== */
@@ -39,6 +39,10 @@
   letter-spacing: .08em;
   text-transform: uppercase;
 }
+/* Posts that aren't featured show their topic (as their Main Blog Page card) in the same box, unfilled */
+.entry-flag--topic { padding-inline: 0; background: none; color: var(--bb-muted); }
+/* Posts with no label: the title sits under the breadcrumbs at the Main Blog Page's gap */
+.crumbs + .entry-title { margin-top: 20px; }
 .entry-title {
   margin-top: 16px;
   font-family: var(--font-display);
@@ -102,9 +106,105 @@
 .entry-body li + li { margin-top: 8px; }
 .entry-body li::marker { font-weight: 700; }
 
-/* After the Featured Looks block */
-.looks--featured + .entry-body { margin-top: 0; }
-.looks--featured + .entry-body > h2:first-child { margin-top: 60px; }
+/* After the Featured Looks or Featured Products block */
+.looks--featured + .entry-body,
+.post-products + .entry-body { margin-top: 60px; }
+.entry-body > :first-child { margin-top: 0; }
+
+/* ---------- The blog editor's extras ----------
+   The live editor can also drop in images, link cards, product cards, video and Instagram embeds and
+   tables. Each gets one plain style here, so the content team needs nothing beyond the editor. */
+
+/* Images, at most their own size, centred */
+.entry-figure { text-align: center; }
+.entry-figure img { display: inline-block; max-width: 100%; height: auto; vertical-align: top; }
+
+/* Link cards: a dark button to the linked page */
+.entry-body > .entry-cta { margin-top: 26px; }
+.entry-body > .entry-cta + * { margin-top: 26px; }
+.entry-body .entry-cta a { font-weight: 700; text-decoration: none; }
+
+/* Video: 16:9, from youtube-nocookie.com */
+.entry-video { position: relative; aspect-ratio: 16 / 9; background: var(--bb-ink); }
+.entry-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Instagram: a grey box with a link until Instagram's script swaps in the post */
+.entry-insta { max-width: 540px; margin-inline: auto; padding: 24px; background: var(--bb-block); text-align: center; }
+/* Instagram's script sets an inline margin (none above, 12px below) on the post it swaps in, so the
+   12px buffer either side needs !important; the block after it sits 12px below, not the usual 18px. */
+/* .entry-insta is the box the build writes; when a post won't load (removed or private), Instagram's
+   script leaves that box but takes its instagram-media class away. */
+.entry-body .instagram-media,
+.entry-body .entry-insta { margin: 12px auto !important; }
+.entry-body .instagram-media + *,
+.entry-body .entry-insta + * { margin-top: 12px; }
+/* While a post loads, and for good when it won't, Instagram keeps its frame 2px tall and positioned
+   absolutely, which shows as a thin grey line. Hide it until Instagram puts it back in the flow. */
+.entry-body iframe.instagram-media[style*="position: absolute"] { visibility: hidden; }
+
+/* Quotes */
+.entry-body blockquote:not(.instagram-media, .entry-insta) { padding-left: 20px; border-left: 4px solid var(--bb-yellow); }
+
+/* Tables: hairline grid, grey header row, scrolls sideways on phones */
+.entry-table { overflow-x: auto; }
+.entry-table table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.entry-table th,
+.entry-table td { padding: 10px 12px; border: 1px solid var(--bb-rule); text-align: left; vertical-align: top; }
+.entry-table th { background: var(--bb-block); font-weight: 700; }
+
+/* Product cards: image beside name, short description and price, on the grey block. Always the full
+   column width; when the editor places several together they stack. */
+.entry-body .entry-products {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+.entry-body .entry-products > li + li { margin-top: 0; }
+.entry-body .entry-product__link {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  align-items: center;
+  height: 100%;
+  padding: 12px;
+  background: var(--bb-block);
+  font-weight: 500;
+  text-decoration: none;
+}
+.entry-product__media { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: #fff; }
+.entry-product__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+.entry-product__media::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .1); transition: background-color .3s; }
+.entry-product__link:hover .entry-product__media img { transform: scale(1.05); }
+.entry-product__link:hover .entry-product__media::after { background: rgba(0, 0, 0, .16); }
+.entry-product__copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.entry-product__name { font-size: 14px; font-weight: 700; line-height: 20px; }
+.entry-product__link:hover .entry-product__name { text-decoration: underline; text-underline-offset: 3px; }
+.entry-product__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 19px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.entry-product__price { font-size: 14px; font-weight: 700; line-height: 20px; }
+.entry-product__offer {
+  color: var(--bb-muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.price--out { color: var(--bb-muted); }
+
+/* ---------- Featured Products: the homepage product row, full width ---------- */
+.post-products { margin-top: 60px; }
+.post-products .looks__head { padding: 0 var(--entry-pad); }
+.post-products .scroller--row { width: min(1240px, 100% - 2 * var(--entry-pad)); margin: 0 auto; }
+.looks--featured + .post-products { margin-top: 50px; }
 
 /* Sale callout: an ink block (as the footer and newsletter) with a yellow button */
 .entry-offer {
@@ -251,12 +351,15 @@
    ========================================================================== */
 @media (max-width: 767.98px) {
   .entry-body > h2 { margin-top: 46px; font-size: 26px; line-height: 26px; }
-  .looks--featured + .entry-body > h2:first-child { margin-top: 48px; }
+  .looks--featured + .entry-body,
+  .post-products + .entry-body,
+  .post-products { margin-top: 48px; }
   .related { margin-top: 56px; }
 }
 
 @media (max-width: 599.98px) {
-  .entry-flag { margin-top: 18px; }
+  .entry-flag,
+  .crumbs + .entry-title { margin-top: 18px; }
   .entry-title { font-size: 30px; line-height: 30px; }
   .entry-standfirst { font-size: 15px; line-height: 22px; }
   .entry-hero { width: 100%; margin-top: 24px; }
@@ -264,10 +367,13 @@
   .entry-offer { padding: 24px 20px; }
   .entry-offer__title { font-size: 26px; line-height: 26px; }
   .entry-offer__btn { width: 100%; }
+  .entry-cta .btn { width: 100%; }
+  .entry-body .entry-product__link { grid-template-columns: 96px 1fr; gap: 14px; }
   .entry-foot { margin-top: 40px; }
   .post-page .newsletter { margin-top: 50px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rel-card__media img { transition: none; }
+  .rel-card__media img,
+  .entry-product__media img { transition: none; }
 }
