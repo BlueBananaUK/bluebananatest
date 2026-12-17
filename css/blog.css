@@ -70,16 +70,26 @@
 .blog-intro a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .blog-intro a:hover { text-decoration-thickness: 2px; }
 
-/* Small uppercase label over a post title (the table-style label spec) */
+/* Small uppercase label over a post title (the table-style label spec). Every label is 24px
+   tall (5px above and below the text), the height of the yellow Featured Article tag, so titles
+   line up across a row whichever label each card has. */
 .post-label {
   display: block;
-  min-height: 14px;
+  min-height: 24px;
+  padding-block: 5px;
   color: var(--bb-muted);
   font-size: 11px;
   font-weight: 700;
   line-height: 14px;
   letter-spacing: .08em;
   text-transform: uppercase;
+}
+/* Featured Article: black text on a yellow tag, as on the blog post page (css/blog-post.css .entry-flag) */
+.post-label--featured {
+  align-self: flex-start;
+  padding-inline: 9px;
+  background: var(--bb-yellow);
+  color: var(--bb-black);
 }
 
 /* Post images: 2:1, as on the live blog. 10% black wash and a 5% zoom on hover, as product shots. */
@@ -168,7 +178,7 @@
 
 .post-card__inner { height: 100%; }
 .post-card__link { display: flex; flex-direction: column; height: 100%; }
-.post-card__link .post-label { margin-top: 16px; }
+.post-card__link .post-label { margin-top: 11px; }
 .post-card__title {
   margin-top: 8px;
   font-size: 18px;
@@ -248,7 +258,7 @@
   .blog-intro { margin-top: 12px; }
   .blog-bar { margin-top: 24px; }
   .post-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 26px; }
-  .post-card__link .post-label { margin-top: 14px; }
+  .post-card__link .post-label { margin-top: 9px; }
   .pager { margin-top: 40px; }
   .newsletter { margin-top: 50px; }
 }
