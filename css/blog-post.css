@@ -24,10 +24,12 @@
 
 /* ---------- Title block ---------- */
 .entry-head { text-align: center; }
-/* Black text on yellow, as the blog's Featured Article tag */
+/* Black text on yellow, as the blog's Featured Article tag. Shrink-wrapped and centred as a table,
+   so it sits in no line box and its top is exactly 20px under the breadcrumbs, the same gap as
+   the Main Blog Page's title (css/blog.css .blog-title). */
 .entry-flag {
-  display: inline-block;
-  margin-top: 26px;
+  display: table;
+  margin: 20px auto 0;
   padding: 5px 9px;
   background: var(--bb-yellow);
   color: var(--bb-black);
@@ -254,7 +256,7 @@
 }
 
 @media (max-width: 599.98px) {
-  .entry-flag { margin-top: 22px; }
+  .entry-flag { margin-top: 18px; }
   .entry-title { font-size: 30px; line-height: 30px; }
   .entry-standfirst { font-size: 15px; line-height: 22px; }
   .entry-hero { width: 100%; margin-top: 24px; }
