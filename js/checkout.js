@@ -1,8 +1,11 @@
 /* Blue Banana One Step checkout (checkout.html)
    One-page checkout: express buttons, contact, delivery address with address
-   finder, delivery methods with dates, payment (card, PayPal, Klarna), billing
+   finder, delivery methods with dates, payment (card, PayPal, Klarna: all paid
+   on the provider's own page), billing
    address, terms, order summary with discount code / gift card, the "Phone
    Lines Open" box, and the order confirmation.
+   Step by step: only Contact shows at first; each section appears once the one
+   before it is filled in correctly.
    Delivery rules, demo data and checks are shared with the Multi-step checkout
    in js/checkout-core.js.
    No payment is taken: Place Order shows the confirmation after a short pause. */
@@ -81,7 +84,7 @@
     out.code.textContent = discount ? `(${discount.code})` : '';
     out.discount.textContent = `−${gbp.format(t.off)}`;
     out.method.textContent = t.method ? `(${t.method.name})` : '';
-    const deliveryText = t.method ? (t.delivery === 0 ? 'Free' : gbp.format(t.delivery)) : 'Enter address';
+    const deliveryText = t.method ? (t.delivery === 0 ? 'Free' : gbp.format(t.delivery)) : (methods.length ? 'Choose method' : 'Enter address');
     out.delivery.textContent = deliveryText;
     out['delivery-2'].textContent = t.method ? deliveryText : '—';
     out.total.textContent = gbp.format(t.total);
@@ -93,7 +96,8 @@
     const pay = form.elements.payment.value;
     placeLabel.textContent = pay === 'paypal' ? 'Continue to PayPal'
       : pay === 'klarna' ? 'Continue to Klarna'
-      : `Pay ${gbp.format(t.total)} Securely`;
+      : 'Continue to Secure Payment';
+    progress();
   }
 
   /* ---------- Delivery methods ---------- */
@@ -101,6 +105,7 @@
   const methodsList = $('[data-methods-list]');
   const methodsEmpty = $('[data-methods-empty]');
   const freeNote = $('[data-free-note]');
+  const methodError = $('#method-error');
 
   function renderMethods() {
     const country = countrySelect.value;
@@ -113,7 +118,8 @@
 
     methodsEmpty.hidden = ready;
     methodsBox.hidden = !ready;
-    if (!methods.some((m) => m.id === methodId)) methodId = methods.length ? methods[0].id : null;
+    // Nothing is chosen at first: the customer picks a method, which brings up Payment.
+    if (!methods.some((m) => m.id === methodId)) methodId = null;
 
     methodsList.replaceChildren(...methods.map((m) => {
       const input = el('input', { type: 'radio', name: 'shipping', value: m.id });
@@ -146,6 +152,7 @@
   methodsList.addEventListener('change', (e) => {
     if (e.target.name !== 'shipping') return;
     methodId = e.target.value;
+    methodError.hidden = true;
     update();
     const t = totals();
     announce(`${t.method.name} selected. Total ${gbp.format(t.total)}.`);
@@ -153,8 +160,6 @@
 
   /* ---------- Validation ---------- */
   const billingOn = () => !field('billing_same').checked;
-  const cardOn = () => form.elements.payment.value === 'card';
-  const { digits } = C;
 
   // Returns the problem with a field, or '' when it's fine. null means "don't check this one now".
   function problem(input) {
@@ -168,28 +173,6 @@
       case 'county': return v || !input.required ? '' : `Enter your ${C.countryRules(countrySelect.value).county.toLowerCase()}`;
       case 'postcode': return C.postcodeProblem(v, countrySelect.value);
       case 'phone': return C.phoneProblem(v);
-      case 'card_number': {
-        if (!cardOn()) return null;
-        const n = digits(v);
-        if (!n) return 'Enter your card number';
-        return n.length >= 13 && n.length <= 19 && C.luhn(n) ? '' : 'Check your card number';
-      }
-      case 'card_expiry': {
-        if (!cardOn()) return null;
-        const m = v.match(/^(\d{2})\s*\/\s*(\d{2})$/);
-        if (!m) return 'Enter the expiry date as MM / YY';
-        const month = Number(m[1]);
-        const year = 2000 + Number(m[2]);
-        if (month < 1 || month > 12) return 'Enter a month from 01 to 12';
-        const now = new Date();
-        return year > now.getFullYear() || (year === now.getFullYear() && month >= now.getMonth() + 1) ? '' : 'This card has expired';
-      }
-      case 'card_cvc': {
-        if (!cardOn()) return null;
-        const need = C.cardBrand(field('card_number').value) === 'American Express' ? 4 : 3;
-        return digits(v).length === need ? '' : `Enter the ${need}-digit security code`;
-      }
-      case 'card_name': if (!cardOn()) return null; return v ? '' : 'Enter the name on your card';
       case 'b_first_name': if (!billingOn()) return null; return v ? '' : 'Enter the first name for billing';
       case 'b_last_name': if (!billingOn()) return null; return v ? '' : 'Enter the last name for billing';
       case 'b_address1': if (!billingOn()) return null; return v ? '' : 'Enter your billing address';
@@ -215,7 +198,7 @@
     return message === '';
   }
 
-  const checked = $$('input, select', form).filter((input) => problem(input) !== null || /^(card_|b_)/.test(input.name));
+  const checked = $$('input, select', form).filter((input) => problem(input) !== null || /^b_/.test(input.name));
 
   /* ---------- Address finder (combobox on Address line 1) ---------- */
   const finder = C.addressFinder({
@@ -247,9 +230,11 @@
     const input = e.target;
     if (input.getAttribute('aria-invalid') === 'true') check(input);
     if (['postcode', 'address1'].includes(input.name)) renderMethods();
+    progress();
   });
   form.addEventListener('change', (e) => {
     if (e.target.name === 'terms') check(e.target);
+    progress();
   });
 
   /* ---------- Country ---------- */
@@ -270,28 +255,8 @@
   const panels = $$('[data-pay-panel]');
   $$('[data-pay-option]').forEach((radio) => radio.addEventListener('change', () => {
     panels.forEach((panel) => { panel.hidden = panel.dataset.payPanel !== radio.value; });
-    if (radio.value !== 'card') $$('[data-pay-panel="card"] input').forEach((input) => setError(input, ''));
     update();
   }));
-
-  // Card number in groups (4-6-5 for Amex), expiry as MM / YY
-  const cardNumber = $('[data-card-number]');
-  cardNumber.addEventListener('input', () => {
-    const n = digits(cardNumber.value).slice(0, 19);
-    const groups = C.cardBrand(n) === 'American Express' ? [4, 6, 5] : [4, 4, 4, 4, 3];
-    const parts = [];
-    let at = 0;
-    groups.forEach((size) => { if (at < n.length) { parts.push(n.slice(at, at + size)); at += size; } });
-    cardNumber.value = parts.join(' ');
-  });
-  const cardExpiry = $('[data-card-expiry]');
-  cardExpiry.addEventListener('input', (e) => {
-    let n = digits(cardExpiry.value).slice(0, 4);
-    if (n.length === 1 && Number(n) > 1) n = `0${n}`;
-    const deleting = e.inputType && e.inputType.startsWith('delete');
-    cardExpiry.value = n.length > 2 || (n.length === 2 && !deleting) ? `${n.slice(0, 2)} / ${n.slice(2)}` : n;
-  });
-  $('[data-card-cvc]').addEventListener('input', (e) => { e.target.value = digits(e.target.value).slice(0, 4); });
 
   // Billing address
   const billingSame = $('[data-billing-same]');
@@ -301,6 +266,45 @@
     if (billingSame.checked) $$('input', billing).forEach((input) => setError(input, ''));
     else field('b_first_name').focus();
   });
+
+  /* ---------- Step by step ----------
+     Only Contact shows at first. Each section appears once the one before it is
+     filled in correctly: a valid email brings up Delivery, a complete address
+     brings up Delivery Method, choosing a method brings up Payment, and a payment
+     choice (plus the billing address, if it's different) brings up Place Order.
+     A section stays once it has appeared, so nothing jumps away while someone
+     goes back to change an earlier answer; Place Order checks everything again. */
+  const stages = $$('[data-stage]', form);
+  const addressNames = ['first_name', 'last_name', 'address1', 'city', 'county', 'postcode', 'phone'];
+  const billingNames = ['b_first_name', 'b_last_name', 'b_address1', 'b_city', 'b_postcode'];
+  const fine = (name) => !problem(field(name)); // '' (fine) or null (not needed)
+  let reached = 0;
+
+  function stageDone(stage) {
+    switch (stage) {
+      case 'contact': return fine('email');
+      case 'delivery': return addressNames.every(fine) && methods.length > 0;
+      case 'method': return Boolean(methodId);
+      case 'payment': return Boolean(form.elements.payment.value) && (!billingOn() || billingNames.every(fine));
+      default: return false;
+    }
+  }
+
+  function progress() {
+    let next = reached;
+    while (next < stages.length - 1 && stageDone(stages[next].dataset.stage)) next += 1;
+    if (next === reached) return;
+    const shown = [];
+    for (let i = reached + 1; i <= next; i += 1) {
+      stages[i].hidden = false;
+      stages[i].classList.add('is-revealed');
+      shown.push(stages[i].querySelector('h2').textContent.trim());
+    }
+    reached = next;
+    announce(`${shown.join(' and ')} now showing below.`);
+  }
+
+  stages.forEach((stage, i) => { if (i > 0) stage.hidden = true; });
 
   /* ---------- Express checkout (demo) ---------- */
   const expressMsg = $('[data-express-msg]');
@@ -375,6 +379,7 @@
     Object.entries(C.DEMO_DETAILS).forEach(([name, value]) => { if (field(name)) field(name).value = value; });
     $$('input, select', form).forEach((input) => { if (checked.includes(input) && input.type !== 'checkbox') check(input); });
     renderMethods();
+    if (!methodId && methods.length) { methodId = methods[0].id; renderMethods(); }
     announce('Demo details filled in.');
     field('terms').focus();
   });
@@ -387,7 +392,11 @@
     e.preventDefault();
     finder.close();
     const bad = checked.filter((input) => !check(input));
-    if (!methodId) {
+    if (!methodId && methods.length) {
+      methodError.textContent = 'Choose a delivery method';
+      methodError.hidden = false;
+      bad.push($('input[name="shipping"]', methodsList));
+    } else if (!methodId) {
       // No delivery options yet means the address isn't complete; the postcode error says why.
       if (!bad.includes(field('postcode'))) bad.push(field('postcode'));
       setError(field('postcode'), C.postcodeProblem(field('postcode').value, countrySelect.value) || 'Enter your postcode to see delivery options');
@@ -430,7 +439,7 @@
       `${t.method.text ? 'Delivery' : 'Expected'}: ${C.dateText(t.method)}`);
     $('[data-done-payment]').textContent = pay === 'paypal' ? `PayPal · ${gbp.format(t.total)}`
       : pay === 'klarna' ? `Klarna, Pay in 3 · ${gbp.format(t.total)}`
-      : `${C.cardBrand(field('card_number').value)} ending ${digits(field('card_number').value).slice(-4)} · ${gbp.format(t.total)}`;
+      : `Card · ${gbp.format(t.total)}`; // Hand-off: the card provider can return the card type and last 4 digits
 
     form.hidden = true;
     page.classList.add('is-done');

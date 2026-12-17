@@ -124,8 +124,11 @@
             <p class="summary__or"><span>Or check out below</span></p>
           </section>
 
+          <!-- Step by step: only Contact shows at first. Each section below (data-stage) appears once
+               the one before it is filled in correctly (js/checkout.js, "Step by step"). -->
+
           <!-- ---------- 1. Contact ---------- -->
-          <section class="co-section" aria-labelledby="contact-title">
+          <section class="co-section" aria-labelledby="contact-title" data-stage="contact">
             <div class="co-section__head">
               <h2 class="co-section__title" id="contact-title">Contact</h2>
               <a class="text-link co-section__aside" href="login.html">Sign In</a>
@@ -145,7 +148,7 @@
           </section>
 
           <!-- ---------- 2. Delivery address ---------- -->
-          <section class="co-section" aria-labelledby="delivery-title">
+          <section class="co-section" aria-labelledby="delivery-title" data-stage="delivery">
             <div class="co-section__head">
               <h2 class="co-section__title" id="delivery-title">Delivery</h2>
             </div>
@@ -235,7 +238,7 @@
           <!-- ---------- 3. Delivery method ----------
                Hand-off: methods, prices and dates should come from the platform's shipping
                rules (see SHIPPING in checkout.js). -->
-          <section class="co-section" aria-labelledby="method-title">
+          <section class="co-section" aria-labelledby="method-title" data-stage="method">
             <div class="co-section__head">
               <h2 class="co-section__title" id="method-title">Delivery Method</h2>
             </div>
@@ -256,7 +259,7 @@
           </section>
 
           <!-- ---------- 4. Payment ---------- -->
-          <section class="co-section" aria-labelledby="payment-title">
+          <section class="co-section" aria-labelledby="payment-title" data-stage="payment">
             <div class="co-section__head">
               <h2 class="co-section__title" id="payment-title">Payment</h2>
             </div>
@@ -291,9 +294,8 @@
                 </label>
               </div>
 
-              <!-- Card. Hand-off: these four fields are stand-ins. Replace them with the payment
-                   provider's hosted card fields (Opayo, formerly Sage Pay, or Mollie Components)
-                   so card numbers never touch our servers. -->
+              <!-- Card: paid off site. Hand-off: after Place Order, redirect to the card payment
+                   provider's hosted payment page, then show the confirmation when the customer returns. -->
               <div class="co-pay__panel" data-pay-panel="card">
                 <p class="co-cards" aria-label="Accepted cards: Visa, Mastercard, Maestro and American Express">
                   <span class="co-cards__badge co-cards__badge--visa" aria-hidden="true">VISA</span>
@@ -301,32 +303,7 @@
                   <span class="co-cards__badge co-cards__badge--maestro" aria-hidden="true"><i></i><i></i></span>
                   <span class="co-cards__badge co-cards__badge--amex" aria-hidden="true">AMEX</span>
                 </p>
-                <div class="co-fields">
-                  <div class="co-field">
-                    <input class="co-input co-input--mono" id="card-number" name="card_number" type="text" inputmode="numeric" autocomplete="cc-number" placeholder=" " maxlength="23" aria-describedby="card-number-error" data-card-number>
-                    <label for="card-number">Card number</label>
-                    <svg class="icon co-field__icon" aria-hidden="true"><use href="#i-lock"></use></svg>
-                    <p class="co-error" id="card-number-error" hidden></p>
-                  </div>
-                  <div class="co-grid2">
-                    <div class="co-field">
-                      <input class="co-input co-input--mono" id="card-expiry" name="card_expiry" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder=" " maxlength="7" aria-describedby="card-expiry-error" data-card-expiry>
-                      <label for="card-expiry">Expiry date (MM / YY)</label>
-                      <p class="co-error" id="card-expiry-error" hidden></p>
-                    </div>
-                    <div class="co-field">
-                      <input class="co-input co-input--mono" id="card-cvc" name="card_cvc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder=" " maxlength="4" aria-describedby="card-cvc-hint card-cvc-error" data-card-cvc>
-                      <label for="card-cvc">Security code</label>
-                      <p class="co-hint" id="card-cvc-hint">The last 3 digits on the back (4 on the front for Amex).</p>
-                      <p class="co-error" id="card-cvc-error" hidden></p>
-                    </div>
-                  </div>
-                  <div class="co-field">
-                    <input class="co-input" id="card-name" name="card_name" type="text" autocomplete="cc-name" placeholder=" " aria-describedby="card-name-error" data-card-name>
-                    <label for="card-name">Name on card</label>
-                    <p class="co-error" id="card-name-error" hidden></p>
-                  </div>
-                </div>
+                <p>After you press <strong>Continue to Secure Payment</strong> you’ll go to our payment provider’s secure page to enter your card details and pay, then come back here to see your order confirmation.</p>
               </div>
 
               <div class="co-pay__panel" data-pay-panel="paypal" hidden>
@@ -405,7 +382,7 @@
           </section>
 
           <!-- ---------- 5. Place order ---------- -->
-          <section class="co-section co-section--place" aria-labelledby="place-title">
+          <section class="co-section co-section--place" aria-labelledby="place-title" data-stage="place">
             <h2 class="sr-only" id="place-title">Place your order</h2>
 
             <!-- Phones and tablets: the totals again, right above the button -->

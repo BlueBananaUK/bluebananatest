@@ -151,6 +151,10 @@
 
 /* ---------- Sections ---------- */
 .co-section { padding-top: 26px; }
+.co-section[hidden] { display: none; }
+/* Step by step: a section fades in when the one before it is filled in */
+.co-section.is-revealed { animation: co-reveal .35s var(--ease-out) both; }
+@keyframes co-reveal { from { opacity: 0; transform: translateY(8px); } }
 .co-section__head {
   display: flex;
   align-items: baseline;
@@ -758,4 +762,5 @@
 @media (prefers-reduced-motion: reduce) {
   .co-input, .co-field > label, .co-radio::after, .co-done, .co-side.is-open { transition: none; animation: none; }
   .co-help__status.is-open::after { animation: none; }
+  .co-section.is-revealed { animation: none; }
 }
