@@ -1,0 +1,1399 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outfit Builder, Create Your Alternative Outfit | Blue Banana</title>
+  <meta name="description" content="Build your own alternative outfit. Pick an aesthetic, from gothic to kawaii, then mix and match tops, bottoms, footwear, jewellery and accessories.">
+  <meta name="theme-color" content="#1d1c1b">
+  <!-- Preview copy: keeps search engines from indexing it. Remove when this goes into the live site. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="https://cdn.bluebanana.com/prod/build/shop/assets/images/bluebanana/favicon/favicon.f28c8ea2.ico">
+  <link rel="apple-touch-icon" href="https://cdn.bluebanana.com/prod/build/shop/assets/images/bluebanana/favicon/apple-touch-icon.adec6893.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@800&amp;family=Montserrat:wght@400;500;700;800&amp;display=swap">
+  <!-- EASTER EGG, NOT A FEATURE: a secret dark mode we added for fun. The site is always light; typing
+       up, up, down, down, left, right on the arrow keys toggles dark (js/main.js), saved as bb-theme.
+       Developers: please don't build this into the live site. Delete this script along with the
+       easter egg block in js/main.js and the dark blocks in the stylesheets. -->
+  <script>try{if(localStorage.getItem('bb-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/outfit-builder.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('bb-menu-mode')==='instore')document.documentElement.classList.add('menu-instore')}catch(e){}</script>
+  <script src="js/main.js" defer></script>
+  <script src="js/outfit-builder.js" defer></script>
+</head>
+<body>
+<!-- Icon sprite. Search, user, bag, house and star glyphs:
+     Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com
+     License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc. -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="64 64 512 512"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z"/></symbol>
+  <symbol id="i-user" viewBox="112 72 416 504"><path d="M320 312C386.3 312 440 258.3 440 192C440 125.7 386.3 72 320 72C253.7 72 200 125.7 200 192C200 258.3 253.7 312 320 312zM290.3 368C191.8 368 112 447.8 112 546.3C112 562.7 125.3 576 141.7 576L498.3 576C514.7 576 528 562.7 528 546.3C528 447.8 448.2 368 349.7 368L290.3 368z"/></symbol>
+  <symbol id="i-bag" viewBox="96 32 448 512"><path d="M256 144C256 108.7 284.7 80 320 80C355.3 80 384 108.7 384 144L384 192L256 192L256 144zM208 192L144 192C117.5 192 96 213.5 96 240L96 448C96 501 139 544 192 544L448 544C501 544 544 501 544 448L544 240C544 213.5 522.5 192 496 192L432 192L432 144C432 82.1 381.9 32 320 32C258.1 32 208 82.1 208 144L208 192zM232 240C245.3 240 256 250.7 256 264C256 277.3 245.3 288 232 288C218.7 288 208 277.3 208 264C208 250.7 218.7 240 232 240zM384 264C384 250.7 394.7 240 408 240C421.3 240 432 250.7 432 264C432 277.3 421.3 288 408 288C394.7 288 384 277.3 384 264z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M8.5 4.5 16 12l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-burger" viewBox="0 0 27 23"><path d="M2 2.5h23M2 11.5h23M2 20.5h23" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="44 30 554 532"><path d="M341.5 45.1C337.4 37.1 329.1 32 320.1 32C311.1 32 302.8 37.1 298.7 45.1L225.1 189.3L65.2 214.7C56.3 216.1 48.9 222.4 46.1 231C43.3 239.6 45.6 249 51.9 255.4L166.3 369.9L141.1 529.8C139.7 538.7 143.4 547.7 150.7 553C158 558.3 167.6 559.1 175.7 555L320.1 481.6L464.4 555C472.4 559.1 482.1 558.3 489.4 553C496.7 547.7 500.4 538.8 499 529.8L473.7 369.9L588.1 255.4C594.5 249 596.7 239.6 593.9 231C591.1 222.4 583.8 216.1 574.8 214.7L415 189.3L341.5 45.1z"/></symbol>
+  <symbol id="i-shop" viewBox="48 96 544 448"><path d="M53.5 245.1L110.3 131.4C121.2 109.7 143.3 96 167.6 96L472.5 96C496.7 96 518.9 109.7 529.7 131.4L586.5 245.1C590.1 252.3 592 260.2 592 268.3C592 295.6 570.8 318 544 319.9L544 512C544 529.7 529.7 544 512 544C494.3 544 480 529.7 480 512L480 320L384 320L384 496C384 522.5 362.5 544 336 544L144 544C117.5 544 96 522.5 96 496L96 319.9C69.2 318 48 295.6 48 268.3C48 260.3 49.9 252.3 53.5 245.1zM160 320L160 432C160 440.8 167.2 448 176 448L304 448C312.8 448 320 440.8 320 432L320 320L160 320z"/></symbol>
+  <symbol id="i-house" viewBox="64 64 512 512"><path d="M341.8 72.6C329.5 61.2 310.5 61.2 298.3 72.6L74.3 280.6C64.7 289.6 61.5 303.5 66.3 315.7C71.1 327.9 82.8 336 96 336L112 336L112 512C112 547.3 140.7 576 176 576L464 576C499.3 576 528 547.3 528 512L528 336L544 336C557.2 336 569 327.9 573.8 315.7C578.6 303.5 575.4 289.5 565.8 280.6L341.8 72.6zM304 384L336 384C362.5 384 384 405.5 384 432L384 528L256 528L256 432C256 405.5 277.5 384 304 384z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.5v17L20.5 12z"/></symbol>
+  <!-- Outfit Builder theme icons, one per aesthetic (drawn for this page) -->
+  <symbol id="t-gothic" viewBox="0 0 100 100"><path d="M50 38h-4l-4-9-3 12C32 42 28 38 27 30 16 32 6 42 2 56c7-5 14-4 18 2 6-5 12-3 15 4 6-2 12 3 15 12 3-9 9-14 15-12 3-7 9-9 15-4 4-6 11-7 18-2-4-14-14-24-25-26-1 8-5 12-12 11l-3-12-4 9z"/></symbol>
+  <symbol id="t-witchy" viewBox="0 0 100 100"><path d="M60 8A43 43 0 1 0 92 66 35 35 0 0 1 60 8z"/><path d="M80 20c1 10 5 14 14 15-9 1-13 5-14 15-1-10-5-14-14-15 9-1 13-5 14-15z"/></symbol>
+  <symbol id="t-punk" viewBox="0 0 100 100"><g transform="rotate(-45 50 50)"><path d="M74 38 18 41M74 62H18" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="12" cy="51.5" r="10.5" fill="none" stroke="currentColor" stroke-width="6"/><path d="M72 32h16a12 12 0 0 1 12 12v12a12 12 0 0 1-12 12H72z"/></g></symbol>
+  <symbol id="t-grunge" viewBox="0 0 100 100"><ellipse cx="50" cy="23" rx="11.5" ry="19" transform="rotate(0 50 50)"/><ellipse cx="50" cy="23" rx="11.5" ry="19" transform="rotate(45 50 50)"/><ellipse cx="50" cy="23" rx="11.5" ry="19" transform="rotate(90 50 50)"/><ellipse cx="50" cy="23" rx="11.5" ry="19" transform="rotate(135 50 50)"/><ellipse cx="50" cy="23" rx="11.5" ry="19" transform="rotate(180 50 50)"/><ellipse cx="50" cy="23" rx="11.5" ry="19" transform="rotate(225 50 50)"/><ellipse cx="50" cy="23" rx="11.5" ry="19" transform="rotate(270 50 50)"/><ellipse cx="50" cy="23" rx="11.5" ry="19" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="13" style="fill:var(--theme-bg)"/></symbol>
+  <symbol id="t-kawaii" viewBox="0 0 100 100"><path d="M50 7c2 28 15 41 43 43-28 2-41 15-43 43-2-28-15-41-43-43 28-2 41-15 43-43z" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round"/></symbol>
+  <symbol id="t-band-merch" viewBox="0 0 100 100"><path d="M60 3 17 56h28l-9 41 47-59H54L68 3z"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============================== HEADER ============================== -->
+<header class="site-header" id="site-header">
+  <div class="site-header__bar">
+    <div class="site-header__left">
+      <button class="icon-btn nav-open" type="button" aria-controls="site-nav" aria-expanded="false" data-nav-open>
+        <svg class="icon icon--burger" aria-hidden="true"><use href="#i-burger"></use></svg>
+        <span class="sr-only">Open menu</span>
+      </button>
+      <a class="header-link header-link--account" href="login.html">
+        <svg class="icon icon--user" aria-hidden="true"><use href="#i-user"></use></svg>
+        <span class="header-link__label">Sign In</span>
+      </a>
+      <div class="locale" data-dropdown>
+        <button class="header-link locale__btn" type="button" aria-expanded="false" aria-controls="locale-menu" data-dropdown-toggle>
+          <span class="sr-only">Change country and currency. Current: </span>GB/£
+        </button>
+        <ul class="locale__menu" id="locale-menu" data-dropdown-menu>
+          <li><a href="https://www.bluebanana.com/en_GB/" aria-current="true">English (UK) &middot; £</a></li>
+          <li><a href="https://www.bluebanana.com/en_US/">English (US)</a></li>
+          <li><a href="https://www.bluebanana.com/fr_FR/" lang="fr">Français</a></li>
+          <li><a href="https://www.bluebanana.com/de_DE/" lang="de">Deutsch</a></li>
+          <li><a href="https://www.bluebanana.com/it_IT/" lang="it">Italiano</a></li>
+          <li><a href="https://www.bluebanana.com/es_ES/" lang="es">Español</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <a class="site-logo" href="index.html">
+      <img src="images/brand/blue-banana-logo.png" width="327" height="27" alt="Blue Banana">
+    </a>
+
+    <div class="site-header__right">
+      <button class="header-link header-link--search" type="button" aria-controls="site-search" aria-expanded="false" data-search-toggle>
+        <svg class="icon icon--search" aria-hidden="true"><use href="#i-search"></use></svg>
+        <span class="header-link__label">Search</span>
+      </button>
+      <button class="header-link header-link--bag" type="button" aria-controls="cart-drawer" aria-expanded="false" aria-label="View cart" data-cart-open>
+        <svg class="icon icon--bag" aria-hidden="true"><use href="#i-bag"></use></svg>
+        <span class="bag-count" data-cart-count aria-hidden="true" hidden>0</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav-backdrop" data-nav-close></div>
+
+  <!-- One nav for every screen size: a hover mega menu on desktop, a slide-in accordion on mobile. -->
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <div class="site-nav__head">
+      <a class="site-nav__account" href="login.html">
+        <svg class="icon icon--user" aria-hidden="true"><use href="#i-user"></use></svg>
+        <span>Login</span>
+      </a>
+      <button class="icon-btn" type="button" data-nav-close>
+        <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"></use></svg>
+        <span class="sr-only">Close menu</span>
+      </button>
+    </div>
+
+    <!-- Online / In-store tabs (phones and tablets): swap the whole menu between the shop and the
+         piercing studios (iPhone 14 Pro Max – 7 / 8). The choice lasts for the visit (sessionStorage). -->
+    <div class="menu-mode" role="group" aria-label="Choose a menu">
+      <button class="menu-mode__btn" type="button" aria-pressed="true" aria-controls="menu-online" data-menu-mode="online">Online</button>
+      <button class="menu-mode__btn" type="button" aria-pressed="false" aria-controls="menu-instore" data-menu-mode="instore">In-store</button>
+    </div>
+
+    <!-- Desktop: opens the In-Store side panel (after the header) -->
+    <button class="instore-btn" type="button" aria-haspopup="dialog" aria-controls="instore-panel" aria-expanded="false" data-instore-open>
+      <svg class="icon icon--shop" aria-hidden="true"><use href="#i-shop"></use></svg>
+      <span>In-Store Services</span>
+    </button>
+
+    <!-- ============ ONLINE MENU ============ -->
+    <ul class="site-nav__list" id="menu-online" data-menu-panel="online">
+      <li class="site-nav__item">
+        <a class="site-nav__link" href="new-in.html">New In</a>
+      </li>
+
+      <!-- CLOTHING -->
+      <li class="site-nav__item has-mega">
+        <a class="site-nav__link" href="taxon.html">Clothing</a>
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="mega-clothing">
+          <span class="site-nav__toggle-label">Clothing<span class="sr-only"> menu</span></span>
+          <svg class="icon icon--chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </button>
+        <div class="mega" id="mega-clothing">
+          <div class="mega__inner">
+            <a class="mega__all" href="taxon.html">Shop All Clothing</a>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Clothing</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/alternative-dresses">Dresses</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/alternative-hoodies">Hoodies &amp; Sweatshirts</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/coats-jackets">Jackets &amp; Coats</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/alternative-trousers">Jeans &amp; Trousers</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/jumpers-cardigans">Jumpers &amp; Cardigans</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/pinafores-and-dungarees">Pinafores &amp; Dungarees</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/alternative-shirts-tops">Shirts &amp; Tops</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/alternative-skirts-shorts">Skirts</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/alternative-t-shirts">T Shirts &amp; Vests</a></li>
+                  <li><a class="mega__more" href="taxon.html">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Brands</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/banned-clothing">Banned</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/bleeding-heart-clothing">Bleeding Heart</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/blue-banana-clothing">Blue Banana</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/cupcake-cult">Cupcake Cult</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/heartless-clothing">Heartless</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/hell-bunny">Hell Bunny</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/innocent">Innocent</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/jawbreaker">Jawbreaker</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/poizen-industries">Poizen Industries</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/the-ragged-priest-alternative-clothing-brands">The Ragged Priest</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/vixxsin-clothing">Vixxsin</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/cms/brands-a-z">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Dresses</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/gothic-dresses">Gothic Dresses</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/alternative-prom-dresses">Prom Dresses</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/vintage-dresses">Vintage Dresses</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/alternative-dresses">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Shop By Style</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/winter-fashion">Autumn &amp; Winter</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/gothic-clothing">Gothic</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/kawaii-fashion">Kawaii</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/spring-summer-fashion">Spring &amp; Summer</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/steampunk-clothing">Steampunk</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/tartan-collection">Tartan</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/pop-culture-merchandise">TV &amp; Movie Merch</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/vintage-clothing">Vintage</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/witchy-clothing">Witchy</a></li>
+                  <li><a class="mega__more" href="taxon.html">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">T Shirts</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/2-for-ps35-t-shirts">2 For £35 Band T Shirts</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/official-band-t-shirts">Band</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/geek-t-shirts">Geek</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/horror-tshirts">Horror</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/retro-t-shirts">Retro</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/skinny-t-shirts">Skinny</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/alternative-t-shirts">View All</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- FOOTWEAR -->
+      <li class="site-nav__item has-mega">
+        <a class="site-nav__link" href="https://www.bluebanana.com/en_GB/section/alternative-footwear">Footwear</a>
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="mega-footwear">
+          <span class="site-nav__toggle-label">Footwear<span class="sr-only"> menu</span></span>
+          <svg class="icon icon--chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </button>
+        <div class="mega" id="mega-footwear">
+          <div class="mega__inner">
+            <a class="mega__all" href="https://www.bluebanana.com/en_GB/section/alternative-footwear">Shop All Footwear</a>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Brands</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/bleeding-heart-clothing?attributes%5Battribute_product_type%5D%5B%5D=d5bd6ae4_2a35_11ee_9498_0242c0a8c009&amp;attributes%5Battribute_product_type%5D%5B%5D=d5bd5284_2a35_11ee_99be_0242c0a8c009">Bleeding Heart</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/buffalo">Buffalo</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/dr-martens">Dr Martens</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/new-rock">New Rock</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/alternative-footwear">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Bleeding Heart</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/bleeding-heart-clothing?attributes%5Battribute_footwear_type%5D%5B%5D=03e098c8_2a37_11ee_9f0b_0242c0a8c008&amp;order_by_sort=product_created_at-desc">Boots</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/bleeding-heart-clothing?attributes%5Battribute_footwear_type%5D%5B%5D=03e07e6a_2a37_11ee_9354_0242c0a8c008&amp;order_by_sort=product_created_at-desc">Shoes</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/bleeding-heart-clothing?attributes%5Battribute_product_type%5D%5B%5D=d5bd6ae4_2a35_11ee_9498_0242c0a8c009&amp;attributes%5Battribute_product_type%5D%5B%5D=d5bd5284_2a35_11ee_99be_0242c0a8c009">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Buffalo</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/buffalo?attributes%5Battribute_footwear_type%5D%5B%5D=03e04616_2a37_11ee_a490_0242c0a8c008">Boots</a></li>
+                  <!-- The live menu's Buffalo > Shoes link points at Bleeding Heart; this filters Buffalo instead. -->
+                  <li><a href="https://www.bluebanana.com/en_GB/section/buffalo?attributes%5Battribute_footwear_type%5D%5B%5D=03e07e6a_2a37_11ee_9354_0242c0a8c008">Shoes</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/buffalo">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Dr Martens</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/dr-martens?attributes%5Battribute_footwear_type%5D%5B%5D=03e04616_2a37_11ee_a490_0242c0a8c008&amp;attributes%5Battribute_footwear_type%5D%5B%5D=03e098c8_2a37_11ee_9f0b_0242c0a8c008">Boots</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/dr-martens?attributes%5Battribute_footwear_type%5D%5B%5D=3ac34780_2acf_11ee_b3c7_0242c0a8c009&amp;attributes%5Battribute_footwear_type%5D%5B%5D=03e07e6a_2a37_11ee_9354_0242c0a8c008">Shoes</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/dr-martens">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">New Rock</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/new-rock?attributes%5Battribute_footwear_type%5D%5B%5D=03e063bc_2a37_11ee_bc49_0242c0a8c008&amp;attributes%5Battribute_footwear_type%5D%5B%5D=03e098c8_2a37_11ee_9f0b_0242c0a8c008">Boots</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/new-rock?attributes%5Battribute_footwear_type%5D%5B%5D=03e07e6a_2a37_11ee_9354_0242c0a8c008">Shoes</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/new-rock">View All</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- GIFTS & ACCESSORIES -->
+      <li class="site-nav__item has-mega">
+        <a class="site-nav__link" href="https://www.bluebanana.com/en_GB/section/alternative-gifts">Gifts &amp; Accessories</a>
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="mega-gifts">
+          <span class="site-nav__toggle-label">Gifts &amp; Accessories<span class="sr-only"> menu</span></span>
+          <svg class="icon icon--chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </button>
+        <div class="mega" id="mega-gifts">
+          <div class="mega__inner">
+            <a class="mega__all" href="https://www.bluebanana.com/en_GB/section/alternative-gifts">Shop All Gifts &amp; Accessories</a>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Accessories</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/hats-caps-beanies">Beanies &amp; Hats</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/belts-and-harnesses">Belts &amp; Harnesses</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/chokers">Chokers</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/gothic-hair-accessories">Gothic Hair Accessories</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/alternative-handbags">Handbags</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/pin-badges-brooches">Pin Badges</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/gothic-purses">Purses &amp; Wallets</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/alternative-tights-socks">Tights &amp; Socks</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/alternative-accessories">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Bags</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/bags-and-backpacks">Backpacks</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/alternative-handbags">Handbags</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/gothic-purses">Purses</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/school-backpacks">School Bags</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/bags-and-backpacks">View All</a></li>
+                </ul>
+              </div>
+              <div class="mega__group">
+                <h3 class="mega__heading">Band Merch</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/official-band-gifts">Accessories</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/official-band-hoodies">Hoodies</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/gothic-tankards">Tankards</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/official-band-t-shirts">T Shirts</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/official-band-merch">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Gift Ranges</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/halloween-store-uk">Halloween Store</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/official-band-gifts">Band Merch Gifts</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/fantasy-gothic-gifts">Fantasy Gifts</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/gothic-gifts">Gothic Gifts</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/gothic-hair-accessories">Gothic Hair Accessories</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/blue-banana-gift-cards">Piercing &amp; In-Store Voucher</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/pop-culture-merchandise">Pop Culture Gifts</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/stocking-fillers">Stocking Fillers</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/alternative-gifts">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Homeware</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/home-accessories">Gothic Ornaments</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/gothic-cat-figurines">Gothic Cat Figurines</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/novelty-mugs">Mugs &amp; Tankards</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/nemesis-now-gifts">Nemesis Now</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/skull-ornaments">Skull Ornaments</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/home-accessories">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Jewellery</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/alchemy-gothic">Alchemy Gothic</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/alchemy-earrings">Earrings &amp; Ear Wraps</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/alchemy-necklaces-pendants">Necklaces &amp; Pendants</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/pin-badges-brooches">Pins &amp; Brooches</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/alternative-jewellery">View All</a></li>
+                </ul>
+              </div>
+              <div class="mega__group">
+                <h3 class="mega__heading">TV &amp; Movie</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/corpse-bride">Corpse Bride</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/nightmare-before-christmas-merchandise">Nightmare Before Xmas</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/stranger-things-merchandise">Stranger Things</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/wednesday">Wednesday</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/pop-culture-merchandise">View All</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- BAND MERCH -->
+      <li class="site-nav__item has-mega">
+        <a class="site-nav__link" href="https://www.bluebanana.com/en_GB/section/official-band-merch">Band Merch</a>
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="mega-band">
+          <span class="site-nav__toggle-label">Band Merch<span class="sr-only"> menu</span></span>
+          <svg class="icon icon--chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </button>
+        <div class="mega" id="mega-band">
+          <div class="mega__inner">
+            <a class="mega__all" href="https://www.bluebanana.com/en_GB/section/official-band-merch">Shop All Band Merch</a>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Band Merch</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/official-band-gifts">Band Accessories</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/official-band-hoodies">Band Hoodies</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/official-band-t-shirts">Band T Shirts</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/official-band-merch">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Featured Bands</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/official-band-merch?attributes%5Battribute_band%5D%5B%5D=c94f2d00_0154_11ef_b17e_0242c0a80006&amp;order_by_sort=sold_units-desc">Bad Omens</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/official-band-merch?attributes%5Battribute_band%5D%5B%5D=iron_maiden&amp;order_by_sort=sold_units-desc">Iron Maiden</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/official-band-merch?attributes%5Battribute_band%5D%5B%5D=metallica&amp;order_by_sort=sold_units-desc">Metallica</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/official-band-merch?attributes%5Battribute_band%5D%5B%5D=ec53f98a_d700_11ee_971e_0242ac140007&amp;order_by_sort=sold_units-desc">Sleep Token</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/official-band-merch?attributes%5Battribute_band%5D%5B%5D=slipknot&amp;order_by_sort=sold_units-desc">Slipknot</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/cms/bands-a-z">Bands A-Z</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__promos">
+              <a class="mega-promo" href="https://www.bluebanana.com/en_GB/section/official-band-t-shirts">
+                <img src="images/menu/menu-band-t-shirts.jpg" width="195" height="267" alt="" loading="lazy" decoding="async">
+                <span class="mega-promo__label">Band T Shirts</span>
+              </a>
+              <a class="mega-promo" href="https://www.bluebanana.com/en_GB/section/official-band-hoodies">
+                <img src="images/menu/menu-band-hoodies.jpg" width="195" height="267" alt="" loading="lazy" decoding="async">
+                <span class="mega-promo__label">Band Hoodies</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- HAIR DYE -->
+      <li class="site-nav__item has-mega">
+        <a class="site-nav__link" href="https://www.bluebanana.com/en_GB/section/hair-dye">Hair Dye</a>
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="mega-hair">
+          <span class="site-nav__toggle-label">Hair Dye<span class="sr-only"> menu</span></span>
+          <svg class="icon icon--chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </button>
+        <div class="mega" id="mega-hair">
+          <div class="mega__inner">
+            <a class="mega__all" href="https://www.bluebanana.com/en_GB/section/hair-dye">Shop All Hair Dye</a>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Colours</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/black-hair-dye">Black</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/blue-hair-dye">Blue</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/brown-hair-colour">Brown</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/green-hair-dye">Green</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/orange-hair-dye">Orange</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/pink-hair-dye">Pink</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/purple-hair-dye">Purple</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/red-hair-dye">Red</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/silver-hair-dye">Silver</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/white-hair-dye">White</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/yellow-hair-dye">Yellow</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/hair-dye-colours">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Brands</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/crazy-color-hair-dye">Crazy Color</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/la-riche-directions-hair-dye">La Riche Directions</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/manic-panic">Manic Panic</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/stargazer-makeup">Stargazer</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/hair-dye-brands">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Accessories</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/hair-dye-accessories?attributes%5Battribute_hair_product%5D%5B%5D=951aa3cc_b432_11ed_bb59_0242ac140006">Bleach</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/hair-dye-accessories?attributes%5Battribute_hair_product%5D%5B%5D=951aec60_b432_11ed_bc24_0242ac140006&amp;attributes%5Battribute_hair_product%5D%5B%5D=951b5678_b432_11ed_a31b_0242ac140006">Brushes &amp; Bowls</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/hair-dye-accessories?attributes%5Battribute_hair_product%5D%5B%5D=951b8120_b432_11ed_af19_0242ac140006">Hair Extensions</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/hair-dye-accessories?attributes%5Battribute_hair_product%5D%5B%5D=951acdf2_b432_11ed_8561_0242ac140006&amp;attributes%5Battribute_hair_product%5D%5B%5D=951add6a_b432_11ed_a6d4_0242ac140006">Shampoo &amp; Conditioner</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/hair-dye-accessories?attributes%5Battribute_hair_product%5D%5B%5D=951b6744_b432_11ed_ae5f_0242ac140006">Toners</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/hair-dye-accessories">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__promos">
+              <a class="mega-promo" href="https://www.bluebanana.com/en_GB/section/hair-dye">
+                <img src="images/menu/menu-hair-dye-multibuy.jpg" width="195" height="267" alt="Hair dye multibuy madness: add 2 or more and save" loading="lazy" decoding="async">
+                <span class="mega-promo__label">Shop Offer</span>
+              </a>
+              <a class="mega-promo" href="https://www.bluebanana.com/en_GB/section/sale">
+                <img src="images/menu/menu-hair-dye-clearance.jpg" width="195" height="267" alt="Hair dye clearance: singles from £1.99, 4 packs from £6.99" loading="lazy" decoding="async">
+                <span class="mega-promo__label">Shop Clearance</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- PIERCING JEWELLERY -->
+      <li class="site-nav__item has-mega">
+        <a class="site-nav__link" href="https://www.bluebanana.com/en_GB/section/body-jewellery">Piercing Jewellery</a>
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="mega-piercing">
+          <span class="site-nav__toggle-label">Piercing Jewellery<span class="sr-only"> menu</span></span>
+          <svg class="icon icon--chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </button>
+        <div class="mega" id="mega-piercing">
+          <div class="mega__inner">
+            <a class="mega__all" href="https://www.bluebanana.com/en_GB/section/body-jewellery">Shop All Piercing Jewellery</a>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Piercing Types</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/piercing-aftercare">Aftercare</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/ear-piercing-jewellery">Ear</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/facial-piercing-jewellery">Face</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/genital-piercing-jewellery">Intimate</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/lip-piercing-jewellery">Lip</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/navel-piercing-jewellery">Navel</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/nipple-piercing-jewellery">Nipple</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/nose-piercing-jewellery">Nose</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/oral-piercing-jewellery">Oral</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/surface-piercing-jewellery">Surface</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/cms/piercing-types-glossary">Piercings A-Z</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Jewellery Styles</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_type%5D%5B%5D=bd72aa8e_b394_11ed_b2c0_0242ac140006">Add Ons</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/piercing-aftercare">Aftercare</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_type%5D%5B%5D=1736cb46_b394_11ed_aa87_0242ac140006&amp;attributes%5Battribute_jewellery_type%5D%5B%5D=fbaac192_b394_11ed_8b21_0242ac140006">Barbells</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_type%5D%5B%5D=1736be8a_b394_11ed_985f_0242ac140006">Circular Bars</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_type%5D%5B%5D=17370cb4_b394_11ed_a067_0242ac140006&amp;attributes%5Battribute_jewellery_type%5D%5B%5D=1737192a_b394_11ed_832c_0242ac140006">Earrings</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_type%5D%5B%5D=17370052_b394_11ed_9e88_0242ac140006">Hangers</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_type%5D%5B%5D=bd72549e_b394_11ed_8b80_0242ac140006">Labrets</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_type%5D%5B%5D=1736b17e_b394_11ed_beac_0242ac140006&amp;attributes%5Battribute_jewellery_type%5D%5B%5D=bd723928_b394_11ed_9f18_0242ac140006">Rings</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_type%5D%5B%5D=bd72b880_b394_11ed_87aa_0242ac140006&amp;attributes%5Battribute_jewellery_type%5D%5B%5D=fbaad0d8_b394_11ed_ac47_0242ac140006">Stretchers &amp; Plugs</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_type%5D%5B%5D=1737192a_b394_11ed_832c_0242ac140006&amp;attributes%5Battribute_jewellery_type%5D%5B%5D=bd729c92_b394_11ed_95a6_0242ac140006">Studs</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_threading%5D%5B%5D=40980db2_25cd_11f0_8e0d_0242ac120008">Threadless</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/body-jewellery">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Shop By Material</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/section/piercing-aftercare">Aftercare</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_material%5D%5B%5D=91d0a6f8_b428_11ed_ba6c_0242ac140006">Acrylic</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_material%5D%5B%5D=91d1130e_b428_11ed_8393_0242ac140006">Plasma Gold</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_material%5D%5B%5D=6f9152cc_c7f6_11ed_90d2_0242ac1a0007&amp;attributes%5Battribute_jewellery_material%5D%5B%5D=85d61f06_c7e0_11ed_96f0_0242ac1a0005">Real Gold</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_material%5D%5B%5D=91d0dcd6_b428_11ed_87e1_0242ac140006">Surgical Steel</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_material%5D%5B%5D=55c69410_b8ec_11ed_bb3e_0242ac140005&amp;attributes%5Battribute_jewellery_material%5D%5B%5D=91d0c3c2_b428_11ed_9425_0242ac140006">Titanium</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/body-jewellery?attributes%5Battribute_jewellery_material%5D%5B%5D=91d0e992_b428_11ed_a4de_0242ac140006">Wood</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/section/body-jewellery">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__promos">
+              <a class="mega-promo" href="https://www.bluebanana.com/en_GB/section/bogof-piercing-sale">
+                <img src="images/menu/menu-piercing-bogof.jpg" width="195" height="267" alt="Body jewellery: buy 1 get 1 free, get the cheapest item free" loading="lazy" decoding="async">
+                <span class="mega-promo__label">Shop Offer</span>
+              </a>
+              <a class="mega-promo" href="https://www.bluebanana.com/en_GB/section/piercing-aftercare">
+                <img src="images/menu/menu-pro-pierce-aftercare.jpg" width="195" height="267" alt="Pro Pierce Ultimate piercing aftercare" loading="lazy" decoding="async">
+                <span class="mega-promo__label">Piercing Aftercare</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="site-nav__item">
+        <a class="site-nav__link site-nav__link--sale" href="https://www.bluebanana.com/en_GB/cms/alternative-fashion-sale">Sale</a>
+      </li>
+
+      <!-- STYLE GALLERY -->
+      <li class="site-nav__item has-mega">
+        <a class="site-nav__link" href="style-inspo.html" aria-current="true">Style Gallery</a>
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="mega-style">
+          <span class="site-nav__toggle-label">Style Gallery<span class="sr-only"> menu</span></span>
+          <svg class="icon icon--chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </button>
+        <div class="mega" id="mega-style">
+          <div class="mega__inner">
+            <a class="mega__all" href="style-inspo.html">Explore The Style Gallery</a>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Browse By Aesthetic</h3>
+                <ul class="mega__links">
+                  <li><a href="band-merch-styling.html">Band Merch</a></li>
+                  <li><a href="alt-festival-outfits.html">Festival</a></li>
+                  <li><a href="gothic-outfit-ideas.html">Gothic</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/gallery/piercing-style-gallery">Piercings</a></li>
+                  <li><a href="pop-culture-styling-ideas.html">Pop Culture</a></li>
+                  <li><a href="vintage-outfit-ideas.html">Vintage</a></li>
+                  <li><a href="witchy-outfit-ideas.html">Witchy</a></li>
+                  <li><a class="mega__more" href="style-inspo.html">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Browse By Brand</h3>
+                <ul class="mega__links">
+                  <li><a href="profile-official-band-merchandise.html">Band Merch</a></li>
+                  <li><a href="profile-banned.html">Banned</a></li>
+                  <li><a href="profile-bleeding-heart.html">Bleeding Heart</a></li>
+                  <li><a href="profile-blue-banana.html">Blue Banana</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/profile/blue-banana-piercing">Blue Banana Piercing</a></li>
+                  <li><a href="profile-dr-martens.html">Dr Martens</a></li>
+                  <li><a href="profile-heartless.html">Heartless</a></li>
+                  <li><a href="profile-hell-bunny.html">Hell Bunny</a></li>
+                  <li><a href="profile-jawbreaker.html">Jawbreaker</a></li>
+                  <li><a href="profile-killstar.html">Killstar</a></li>
+                  <li><a href="profile-new-rocks.html">New Rock</a></li>
+                  <li><a href="profile-the-ragged-priest.html">The Ragged Priest</a></li>
+                  <li><a class="mega__more" href="profiles.html">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Our Style Guides</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/blogs/fancy-dress-cosplay">Cosplay Style</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/blogs/festival-fashion">Festival Style</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/blogs/goth-witchy-fashion">Gothic Style</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/blogs/piercing-jewellery">Piercing Style</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/blogs/vintage-fashion">Vintage Style</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/alternative-fashion-styled-by-blue-banana">Styled By Blue Banana</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/blogs/styling-inspiration">View All</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- GET PIERCED
+           Links marked data-todo-url have no matching page on the live site yet;
+           they point at the closest existing page until the real URL exists. -->
+      <li class="site-nav__item has-mega">
+        <a class="site-nav__link" href="https://www.bluebanana.com/en_GB/cms/blue-banana-piercing">Get Pierced</a>
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="mega-pierced">
+          <span class="site-nav__toggle-label">Get Pierced<span class="sr-only"> menu</span></span>
+          <svg class="icon icon--chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </button>
+        <div class="mega" id="mega-pierced">
+          <div class="mega__inner">
+            <a class="mega__all" href="https://www.bluebanana.com/en_GB/cms/blue-banana-piercing">About Blue Banana Piercing</a>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Piercing Information</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/body-piercing-information">Age Restrictions</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/cms/first-piercings">First Piercings</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/body-piercing-information" data-todo-url>Inserting &amp; Changing Jewellery</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/body-piercing-information" data-todo-url>Jewellery Size Guides</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/blog/which-piercings-hurt-the-most-or-least">Pain Guide</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/section/piercing-aftercare" data-todo-url>Piercing Care Solution</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/piercing-migration">Piercing Migration FAQs</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/body-piercing-information">Piercing Prices</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/piercing-rejection">Piercing Rejection</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/body-piercing-information" data-todo-url>Re-Piercing FAQs</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/body-piercing-information" data-todo-url>UK Piercing Laws</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/cms/blue-banana-piercing">Find Out More</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Aftercare</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/piercing-aftercare-guides">Aftercare Guide</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/ear-piercing-aftercare">Ear Piercing Aftercare</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/genital-piercing-aftercare">Genital Piercing Aftercare</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/microdermal-piercing-aftercare">Microdermal Piercing Aftercare</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/nose-piercing-aftercare">Nose Piercing Aftercare</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/oral-piercing-aftercare">Oral Piercing Aftercare</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/surface-piercing-aftercare">Surface Piercing Aftercare</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/cms/piercing-aftercare-cms">View All</a></li>
+                </ul>
+              </div>
+              <div class="mega__group">
+                <h3 class="mega__heading">Medi-Daith Information</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/about-the-london-migraine-clinic">About LMC</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/about-migraines">About Migraines</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/about-the-study">About The Study</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/medi-daith-for-migraine-headaches-at-blue-banana" data-todo-url>Existing Migraine Research</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores">Find A Studio</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/an-introduction-to-medi-daiths">Intro To Medi-Daiths</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/medi-daith-piercing-faqs">Medi-Daith Piercing FAQs</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/cms/medi-daith-cms">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Studio Locations</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/birmingham">Birmingham</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/bristol">Bristol</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/cardiff">Cardiff</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/coventry">Coventry</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/exeter">Exeter</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/leeds">Leeds</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/leicester">Leicester</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/liverpool">Liverpool</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/manchester">Manchester</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/newport">Newport</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/nottingham">Nottingham</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/plymouth">Plymouth</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/reading">Reading</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/sheffield">Sheffield</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/stoke">Stoke-on-Trent</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/swansea">Swansea</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/swindon">Swindon</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/stores/wolverhampton">Wolverhampton</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/stores">Studio Locator</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Piercing Gallery</h3>
+                <ul class="mega__links">
+                  <li><a href="https://www.bluebanana.com/en_GB/gallery/piercing-style-gallery/add-on-piercing-styling-ideas">Add-On Piercings</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/gallery/piercing-style-gallery/body-piercing-styling-ideas">Body Piercings</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/gallery/piercing-style-gallery/ear-piercing-styling-ideas">Ear Piercings</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/gallery/piercing-style-gallery/gold-piercing-styling-ideas">Gold Piercings</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/gallery/piercing-style-gallery/lab-diamonds-piercing-styling-ideas">Lab Diamond Piercings</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/gallery/piercing-style-gallery/mouth-lip-piercing-styling-ideas">Lip/Mouth Piercings</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/gallery/piercing-style-gallery/nose-piercing-styling-ideas">Nose Piercings</a></li>
+                  <li><a href="https://www.bluebanana.com/en_GB/gallery/piercing-style-gallery/threadless-piercing-styling-ideas">Threadless Piercings</a></li>
+                  <li><a class="mega__more" href="https://www.bluebanana.com/en_GB/gallery/piercing-style-gallery">View All</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__promos mega__promos--single">
+              <a class="mega-promo" href="booking/index.html">
+                <img src="images/menu/menu-piercing-booking.jpg" width="195" height="267" alt="£5 deposit secures your appointment: book your piercing online" loading="lazy" decoding="async">
+                <span class="mega-promo__label">Book Online</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- KEY PAGES (preview only): quick links to every page type in this project, for showing
+           the work in meetings. Remove before any of these pages go live. -->
+      <li class="site-nav__item has-mega site-nav__item--key">
+        <a class="site-nav__link" href="index.html">Key Pages</a>
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="mega-key-pages">
+          <span class="site-nav__toggle-label">Key Pages<span class="sr-only"> menu</span></span>
+          <svg class="icon icon--chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </button>
+        <div class="mega" id="mega-key-pages">
+          <div class="mega__inner">
+            <a class="mega__all" href="index.html">Homepage</a>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Shop</h3>
+                <ul class="mega__links">
+                  <li><a href="index.html">Homepage</a></li>
+                  <li><a href="new-in.html">New In</a></li>
+                  <li><a href="taxon.html">Category Page (Clothing)</a></li>
+                  <li><a href="product.html">Product Page</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Basket &amp; Checkout</h3>
+                <ul class="mega__links">
+                  <li><a href="cart.html">Cart Page</a></li>
+                  <li><a href="checkout.html">Checkout (One Step)</a></li>
+                  <li><a href="checkout-steps.html">Checkout (Multi-step)</a></li>
+                </ul>
+              </div>
+              <div class="mega__group">
+                <h3 class="mega__heading">Customer Account</h3>
+                <ul class="mega__links">
+                  <li><a href="login.html">Login Page</a></li>
+                  <li><a href="account.html">My Account Pages</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Style Galleries</h3>
+                <ul class="mega__links">
+                  <li><a href="style-inspo.html">Style Gallery</a></li>
+                  <li><a href="witchy-outfit-ideas.html">Style Gallery (Witchy)</a></li>
+                  <li><a href="profiles.html">Brand Profiles</a></li>
+                  <li><a href="outfit-builder.html">Outfit Builder</a></li>
+                </ul>
+              </div>
+              <div class="mega__group">
+                <h3 class="mega__heading">Blog</h3>
+                <ul class="mega__links">
+                  <li><a href="blog.html">Main Blog Page</a></li>
+                  <li><a href="blog-post.html">Blog Post</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Inner Circle</h3>
+                <ul class="mega__links">
+                  <li><a href="loyalty/inner-circle.html">Inner Circle Landing Page</a></li>
+                  <li><a href="inner-circle-till-display.html">Inner Circle Till Display</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega__col">
+              <div class="mega__group">
+                <h3 class="mega__heading">Piercing</h3>
+                <ul class="mega__links">
+                  <li><a href="booking/index.html">Piercing Booking</a></li>
+                  <li><a href="new-order-leaflet.html">New Order Leaflet</a></li>
+                </ul>
+              </div>
+              <div class="mega__group">
+                <h3 class="mega__heading">Email Marketing</h3>
+                <ul class="mega__links">
+                  <li><a href="sale-email.html">Sale Email</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <!-- ============ IN-STORE MENU (phones and tablets) ============
+         Plain links, then the booking banner and the studio reviews (iPhone 14 Pro Max – 8).
+         Desktop shows the same content in the In-Store side panel. -->
+    <ul class="site-nav__list site-nav__list--instore" id="menu-instore" data-menu-panel="instore">
+      <li class="site-nav__item"><a class="site-nav__link" href="https://www.bluebanana.com/en_GB/body-piercing-information">Piercing Info</a></li>
+      <li class="site-nav__item"><a class="site-nav__link" href="https://www.bluebanana.com/en_GB/stores">Store Locator</a></li>
+      <li class="site-nav__item"><a class="site-nav__link" href="https://www.bluebanana.com/en_GB/cms/piercing-aftercare-cms">Aftercare Info</a></li>
+      <li class="site-nav__item"><a class="site-nav__link" href="https://www.bluebanana.com/en_GB/cms/medi-daith-cms">Medi-Daith Info</a></li>
+      <li class="site-nav__item"><a class="site-nav__link" href="https://www.bluebanana.com/en_GB/gallery/piercing-style-gallery">Piercing Gallery</a></li>
+    </ul>
+
+    <!-- Phones and tablets only (iPhone 14 Pro Max – 8) -->
+    <div class="instore-extras" data-menu-panel="instore">
+      <a class="instore-promo" href="booking/index.html">
+        <img src="images/menu/menu-piercing-booking-wide.jpg" width="340" height="180" alt="£5 deposit secures your appointment: book your piercing online" loading="lazy" decoding="async">
+        <span class="instore-promo__label">Book Online</span>
+      </a>
+      <a class="instore-promo" href="loyalty/inner-circle.html">
+        <img src="images/menu/menu-loyalty-gift-bag-wide.jpg" width="340" height="180" alt="Join the Inner Circle, the Blue Banana customer loyalty scheme: 1 point per £1 spent, 10% off piercing jewellery, free to join" loading="lazy" decoding="async">
+        <span class="instore-promo__label">Join Inner Circle</span>
+      </a>
+      <div class="studio-reviews">
+        <p class="studio-reviews__title">Piercing Studio Reviews</p>
+        <p class="studio-reviews__rating"><span>Studio Average Rating: <strong>4.96</strong></span> <span class="stars" role="img" aria-label="Rated 4.96 out of 5"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg></span></p>
+        <p class="studio-reviews__count"><strong>71,282</strong> Total Reviews (18 Nationwide Studios)</p>
+      </div>
+    </div>
+
+    <div class="site-nav__foot">
+      <!-- Hand-off: point this form at the real mailing-list endpoint, as with the newsletter block. -->
+      <form class="nav-signup" action="https://www.bluebanana.com/en_GB/form/mailing-list-signup" method="post" novalidate data-newsletter>
+        <p class="nav-signup__title" id="nav-signup-title">Stay In The Loop, Sign Up</p>
+        <div class="nav-signup__row">
+          <label class="sr-only" for="nav-signup-email">Email address</label>
+          <input class="nav-signup__input" id="nav-signup-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required>
+          <button class="nav-signup__btn" type="submit">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            <span class="sr-only">Sign up</span>
+          </button>
+        </div>
+        <label class="nav-signup__consent">
+          <input type="checkbox" name="marketing_consent" value="1" required>
+          <span>Sign me up to offers &amp; updates. Opt-out at any time.</span>
+        </label>
+        <p class="nav-signup__msg" role="status" aria-live="polite" data-newsletter-msg></p>
+      </form>
+      <a class="site-nav__loyalty" href="loyalty/inner-circle.html">Loyalty Scheme</a>
+      <a href="login.html">Sign In / Register</a>
+      <a href="https://www.bluebanana.com/en_GB/tracking">Track My Order</a>
+      <a href="https://www.bluebanana.com/en_GB/stores">Find A Store &amp; Studio</a>
+      <a href="https://www.bluebanana.com/en_GB/contact-forms/contact-us">Customer Services</a>
+      <p class="site-nav__locale">Shipping to: <strong>United Kingdom (GB/£)</strong></p>
+    </div>
+  </nav>
+
+  <div class="site-search" id="site-search" data-search>
+    <form class="site-search__form" action="https://www.bluebanana.com/en_GB/search" method="get" role="search">
+      <svg class="icon icon--search" aria-hidden="true"><use href="#i-search"></use></svg>
+      <label class="sr-only" for="search-input">Search for products</label>
+      <input class="site-search__input" id="search-input" type="search" name="bitbag_elasticsearch_search[box][query]" placeholder="Search..." autocomplete="off" enterkeyhint="search">
+      <button class="icon-btn site-search__close" type="button" data-search-close>
+        <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"></use></svg>
+        <span class="sr-only">Close search</span>
+      </button>
+    </form>
+  </div>
+</header>
+
+<!-- ============================== IN-STORE SERVICES PANEL (desktop) ==============================
+     Opened by the In-Store Services button at the left of the menu bar. Same content as the
+     In-store tab of the mobile menu. -->
+<div class="panel-backdrop" data-instore-close></div>
+<aside class="instore-panel" id="instore-panel" role="dialog" aria-modal="true" aria-labelledby="instore-panel-title" inert>
+  <div class="instore-panel__head">
+    <h2 class="instore-panel__title" id="instore-panel-title">In-Store</h2>
+    <button class="icon-btn" type="button" data-instore-close>
+      <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"></use></svg>
+      <span class="sr-only">Close in-store services</span>
+    </button>
+  </div>
+  <div class="instore-panel__body">
+    <ul class="instore-panel__list">
+      <li><a href="https://www.bluebanana.com/en_GB/body-piercing-information">Piercing Info</a></li>
+      <li><a href="https://www.bluebanana.com/en_GB/stores">Store Locator</a></li>
+      <li><a href="https://www.bluebanana.com/en_GB/cms/piercing-aftercare-cms">Aftercare Info</a></li>
+      <li><a href="https://www.bluebanana.com/en_GB/cms/medi-daith-cms">Medi-Daith Info</a></li>
+      <li><a href="https://www.bluebanana.com/en_GB/gallery/piercing-style-gallery">Piercing Gallery</a></li>
+    </ul>
+    <div class="instore-panel__extras">
+      <a class="instore-promo" href="booking/index.html">
+        <img src="images/menu/menu-piercing-booking-wide.jpg" width="340" height="180" alt="£5 deposit secures your appointment: book your piercing online" loading="lazy" decoding="async">
+        <span class="instore-promo__label">Book Online</span>
+      </a>
+      <a class="instore-promo" href="loyalty/inner-circle.html">
+        <img src="images/menu/menu-loyalty-gift-bag-wide.jpg" width="340" height="180" alt="Join the Inner Circle, the Blue Banana customer loyalty scheme: 1 point per £1 spent, 10% off piercing jewellery, free to join" loading="lazy" decoding="async">
+        <span class="instore-promo__label">Join Inner Circle</span>
+      </a>
+      <div class="studio-reviews">
+        <p class="studio-reviews__title">Piercing Studio Reviews</p>
+        <p class="studio-reviews__rating"><span>Studio Average Rating: <strong>4.96</strong></span> <span class="stars" role="img" aria-label="Rated 4.96 out of 5"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg></span></p>
+        <p class="studio-reviews__count"><strong>71,282</strong> Total Reviews (18 Nationwide Studios)</p>
+      </div>
+    </div>
+    <!-- Same sign-up as the mobile menu's "Stay In The Loop". Hand-off: point it at the real mailing-list endpoint. -->
+    <div class="instore-panel__signup">
+      <form class="nav-signup" action="https://www.bluebanana.com/en_GB/form/mailing-list-signup" method="post" novalidate data-newsletter>
+        <p class="nav-signup__title">Stay In The Loop, Sign Up</p>
+        <div class="nav-signup__row">
+          <label class="sr-only" for="panel-signup-email">Email address</label>
+          <input class="nav-signup__input" id="panel-signup-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required>
+          <button class="nav-signup__btn" type="submit">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            <span class="sr-only">Sign up</span>
+          </button>
+        </div>
+        <label class="nav-signup__consent">
+          <input type="checkbox" name="marketing_consent" value="1" required>
+          <span>Sign me up to offers &amp; updates. Opt-out at any time.</span>
+        </label>
+        <p class="nav-signup__msg" role="status" aria-live="polite" data-newsletter-msg></p>
+      </form>
+    </div>
+  </div>
+</aside>
+
+<div class="promo-bar">
+  <p><strong>Free UK Shipping</strong> On Orders Over <strong>£70</strong></p>
+</div>
+
+<!-- ============================== MAIN ============================== -->
+<!-- Outfit Builder: pick an aesthetic, then mix and match five product carousels. Based on the team's
+     Canva mockup (Dec 2026), laid out like the Style Gallery. Product names, prices, sizes and stock
+     were copied from the live site on 23 Dec 2026. -->
+<main id="main" class="gallery-page builder-page">
+
+  <header class="gallery-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol class="crumbs__list">
+        <li><a class="crumbs__home" href="https://www.bluebanana.com/en_GB/"><svg class="icon" aria-hidden="true"><use href="#i-house"></use></svg><span class="sr-only">Home</span></a></li>
+        <li><a href="style-inspo.html">Style Gallery</a></li>
+        <li><a href="outfit-builder.html" aria-current="page">Outfit Builder</a></li>
+      </ol>
+    </nav>
+
+    <h1 class="gallery-title">Outfit Builder</h1>
+    <p class="gallery-intro">Pick your aesthetic, then mix and match until it feels like you. Stuck for ideas? Hit Randomise and we&rsquo;ll put an outfit together.</p>
+  </header>
+
+  <!-- Aesthetics as the gallery's Browse The Styles tiles. Phones use the dropdown below instead. -->
+  <section class="styles builder-styles" aria-labelledby="styles-title" data-js-only>
+    <h2 class="sr-only" id="styles-title">Choose Your Aesthetic</h2>
+    <ul class="builder-styles__list">
+        <li class="style-tile">
+          <button class="style-tile__link" type="button" aria-pressed="true" data-style="gothic">
+            <span class="style-tile__media"><img src="images/gallery/styles/gothic-250.jpg" width="250" height="250" alt="" decoding="async"></span>
+            <span class="style-tile__label">Gothic</span>
+          </button>
+        </li>
+        <li class="style-tile">
+          <button class="style-tile__link" type="button" aria-pressed="false" data-style="witchy">
+            <span class="style-tile__media"><img src="images/gallery/styles/witchy-250.jpg" width="250" height="250" alt="" decoding="async"></span>
+            <span class="style-tile__label">Witchy</span>
+          </button>
+        </li>
+        <li class="style-tile">
+          <button class="style-tile__link" type="button" aria-pressed="false" data-style="punk">
+            <span class="style-tile__media"><img src="images/gallery/hell-bunny-harley-tartan-480.jpg" width="250" height="250" alt="" decoding="async"></span>
+            <span class="style-tile__label">Punk</span>
+          </button>
+        </li>
+        <li class="style-tile">
+          <button class="style-tile__link" type="button" aria-pressed="false" data-style="grunge">
+            <span class="style-tile__media"><img src="images/gallery/ragged-priest-bare-jumper-480.jpg" width="250" height="250" alt="" decoding="async"></span>
+            <span class="style-tile__label">Grunge</span>
+          </button>
+        </li>
+        <li class="style-tile">
+          <button class="style-tile__link" type="button" aria-pressed="false" data-style="kawaii">
+            <span class="style-tile__media"><img src="images/gallery/hell-bunny-cheer-bear-480.jpg" width="250" height="250" alt="" decoding="async"></span>
+            <span class="style-tile__label">Kawaii</span>
+          </button>
+        </li>
+        <li class="style-tile">
+          <button class="style-tile__link" type="button" aria-pressed="false" data-style="band-merch">
+            <span class="style-tile__media"><img src="images/gallery/styles/band-merch-250.jpg" width="250" height="250" alt="" decoding="async"></span>
+            <span class="style-tile__label">Band Merch</span>
+          </button>
+        </li>
+    </ul>
+  </section>
+
+  <noscript>
+    <p class="builder-nojs">The Outfit Builder needs JavaScript. You can still <a href="style-inspo.html">browse outfit ideas in the Style Gallery</a>.</p>
+  </noscript>
+
+  <!-- PREVIEW ONLY: compares the two versions of the block below. Remove once one is chosen
+       (with the PREVIEW ONLY parts of css/outfit-builder.css and js/outfit-builder.js). -->
+  <div class="builder-preview" role="group" aria-label="Preview the block style" data-js-only>
+    <span class="builder-preview__label">Preview</span>
+    <button type="button" aria-pressed="false" data-builder-look="original">Original</button>
+    <button type="button" aria-pressed="true" data-builder-look="themed">Themed</button>
+  </div>
+
+  <section class="builder" data-version="themed" data-aesthetic="gothic" aria-labelledby="builder-title" data-builder data-js-only>
+    <svg class="builder__icon builder__icon--start" aria-hidden="true"><use href="#t-gothic" data-theme-icon></use></svg>
+    <svg class="builder__icon builder__icon--end" aria-hidden="true"><use href="#t-gothic" data-theme-icon></use></svg>
+    <h2 class="sr-only" id="builder-title">Build Your Outfit</h2>
+    <div class="builder__inner">
+    <div class="builder__style">
+      <label class="builder__label" for="style-select">Choose Your Aesthetic</label>
+      <div class="builder__select">
+        <select id="style-select" autocomplete="off" data-style-select><option value="gothic">Gothic</option><option value="witchy">Witchy</option><option value="punk">Punk</option><option value="grunge">Grunge</option><option value="kawaii">Kawaii</option><option value="band-merch">Band Merch</option></select>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+      </div>
+    </div>
+
+    <div class="board">
+      <section class="slot" role="group" aria-roledescription="carousel" aria-labelledby="slot-tops" data-slot="tops">
+        <div class="slot__head">
+          <h3 class="slot__title" id="slot-tops">Tops</h3>
+          <span class="slot__count" data-slot-count></span>
+        </div>
+        <div class="slot__carousel">
+          <button class="scroller__btn scroller__btn--prev" type="button" aria-label="Previous tops" data-slot-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+          <ul class="slot__track" data-slot-track></ul>
+          <button class="scroller__btn scroller__btn--next" type="button" aria-label="Next tops" data-slot-next><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+        </div>
+      </section>
+      <section class="slot" role="group" aria-roledescription="carousel" aria-labelledby="slot-bottoms" data-slot="bottoms">
+        <div class="slot__head">
+          <h3 class="slot__title" id="slot-bottoms">Bottoms</h3>
+          <span class="slot__count" data-slot-count></span>
+        </div>
+        <div class="slot__carousel">
+          <button class="scroller__btn scroller__btn--prev" type="button" aria-label="Previous bottoms" data-slot-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+          <ul class="slot__track" data-slot-track></ul>
+          <button class="scroller__btn scroller__btn--next" type="button" aria-label="Next bottoms" data-slot-next><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+        </div>
+      </section>
+      <section class="slot" role="group" aria-roledescription="carousel" aria-labelledby="slot-footwear" data-slot="footwear">
+        <div class="slot__head">
+          <h3 class="slot__title" id="slot-footwear">Footwear</h3>
+          <span class="slot__count" data-slot-count></span>
+        </div>
+        <div class="slot__carousel">
+          <button class="scroller__btn scroller__btn--prev" type="button" aria-label="Previous footwear" data-slot-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+          <ul class="slot__track" data-slot-track></ul>
+          <button class="scroller__btn scroller__btn--next" type="button" aria-label="Next footwear" data-slot-next><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+        </div>
+      </section>
+      <section class="slot" role="group" aria-roledescription="carousel" aria-labelledby="slot-jewellery" data-slot="jewellery">
+        <div class="slot__head">
+          <h3 class="slot__title" id="slot-jewellery">Jewellery</h3>
+          <span class="slot__count" data-slot-count></span>
+        </div>
+        <div class="slot__carousel">
+          <button class="scroller__btn scroller__btn--prev" type="button" aria-label="Previous jewellery" data-slot-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+          <ul class="slot__track" data-slot-track></ul>
+          <button class="scroller__btn scroller__btn--next" type="button" aria-label="Next jewellery" data-slot-next><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+        </div>
+      </section>
+      <section class="slot" role="group" aria-roledescription="carousel" aria-labelledby="slot-accessories" data-slot="accessories">
+        <div class="slot__head">
+          <h3 class="slot__title" id="slot-accessories">Accessories</h3>
+          <span class="slot__count" data-slot-count></span>
+        </div>
+        <div class="slot__carousel">
+          <button class="scroller__btn scroller__btn--prev" type="button" aria-label="Previous accessories" data-slot-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+          <ul class="slot__track" data-slot-track></ul>
+          <button class="scroller__btn scroller__btn--next" type="button" aria-label="Next accessories" data-slot-next><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+        </div>
+      </section>
+      <div class="board__random">
+        <p class="board__random-text">Can&rsquo;t Decide?</p>
+        <button class="btn btn--dark board__random-btn" type="button" data-randomise>Randomise</button>
+        <p class="board__random-note">Five new <span data-style-name>Gothic</span> picks</p>
+      </div>
+    </div>
+
+    <form class="outfit" aria-labelledby="outfit-title" novalidate data-outfit>
+      <h2 class="outfit__title" id="outfit-title">Your <span data-style-name>Gothic</span> Outfit</h2>
+      <ul class="outfit__list">
+        <li class="pick" data-pick="tops">
+          <input class="pick__check" type="checkbox" id="pick-tops" checked>
+          <div class="pick__info">
+            <label class="pick__label" for="pick-tops"><span class="pick__type">Tops</span> <span class="pick__name" data-pick-name></span></label>
+            <p class="pick__price" data-pick-price></p>
+            <div class="pick__size">
+              <select aria-label="Size for tops" data-pick-size></select>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </div>
+            <p class="pick__one" data-pick-one hidden>One Size</p>
+          </div>
+        </li>
+        <li class="pick" data-pick="bottoms">
+          <input class="pick__check" type="checkbox" id="pick-bottoms" checked>
+          <div class="pick__info">
+            <label class="pick__label" for="pick-bottoms"><span class="pick__type">Bottoms</span> <span class="pick__name" data-pick-name></span></label>
+            <p class="pick__price" data-pick-price></p>
+            <div class="pick__size">
+              <select aria-label="Size for bottoms" data-pick-size></select>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </div>
+            <p class="pick__one" data-pick-one hidden>One Size</p>
+          </div>
+        </li>
+        <li class="pick" data-pick="footwear">
+          <input class="pick__check" type="checkbox" id="pick-footwear" checked>
+          <div class="pick__info">
+            <label class="pick__label" for="pick-footwear"><span class="pick__type">Footwear</span> <span class="pick__name" data-pick-name></span></label>
+            <p class="pick__price" data-pick-price></p>
+            <div class="pick__size">
+              <select aria-label="Size for footwear" data-pick-size></select>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </div>
+            <p class="pick__one" data-pick-one hidden>One Size</p>
+          </div>
+        </li>
+        <li class="pick" data-pick="jewellery">
+          <input class="pick__check" type="checkbox" id="pick-jewellery" checked>
+          <div class="pick__info">
+            <label class="pick__label" for="pick-jewellery"><span class="pick__type">Jewellery</span> <span class="pick__name" data-pick-name></span></label>
+            <p class="pick__price" data-pick-price></p>
+            <div class="pick__size">
+              <select aria-label="Size for jewellery" data-pick-size></select>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </div>
+            <p class="pick__one" data-pick-one hidden>One Size</p>
+          </div>
+        </li>
+        <li class="pick" data-pick="accessories">
+          <input class="pick__check" type="checkbox" id="pick-accessories" checked>
+          <div class="pick__info">
+            <label class="pick__label" for="pick-accessories"><span class="pick__type">Accessories</span> <span class="pick__name" data-pick-name></span></label>
+            <p class="pick__price" data-pick-price></p>
+            <div class="pick__size">
+              <select aria-label="Size for accessories" data-pick-size></select>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </div>
+            <p class="pick__one" data-pick-one hidden>One Size</p>
+          </div>
+        </li>
+      </ul>
+      <p class="outfit__total"><span>Total</span> <span data-outfit-total></span></p>
+      <p class="outfit__error" role="alert" data-outfit-error></p>
+      <button class="btn btn--dark btn--block" type="submit" data-outfit-add>Add Outfit To Cart</button>
+    </form>
+    </div>
+  </section>
+  <p class="sr-only" role="status" aria-live="polite" data-builder-status></p>
+
+  <!-- Looks from the Style Gallery. Each opens its Shop The Look panel there. -->
+  <section class="product-row builder-looks" aria-labelledby="looks-title">
+    <div class="product-row__intro">
+      <h2 class="section-title" id="looks-title">Get Inspired</h2>
+      <p class="product-row__sub">Styled By Our Models &amp; Affiliates</p>
+      <a class="btn btn--dark btn--wide" href="style-inspo.html">View Style Gallery</a>
+    </div>
+    <div class="scroller scroller--row" data-scroller>
+      <button class="scroller__btn scroller__btn--prev" type="button" aria-label="Show previous looks" data-scroller-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+      <ul class="scroller__track" data-scroller-track>
+        <li class="card look-card">
+          <a class="card__link" href="style-inspo.html#look-heartless-isadora">
+            <span class="card__media"><img src="images/gallery/heartless-isadora-480.jpg" srcset="images/gallery/heartless-isadora-480.jpg 480w, images/gallery/heartless-isadora-840.jpg 840w" sizes="(min-width: 1400px) 216px, (min-width: 1180px) 18vw, (min-width: 768px) 24vw, 42vw" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+            <span class="card__name">Heartless Isadora Jumper (Black/Red)</span>
+            <span class="look-card__cta">Shop The Look</span>
+          </a>
+        </li>
+        <li class="card look-card">
+          <a class="card__link" href="style-inspo.html#look-vixxsin-steam-siren">
+            <span class="card__media"><img src="images/gallery/vixxsin-steam-siren-480.jpg" srcset="images/gallery/vixxsin-steam-siren-480.jpg 480w, images/gallery/vixxsin-steam-siren-840.jpg 840w" sizes="(min-width: 1400px) 216px, (min-width: 1180px) 18vw, (min-width: 768px) 24vw, 42vw" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+            <span class="card__name">Vixxsin Steam Siren Corset (Black)</span>
+            <span class="look-card__cta">Shop The Look</span>
+          </a>
+        </li>
+        <li class="card look-card">
+          <a class="card__link" href="style-inspo.html#look-band-merch-festival">
+            <span class="card__media"><img src="images/gallery/band-merch-festival-480.jpg" srcset="images/gallery/band-merch-festival-480.jpg 480w, images/gallery/band-merch-festival-840.jpg 840w" sizes="(min-width: 1400px) 216px, (min-width: 1180px) 18vw, (min-width: 768px) 24vw, 42vw" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+            <span class="card__name">Band Merch Festival Inspo</span>
+            <span class="look-card__cta">Shop The Look</span>
+          </a>
+        </li>
+        <li class="card look-card">
+          <a class="card__link" href="style-inspo.html#look-new-rock-space">
+            <span class="card__media"><img src="images/gallery/new-rock-space-480.jpg" srcset="images/gallery/new-rock-space-480.jpg 480w, images/gallery/new-rock-space-840.jpg 840w" sizes="(min-width: 1400px) 216px, (min-width: 1180px) 18vw, (min-width: 768px) 24vw, 42vw" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+            <span class="card__name">New Rock M.1473-S3 Space Boots (Black)</span>
+            <span class="look-card__cta">Shop The Look</span>
+          </a>
+        </li>
+        <li class="card look-card">
+          <a class="card__link" href="style-inspo.html#look-jawbreaker-cat-cardigan">
+            <span class="card__media"><img src="images/gallery/jawbreaker-cat-cardigan-480.jpg" srcset="images/gallery/jawbreaker-cat-cardigan-480.jpg 480w, images/gallery/jawbreaker-cat-cardigan-840.jpg 840w" sizes="(min-width: 1400px) 216px, (min-width: 1180px) 18vw, (min-width: 768px) 24vw, 42vw" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+            <span class="card__name">Jawbreaker Cat Cardigan (Purple/Black)</span>
+            <span class="look-card__cta">Shop The Look</span>
+          </a>
+        </li>
+        <li class="card look-card">
+          <a class="card__link" href="style-inspo.html#look-cupcake-cult-bat-potion">
+            <span class="card__media"><img src="images/gallery/cupcake-cult-bat-potion-480.jpg" srcset="images/gallery/cupcake-cult-bat-potion-480.jpg 480w, images/gallery/cupcake-cult-bat-potion-840.jpg 840w" sizes="(min-width: 1400px) 216px, (min-width: 1180px) 18vw, (min-width: 768px) 24vw, 42vw" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+            <span class="card__name">Cupcake Cult Bat Potion T-Shirt (Black)</span>
+            <span class="look-card__cta">Shop The Look</span>
+          </a>
+        </li>
+        <li class="card look-card">
+          <a class="card__link" href="style-inspo.html#look-hell-bunny-cheer-bear">
+            <span class="card__media"><img src="images/gallery/hell-bunny-cheer-bear-480.jpg" srcset="images/gallery/hell-bunny-cheer-bear-480.jpg 480w, images/gallery/hell-bunny-cheer-bear-840.jpg 840w" sizes="(min-width: 1400px) 216px, (min-width: 1180px) 18vw, (min-width: 768px) 24vw, 42vw" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+            <span class="card__name">Hell Bunny x Care Bears Cheer Bear Mini Skirt &amp; Top (Black)</span>
+            <span class="look-card__cta">Shop The Look</span>
+          </a>
+        </li>
+        <li class="card look-card">
+          <a class="card__link" href="style-inspo.html#look-ragged-priest-range">
+            <span class="card__media"><img src="images/gallery/ragged-priest-range-480.jpg" srcset="images/gallery/ragged-priest-range-480.jpg 480w, images/gallery/ragged-priest-range-840.jpg 840w" sizes="(min-width: 1400px) 216px, (min-width: 1180px) 18vw, (min-width: 768px) 24vw, 42vw" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+            <span class="card__name">The Ragged Priest Range</span>
+            <span class="look-card__cta">Shop The Look</span>
+          </a>
+        </li>
+        <li class="card look-card">
+          <a class="card__link" href="style-inspo.html#look-alternative-winter">
+            <span class="card__media"><img src="images/gallery/alternative-winter-480.jpg" srcset="images/gallery/alternative-winter-480.jpg 480w, images/gallery/alternative-winter-840.jpg 840w" sizes="(min-width: 1400px) 216px, (min-width: 1180px) 18vw, (min-width: 768px) 24vw, 42vw" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+            <span class="card__name">Alternative Winter Fashion</span>
+            <span class="look-card__cta">Shop The Look</span>
+          </a>
+        </li>
+      </ul>
+      <button class="scroller__btn scroller__btn--next" type="button" aria-label="Show more looks" data-scroller-next><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+    </div>
+  </section>
+
+  <!-- Get Featured: the newsletter block over a wall of gallery photos -->
+  <section class="newsletter get-featured" aria-labelledby="get-featured-title">
+    <div class="newsletter__bg" aria-hidden="true">
+      <img src="images/gallery/hell-bunny-roxi-480.jpg" width="480" height="480" alt="" loading="lazy" decoding="async">
+      <img src="images/gallery/jawbreaker-vitriol-480.jpg" width="480" height="480" alt="" loading="lazy" decoding="async">
+      <img src="images/gallery/heartless-tamsyn-480.jpg" width="480" height="480" alt="" loading="lazy" decoding="async">
+      <img src="images/gallery/new-rock-space-480.jpg" width="480" height="480" alt="" loading="lazy" decoding="async">
+      <img src="images/gallery/vixxsin-steam-siren-480.jpg" width="480" height="480" alt="" loading="lazy" decoding="async">
+      <img src="images/gallery/bleeding-heart-roses-lace-480.jpg" width="480" height="480" alt="" loading="lazy" decoding="async">
+      <img src="images/gallery/deftones-static-skull-480.jpg" width="480" height="480" alt="" loading="lazy" decoding="async">
+      <img src="images/gallery/hell-bunny-gaia-480.jpg" width="480" height="480" alt="" loading="lazy" decoding="async">
+      <img src="images/gallery/alternative-winter-480.jpg" width="480" height="480" alt="" loading="lazy" decoding="async">
+      <img src="images/gallery/banned-pinstripe-ambrosia-480.jpg" width="480" height="480" alt="" loading="lazy" decoding="async">
+      <img src="images/gallery/third-identity-rosalie-480.jpg" width="480" height="480" alt="" loading="lazy" decoding="async">
+      <img src="images/gallery/hell-bunny-mea-culpa-480.jpg" width="480" height="480" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="newsletter__box">
+      <h2 class="section-title" id="get-featured-title">Get Featured</h2>
+      <p class="newsletter__text">Tag <strong>@bluebananauk</strong> and <strong>#TeamBB</strong> in your outfit photos for a chance to appear in the gallery. Fancy modelling for us or joining our affiliates? We&rsquo;d love to hear from you.</p>
+      <div class="get-featured__actions">
+        <a class="btn btn--yellow" href="https://www.bluebanana.com/en_GB/work-with-us">Work With Us</a>
+        <a class="btn btn--light" href="https://www.instagram.com/bluebananauk/" target="_blank" rel="noopener">Follow On Instagram</a>
+      </div>
+      <ul class="get-featured__social">
+        <li><a href="https://www.tiktok.com/@bluebananauk" target="_blank" rel="noopener"><img src="images/icons/tiktok.png" width="15" height="16" alt="Blue Banana on TikTok"></a></li>
+        <li><a href="https://www.youtube.com/user/BlueBananaUK" target="_blank" rel="noopener"><img src="images/icons/youtube.png" width="20" height="14" alt="Blue Banana on YouTube"></a></li>
+        <li><a href="https://pinterest.com/BlueBananaUK/" target="_blank" rel="noopener"><img src="images/icons/pinterest.png" width="14" height="18" alt="Blue Banana on Pinterest"></a></li>
+        <li><a href="https://www.facebook.com/bluebananauk/" target="_blank" rel="noopener"><img src="images/icons/facebook.png" width="10" height="18" alt="Blue Banana on Facebook"></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<!-- ============================== FOOTER ============================== -->
+<footer class="site-footer">
+  <div class="site-footer__cols">
+    <section class="footer-col">
+      <h2 class="footer-col__heading">Online Order Help</h2>
+      <ul class="footer-col__links" id="footer-order-help">
+        <li><a href="https://www.bluebanana.com/en_GB/contact-forms/contact-us">Customer Services</a></li>
+        <li><a href="https://www.bluebanana.com/en_GB/tracking">Track My Order</a></li>
+        <li><a href="https://www.bluebanana.com/en_GB/delivery-information">Delivery Information</a></li>
+        <li><a href="https://www.bluebanana.com/en_GB/returning-items-to-blue-banana">Returns Information</a></li>
+        <li><a href="https://www.bluebanana.com/en_GB/work-with-us">Work With Us</a></li>
+        <li><a href="https://www.bluebanana.com/en_GB/form/mailing-list-signup">Sign up to the Mailing List</a></li>
+        <li><a href="loyalty/inner-circle.html">Loyalty Scheme</a></li>
+      </ul>
+    </section>
+    <section class="footer-col">
+      <h2 class="footer-col__heading">Store &amp; Piercing Help</h2>
+      <ul class="footer-col__links" id="footer-store-help">
+        <li><a href="https://www.bluebanana.com/en_GB/stores">Contact Store &amp; Studio</a></li>
+        <li><a href="https://www.bluebanana.com/en_GB/body-piercing-information">Piercing Age Limits &amp; Prices</a></li>
+        <li><a href="https://www.bluebanana.com/en_GB/piercing-aftercare-guides">Piercing Aftercare</a></li>
+        <li><a href="https://www.bluebanana.com/en_GB/medi-daith-for-migraine-headaches-at-blue-banana">Medi-Daith Piercings</a></li>
+      </ul>
+    </section>
+    <section class="footer-col">
+      <h2 class="footer-col__heading">Popular Ranges</h2>
+      <ul class="footer-col__links" id="footer-ranges">
+        <li><a href="https://www.bluebanana.com/en_GB/section/alternative-footwear">Alternative Footwear</a></li>
+        <li><a href="https://www.bluebanana.com/en_GB/section/semi-permanent-hair-dye">Bright Hair Dye</a></li>
+        <li><a href="https://www.bluebanana.com/en_GB/section/official-band-merch">Official Band Merch</a></li>
+        <li><a href="https://www.bluebanana.com/en_GB/section/types-of-body-jewellery">Piercing Jewellery</a></li>
+      </ul>
+    </section>
+    <section class="footer-col">
+      <h2 class="footer-col__heading">Site Information</h2>
+      <ul class="footer-col__links" id="footer-site-info">
+        <li><a href="https://www.bluebanana.com/en_GB/gdpr-commitments">GDPR Commitments</a></li>
+        <li><a href="https://www.bluebanana.com/en_GB/terms-and-conditions">Terms &amp; Conditions</a></li>
+        <li><a href="https://www.bluebanana.com/en_GB/privacy-policy">Privacy Policy</a></li>
+        <li><a href="https://www.bluebanana.com/en_GB/data-privacy-usage">Data Privacy Usage</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <ul class="site-footer__social">
+    <li><a href="https://www.facebook.com/pages/Blue-Banana/55678746667" target="_blank" rel="noopener"><img src="images/icons/facebook.png" width="10" height="18" alt="Blue Banana on Facebook"></a></li>
+    <li><a href="https://twitter.com/BlueBananaUK" target="_blank" rel="noopener"><img src="images/icons/x-twitter.png" width="14" height="12" alt="Blue Banana on X"></a></li>
+    <li><a href="https://www.youtube.com/user/BlueBananaUK" target="_blank" rel="noopener"><img src="images/icons/youtube.png" width="20" height="14" alt="Blue Banana on YouTube"></a></li>
+    <li><a href="https://pinterest.com/BlueBananaUK/" target="_blank" rel="noopener"><img src="images/icons/pinterest.png" width="14" height="18" alt="Blue Banana on Pinterest"></a></li>
+    <li><a href="https://instagram.com/bluebananauk" target="_blank" rel="noopener"><img src="images/icons/instagram.png" width="16" height="16" alt="Blue Banana on Instagram"></a></li>
+    <li><a href="https://www.tiktok.com/@bluebananauk" target="_blank" rel="noopener"><img src="images/icons/tiktok.png" width="15" height="16" alt="Blue Banana on TikTok"></a></li>
+  </ul>
+  <p class="site-footer__copy">&copy; 2026 - Blue Banana</p>
+</footer>
+
+<!-- Outfit Builder data: the aesthetics, the products in each carousel (first one shows first) and the
+     product details, with in-stock sizes only. Hand-off: feed this from the catalogue (see the README). -->
+<script type="application/json" id="outfit-data">{"styles":{"gothic":{"name":"Gothic","url":"gothic-outfit-ideas.html","slots":{"tops":["vixxsin-dahlia-gothic-corset-black","banned-ashline-top","banned-carla-spiderweb-jumper","banned-sanctum-velvet-vest-top","vixxsin-nyx-corset-burg","banned-ligeia-cardigan-burg","vixxsin-steam-siren-corset","heartless-nycteris-jumper"],"bottoms":["banned-nightfall-velvet-skirt-blk","heartless-louella-mini-skirt-black","the-ragged-priest-affinity-skirt","banned-night-vow-skirt-blk","hell-bunny-chrysalis-skirt"],"footwear":["bleeding-heart-15-eye-boots","dr-martens-1460-vonda-boots","demonia-cult-plat-boots-55","new-rock-m1473-s3-space-black-boots","bleeding-heart-buckle-boots","demonia-cult-plat-shoes-103"],"jewellery":["blue-banana-skull-crosses-choker-black-silver","n-lace-vampiric","alchemy-gothic-freedom-earrings","alchemy-gothic-diabolica-ring","alchemy-gothic-spine-wrap-left-earring"],"accessories":["banned-eclipse-handbag","blue-banana-large-spider-hair-clip-black","blue-banana-large-skull-dagger-belt","dr-martens-frill-socks-burg"]}},"witchy":{"name":"Witchy","url":"witchy-outfit-ideas.html","slots":{"tops":["banned-heritage-moon-cardigan","hell-bunny-interlude-jumper","banned-third-sight-jumper","banned-darkling-orbit-top-blk","top-corset-nevermore-blk","banned-pierce-protocol-top-blk","vixxsin-ophelia-corset-multi"],"bottoms":["hell-bunny-chrysalis-skirt","banned-nightfall-velvet-skirt-ppl","the-ragged-priest-affinity-skirt","banned-nightfall-velvet-skirt-blk"],"footwear":["dr-martens-1460-floral-wanama-boot","dr-martens-floral-wanama-sinclair-boot","bleeding-heart-15-eye-boots","dr-martens-smooth-8065-mary-jane-shoes-black","new-rock-m-120nbp-c1-velvet-shoes"],"jewellery":["crescent-moon-14k-gold-threadless-top","alchemy-gothic-coven-rose-drop-earrings","alchemy-gothic-snake-bite-necklace","14k-gold-moon-nose-stud-gold","alchemy-gothic-snake-bite-drop-earrings","crystal-fairy-navel-bar"],"accessories":["dr-martens-purple-stars-socks","banned-eclipse-handbag","blue-banana-large-spider-hair-clip-black","dr-martens-hearts-stars-laces"]}},"punk":{"name":"Punk","url":"style-inspo.html","slots":{"tops":["poizen-industries-amaranth-top","banned-cupid-clash-mesh-top-white","poizen-industries-spike-corset-bra","hell-bunny-venom-shirt","chemical-black-scorn-crop-hoodie","banned-my-heart-hacker-top-blk-pnk","banned-crossbound-crop-jumper"],"bottoms":["banned-strappy-paxt-trousers-black-red","banned-velarium-trousers-red","heartless-tiama-skirt","banned-velarium-trousers","banned-night-vow-skirt-blk"],"footwear":["new-rock-m391t-s1-boots","dr-martens-black-1460-boots","new-rock-m107-s2-flame-boots","bleeding-heart-buckle-boots","new-rock-m-288-c10-flame-boots","dr-martens-black-jadon-polished-boots"],"jewellery":["blue-banana-skull-crosses-choker-black-silver","sing-skull-steel-bcr-silv-ext","alchemy-gothic-spine-wrap-left-earring","alchemy-gothic-diabolica-ring","blue-banana-silver-pack-of-6-0-5mm-crosses-nose-studs"],"accessories":["blue-banana-3-row-studs-belt","banned-my-heart-hacker-backpack","blue-banana-large-skull-dagger-belt","nemesis-now-metallica-black-album-wallet"]}},"grunge":{"name":"Grunge","url":"style-inspo.html","slots":{"tops":["the-ragged-priest-bonehead-jumper","the-ragged-priest-jasper-jumper","the-ragged-priest-prison-t-shirt","the-ragged-priest-afterlife-t-shirt","poizen-industries-crux-noctis-hoodie","nirvanana-smiley-face-flower-t-shirt","chemical-black-ash-vale-hoodie"],"bottoms":["the-ragged-priest-shrapnel-jeans","banned-checkpoint-chaos-trousers","jeans-gingham-blue","the-ragged-priest-patch-dad-jeans","jort-doe-animal","banned-velarium-trousers"],"footwear":["dr-martens-black-1460-boots","dr-martens-quad-8053-smooth-shoes","buffalo-aspen-mid-boots-leopard","bleeding-heart-skull-chain-trainers","dr-martens-sinclaire-platform-boots","buffalo-gospher-mid-boot"],"jewellery":["sing-skull-steel-bcr-silv-ext","blue-banana-silver-pack-of-6-0-5mm-crosses-nose-studs","alchemy-gothic-snake-bite-necklace","rainbow-1mm-hinged-segment-ringg"],"accessories":["blue-banana-3-row-studs-belt","blue-banana-large-skull-dagger-belt","dr-martens-purple-stars-socks","blue-banana-rainbow-bandana"]}},"kawaii":{"name":"Kawaii","url":"style-inspo.html","slots":{"tops":["banned-nola-pastel-rainbow-jumper-multicolour","banned-meowgical-girl-hoodie","banned-my-heart-hacker-top-blk-ppl","banned-pierce-protocol-top-ppl","banned-cupid-clash-mesh-top-pink","banned-my-heart-hacker-top-blk-pnk"],"bottoms":["banned-darkdoll-mini-skirt-ppl","the-ragged-priest-patch-dad-jeans","banned-nightfall-velvet-skirt-ppl","jeans-gingham-blue","banned-nightfall-velvet-skirt-blk"],"footwear":["boot-1460-pascal-fuchsia-pink","dr-martens-buzz-patent-shoe","dr-martens-buzz-5i-dalmatian-shoe","demonia-cult-plat-shoes-20","dr-martens-1460-bex-dalmatian-hair-on-leather-boots-black-cream","dr-martens-elphie-ii-ballet-flats-black"],"jewellery":["3-hearts-14k-gold-threadless-top","cherries-14k-gold-threadless-top","blue-banana-sterling-silver-2-5mm-aurora-borealis-star-nose-studs-6-pack","rainbow-1mm-hinged-segment-ringg","crystal-fairy-navel-bar"],"accessories":["blue-banana-fluffy-kawaii-handbag-pink-yellow","blue-banana-panda-fluffy-hat","blue-banana-cat-bow-fluffy-hat","banned-my-heart-hacker-backpack","dr-martens-hearts-stars-laces","blue-banana-rainbow-bandana"]}},"band-merch":{"name":"Band Merch","url":"band-merch-styling.html","slots":{"tops":["official-my-chemical-romance-black-parade-hoodie-black","official-sleep-token-hypnosis-t-shirt-black","metallica-master-of-puppets-t-shirt-black","slipknot-9-point-star-zip-hoodie","deftones-static-skull-t-shirt","official-korn-still-a-freak-hoodie-black","nirvanana-smiley-face-flower-t-shirt","black-sabbath-wavy-logo-t-shirt","bad-omens-dagger-skull-crop-t-shirt","green-day-american-idiot-t-shirt"],"bottoms":["banned-strappy-paxt-trousers-black-red","banned-checkpoint-chaos-trousers","the-ragged-priest-shrapnel-jeans","heartless-tiama-skirt","banned-velarium-trousers-red"],"footwear":["dr-martens-black-jadon-polished-boots","new-rock-m-newmili083-s21-blk-core-boots","buffalo-classic-trainer","buffalo-blader-vegan-trainer","dr-martens-black-1460-boots","bleeding-heart-skull-chain-trainers"],"jewellery":["official-motorhead-logo-gummy-wristband","official-slayer-logo-gummy-wristband","sing-skull-steel-bcr-silv-ext","alchemy-gothic-diabolica-ring"],"accessories":["my-chemical-romance-black-parade-keyring","nemesis-now-metallica-black-album-wallet","official-slipknot-logo-keychain-black-white","official-iron-maiden-keychain-silver-red","blue-banana-3-row-studs-belt","official-black-sabbath-logo-keyring","ac-dc-hell-s-bells-keyring"]}}},"products":{"vixxsin-dahlia-gothic-corset-black":{"name":"Vixxsin Dahlia Gothic Corset (Black)","url":"https://www.bluebanana.com/en_GB/products/vixxsin-dahlia-gothic-corset-black","price":26.99,"img":"images/products/vixxsin-dahlia-gothic-corset-black-480.jpg","was":29.99,"img2":"images/products/vixxsin-dahlia-gothic-corset-black-840.jpg","sizes":["S","M","L","XL","2XL"]},"banned-ashline-top":{"name":"Banned Ashline Top (Black)","url":"https://www.bluebanana.com/en_GB/products/banned-ashline-top","price":22.49,"img":"images/new-in/banned-ashline-top-black-480.jpg","was":24.99,"img2":"images/new-in/banned-ashline-top-black-840.jpg","sizes":["XS","S","M","L","XL","2XL"]},"banned-carla-spiderweb-jumper":{"name":"Banned Carla Spiderweb Jumper (Black)","url":"https://www.bluebanana.com/en_GB/products/banned-carla-spiderweb-jumper","price":35.99,"img":"images/new-in/banned-carla-spiderweb-jumper-black-480.jpg","was":39.99,"img2":"images/new-in/banned-carla-spiderweb-jumper-black-840.jpg","sizes":["S"]},"banned-sanctum-velvet-vest-top":{"name":"Banned Sanctum Velvet Vest Top (Black)","url":"https://www.bluebanana.com/en_GB/products/banned-sanctum-velvet-vest-top","price":22.49,"img":"images/new-in/banned-sanctum-velvet-vest-top-black-480.jpg","was":24.99,"img2":"images/new-in/banned-sanctum-velvet-vest-top-black-840.jpg","sizes":["XS","S","M","L","XL","2XL"]},"vixxsin-nyx-corset-burg":{"name":"Vixxsin Nyx Corset (Burgundy)","url":"https://www.bluebanana.com/en_GB/products/vixxsin-nyx-corset-burg","price":29.99,"img":"images/new-in/vixxsin-nyx-corset-burgundy-480.jpg","img2":"images/new-in/vixxsin-nyx-corset-burgundy-840.jpg","sizes":["XL","2XL"]},"banned-ligeia-cardigan-burg":{"name":"Banned Ligeia Cardigan (Burgundy & Black)","url":"https://www.bluebanana.com/en_GB/products/banned-ligeia-cardigan-burg","price":35.99,"img":"images/new-in/banned-ligeia-cardigan-burgundy-black-480.jpg","was":39.99,"img2":"images/new-in/banned-ligeia-cardigan-burgundy-black-840.jpg","sizes":["XL"]},"vixxsin-steam-siren-corset":{"name":"Vixxsin Steam Siren Corset (Black)","url":"https://www.bluebanana.com/en_GB/products/vixxsin-steam-siren-corset","price":40.49,"img":"images/products/vixxsin-steam-siren-corset-480.jpg","was":44.99,"sizes":["S","M","XL","2XL"]},"heartless-nycteris-jumper":{"name":"Heartless Nycteris Jumper (Black)","url":"https://www.bluebanana.com/en_GB/products/heartless-nycteris-jumper","price":49.49,"img":"images/new-in/heartless-nycteris-jumper-black-480.jpg","was":54.99,"img2":"images/new-in/heartless-nycteris-jumper-black-840.jpg","sizes":["M","L","XL","2XL"]},"banned-nightfall-velvet-skirt-blk":{"name":"Banned Nightfall Velvet Skirt (Black)","url":"https://www.bluebanana.com/en_GB/products/banned-nightfall-velvet-skirt-blk","price":31.49,"img":"images/new-in/banned-nightfall-velvet-skirt-black-480.jpg","was":34.99,"img2":"images/new-in/banned-nightfall-velvet-skirt-black-840.jpg","sizes":["M","L","XL","2XL"]},"heartless-louella-mini-skirt-black":{"name":"Heartless Louella Mini Skirt (Black)","url":"https://www.bluebanana.com/en_GB/products/heartless-louella-mini-skirt-black","price":40.49,"img":"images/products/heartless-louella-mini-skirt-black-480.jpg","was":44.99,"sizes":["M","L"]},"the-ragged-priest-affinity-skirt":{"name":"The Ragged Priest Affinity Skirt (Black)","url":"https://www.bluebanana.com/en_GB/products/the-ragged-priest-affinity-skirt","price":76.49,"img":"images/new-in/the-ragged-priest-affinity-skirt-black-480.jpg","was":84.99,"img2":"images/new-in/the-ragged-priest-affinity-skirt-black-840.jpg","sizes":["UK 8","UK 10","UK 12","UK 14"]},"banned-night-vow-skirt-blk":{"name":"Banned Night Vow Skirt (Black)","url":"https://www.bluebanana.com/en_GB/products/banned-night-vow-skirt-blk","price":38.69,"img":"images/new-in/banned-night-vow-skirt-black-480.jpg","was":42.99,"img2":"images/new-in/banned-night-vow-skirt-black-840.jpg","sizes":["M","L","XL","2XL"]},"hell-bunny-chrysalis-skirt":{"name":"Hell Bunny Chrysalis Skirt (Black)","url":"https://www.bluebanana.com/en_GB/products/hell-bunny-chrysalis-skirt","price":39.99,"img":"images/new-in/hell-bunny-chrysalis-skirt-black-480.jpg","img2":"images/new-in/hell-bunny-chrysalis-skirt-black-840.jpg","sizes":["XS","S","M","L","XL","2XL"]},"bleeding-heart-15-eye-boots":{"name":"Bleeding Heart 15-Eye Boots (Black)","url":"https://www.bluebanana.com/en_GB/products/bleeding-heart-15-eye-boots","price":44.99,"img":"images/products/bleeding-heart-15-eye-boots-480.jpg","sizes":["UK 4","UK 5","UK 6","UK 6.5","UK 7"]},"dr-martens-1460-vonda-boots":{"name":"Dr Martens 1460 Vonda Roses Boots (Black/Red)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-1460-vonda-boots","price":169.99,"img":"images/products/dr-martens-1460-vonda-boots-480.jpg","sizes":["UK 4","UK 5","UK 6","UK 7","UK 8","UK 6.5"]},"demonia-cult-plat-boots-55":{"name":"Demonia Cult Ashes 55 Platform Boots (Black)","url":"https://www.bluebanana.com/en_GB/products/demonia-cult-plat-boots-55","price":149.99,"img":"images/products/demonia-cult-plat-boots-55-480.jpg","sizes":["UK 3","UK 4","UK 5","UK 6","UK 7"]},"new-rock-m1473-s3-space-black-boots":{"name":"New Rock M.1473-S3 Space Platform Boots (Black)","url":"https://www.bluebanana.com/en_GB/products/new-rock-m1473-s3-space-black-boots","price":159.99,"img":"images/products/new-rock-m1473-s3-space-black-boots-480.jpg","sizes":["UK 6.5-7.0 (EU40)","UK 7.5-8.0 (EU42)","UK 8.0-8.5 (EU43)","UK 9.5-10.0 (EU44)"]},"bleeding-heart-buckle-boots":{"name":"Bleeding Heart Buckle Boots (Black)","url":"https://www.bluebanana.com/en_GB/products/bleeding-heart-buckle-boots","price":44.99,"img":"images/products/bleeding-heart-buckle-boots-480.jpg","sizes":["UK 4"]},"demonia-cult-plat-shoes-103":{"name":"Demonia Cult Camel 103 Patent Platform Shoes (Black)","url":"https://www.bluebanana.com/en_GB/products/demonia-cult-plat-shoes-103","price":129.99,"img":"images/products/demonia-cult-plat-shoes-103-480.jpg","sizes":["UK 3","UK 4","UK 5","UK 6","UK 7"]},"blue-banana-skull-crosses-choker-black-silver":{"name":"Blue Banana Skull & Crosses Choker (Black/Silver)","url":"https://www.bluebanana.com/en_GB/products/blue-banana-skull-crosses-choker-black-silver","price":8.99,"img":"images/products/blue-banana-skull-crosses-choker-black-silver-480.jpg"},"n-lace-vampiric":{"name":"Alchemy Gothic Vampiric Necklace (Silver)","url":"https://www.bluebanana.com/en_GB/products/n-lace-vampiric","price":56.99,"img":"images/new-in/alchemy-gothic-vampiric-necklace-silver-480.jpg","img2":"images/new-in/alchemy-gothic-vampiric-necklace-silver-840.jpg"},"alchemy-gothic-freedom-earrings":{"name":"Alchemy Gothic Freedom Earrings (Silver)","url":"https://www.bluebanana.com/en_GB/products/alchemy-gothic-freedom-earrings","price":28.99,"img":"images/new-in/alchemy-gothic-freedom-earrings-silver-480.jpg","img2":"images/new-in/alchemy-gothic-freedom-earrings-silver-840.jpg"},"alchemy-gothic-diabolica-ring":{"name":"Alchemy Gothic Diabolica Ring (Silver)","url":"https://www.bluebanana.com/en_GB/products/alchemy-gothic-diabolica-ring","price":22.99,"img":"images/new-in/alchemy-gothic-diabolica-ring-silver-480.jpg","img2":"images/new-in/alchemy-gothic-diabolica-ring-silver-840.jpg","sizes":["Q","W"]},"alchemy-gothic-spine-wrap-left-earring":{"name":"Alchemy Gothic Spine Wrap Left Earring (Silver)","url":"https://www.bluebanana.com/en_GB/products/alchemy-gothic-spine-wrap-left-earring","price":21.99,"img":"images/new-in/alchemy-gothic-spine-wrap-left-earring-silver-480.jpg","img2":"images/new-in/alchemy-gothic-spine-wrap-left-earring-silver-840.jpg"},"banned-eclipse-handbag":{"name":"Banned Eclipse Handbag (Black)","url":"https://www.bluebanana.com/en_GB/products/banned-eclipse-handbag","price":39.99,"img":"images/products/banned-eclipse-handbag-480.jpg"},"blue-banana-large-spider-hair-clip-black":{"name":"Blue Banana Large Spider Hair Clip (Black)","url":"https://www.bluebanana.com/en_GB/products/blue-banana-large-spider-hair-clip-black","price":3.99,"img":"images/products/blue-banana-large-spider-hair-clip-black-480.jpg"},"blue-banana-large-skull-dagger-belt":{"name":"Blue Banana Large Skull & Dagger Belt","url":"https://www.bluebanana.com/en_GB/products/blue-banana-large-skull-dagger-belt","price":9.99,"img":"images/products/blue-banana-large-skull-dagger-belt-480.jpg","sizes":["M","L"]},"dr-martens-frill-socks-burg":{"name":"Dr Martens Frill Socks (Burgundy)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-frill-socks-burg","price":10.99,"img":"images/products/dr-martens-frill-socks-burg-480.jpg","sizes":["S-M","M-L"]},"banned-heritage-moon-cardigan":{"name":"Banned Heritage Moon Cardigan (Black)","url":"https://www.bluebanana.com/en_GB/products/banned-heritage-moon-cardigan","price":35.99,"img":"images/new-in/banned-heritage-moon-cardigan-black-480.jpg","was":39.99,"img2":"images/new-in/banned-heritage-moon-cardigan-black-840.jpg","sizes":["XL"]},"hell-bunny-interlude-jumper":{"name":"Hell Bunny Interlude Jumper (Black)","url":"https://www.bluebanana.com/en_GB/products/hell-bunny-interlude-jumper","price":44.99,"img":"images/new-in/hell-bunny-interlude-jumper-black-480.jpg","img2":"images/new-in/hell-bunny-interlude-jumper-black-840.jpg","sizes":["S","M","XL","2XL"]},"banned-third-sight-jumper":{"name":"Banned Third Sight Jumper (Black)","url":"https://www.bluebanana.com/en_GB/products/banned-third-sight-jumper","price":49.49,"img":"images/new-in/banned-third-sight-jumper-black-480.jpg","was":54.99,"img2":"images/new-in/banned-third-sight-jumper-black-840.jpg","sizes":["S","L","XL"]},"banned-darkling-orbit-top-blk":{"name":"Banned Darkling Orbit Top (Black)","url":"https://www.bluebanana.com/en_GB/products/banned-darkling-orbit-top-blk","price":26.99,"img":"images/new-in/banned-darkling-orbit-top-black-480.jpg","was":29.99,"img2":"images/new-in/banned-darkling-orbit-top-black-840.jpg","sizes":["S","M","L","XL","2XL"]},"top-corset-nevermore-blk":{"name":"Hell Bunny Nevermore Corset Top (Black)","url":"https://www.bluebanana.com/en_GB/products/top-corset-nevermore-blk","price":44.99,"img":"images/products/top-corset-nevermore-blk-480.jpg","sizes":["XS","S","M","L","XL","2XL"]},"banned-pierce-protocol-top-blk":{"name":"Banned Pierce Protocol Top (Black)","url":"https://www.bluebanana.com/en_GB/products/banned-pierce-protocol-top-blk","price":31.49,"img":"images/new-in/banned-pierce-protocol-top-black-480.jpg","was":34.99,"img2":"images/new-in/banned-pierce-protocol-top-black-840.jpg","sizes":["XS","S","M","L","XL","2XL"]},"vixxsin-ophelia-corset-multi":{"name":"Vixxsin Ophelia Corset (Multicolour)","url":"https://www.bluebanana.com/en_GB/products/vixxsin-ophelia-corset-multi","price":34.99,"img":"images/new-in/vixxsin-ophelia-corset-multicolour-480.jpg","img2":"images/new-in/vixxsin-ophelia-corset-multicolour-840.jpg","sizes":["M","L","XL"]},"banned-nightfall-velvet-skirt-ppl":{"name":"Banned Nightfall Velvet Skirt (Purple)","url":"https://www.bluebanana.com/en_GB/products/banned-nightfall-velvet-skirt-ppl","price":31.49,"img":"images/new-in/banned-nightfall-velvet-skirt-purple-480.jpg","was":34.99,"img2":"images/new-in/banned-nightfall-velvet-skirt-purple-840.jpg","sizes":["S","M","L","XL"]},"dr-martens-1460-floral-wanama-boot":{"name":"Dr Martens 1460 Floral Wanama Boot (Black)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-1460-floral-wanama-boot","price":169.99,"img":"images/products/dr-martens-1460-floral-wanama-boot-480.jpg","sizes":["UK 4"]},"dr-martens-floral-wanama-sinclair-boot":{"name":"Dr Martens Floral Wanama Sinclair Boot (Black)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-floral-wanama-sinclair-boot","price":199.99,"img":"images/products/dr-martens-floral-wanama-sinclair-boot-480.jpg","sizes":["UK 4"]},"dr-martens-smooth-8065-mary-jane-shoes-black":{"name":"Dr Martens Smooth 8065 Mary Jane Shoes (Black)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-smooth-8065-mary-jane-shoes-black","price":129.99,"img":"images/products/dr-martens-smooth-8065-mary-jane-shoes-black-480.jpg","sizes":["UK 4","UK 5","UK 6","UK 7","UK 8"]},"new-rock-m-120nbp-c1-velvet-shoes":{"name":"New Rock M-120Nbp-C1 Velvet Shoes (Black)","url":"https://www.bluebanana.com/en_GB/products/new-rock-m-120nbp-c1-velvet-shoes","price":209.99,"img":"images/products/new-rock-m-120nbp-c1-velvet-shoes-480.jpg","sizes":["UK 4.0 (EU37)","UK 6.5-7.0 (EU40)","UK 7 (EU41)","UK 7.5 (EU42)"]},"crescent-moon-14k-gold-threadless-top":{"name":"Blue Banana 14K Gold Crescent Moon Threadless Top (Gold)","url":"https://www.bluebanana.com/en_GB/products/crescent-moon-14k-gold-threadless-top","price":29.99,"img":"images/products/crescent-moon-14k-gold-threadless-top-480.jpg"},"alchemy-gothic-coven-rose-drop-earrings":{"name":"Alchemy Gothic Coven Rose Drop Earrings (Silver)","url":"https://www.bluebanana.com/en_GB/products/alchemy-gothic-coven-rose-drop-earrings","price":24.99,"img":"images/new-in/alchemy-gothic-coven-rose-drop-earrings-silver-480.jpg","img2":"images/new-in/alchemy-gothic-coven-rose-drop-earrings-silver-840.jpg"},"alchemy-gothic-snake-bite-necklace":{"name":"Alchemy Gothic Snake Bite Necklace (Silver)","url":"https://www.bluebanana.com/en_GB/products/alchemy-gothic-snake-bite-necklace","price":36.99,"img":"images/products/alchemy-gothic-snake-bite-necklace-480.jpg"},"14k-gold-moon-nose-stud-gold":{"name":"Blue Banana 14K Gold Threadless Moon Nose Stud (Gold)","url":"https://www.bluebanana.com/en_GB/products/14k-gold-moon-nose-stud-gold","price":29.99,"img":"images/products/14k-gold-moon-nose-stud-gold-480.jpg","img2":"images/products/14k-gold-moon-nose-stud-gold-840.jpg"},"alchemy-gothic-snake-bite-drop-earrings":{"name":"Alchemy Gothic Snake Bite Drop Earrings (Silver)","url":"https://www.bluebanana.com/en_GB/products/alchemy-gothic-snake-bite-drop-earrings","price":36.99,"img":"images/new-in/alchemy-gothic-snake-bite-drop-earrings-silver-480.jpg","img2":"images/new-in/alchemy-gothic-snake-bite-drop-earrings-silver-840.jpg"},"crystal-fairy-navel-bar":{"name":"Blue Banana Surgical Steel Externally Threaded Fairy Navel Bar (Crystal)","url":"https://www.bluebanana.com/en_GB/products/crystal-fairy-navel-bar","price":2.99,"img":"images/products/crystal-fairy-navel-bar-480.jpg"},"dr-martens-purple-stars-socks":{"name":"Dr Martens Purple Stars Socks (Black)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-purple-stars-socks","price":10.99,"img":"images/products/dr-martens-purple-stars-socks-480.jpg","sizes":["S-M","M-L"]},"dr-martens-hearts-stars-laces":{"name":"Dr Martens Hearts & Stars Laces (Black)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-hearts-stars-laces","price":5.99,"img":"images/products/dr-martens-hearts-stars-laces-480.jpg"},"poizen-industries-amaranth-top":{"name":"Poizen Industries Amaranth Top (Black)","url":"https://www.bluebanana.com/en_GB/products/poizen-industries-amaranth-top","price":22.49,"img":"images/new-in/poizen-industries-amaranth-top-black-480.jpg","was":24.99,"img2":"images/new-in/poizen-industries-amaranth-top-black-840.jpg","sizes":["S","M","L","XL"]},"banned-cupid-clash-mesh-top-white":{"name":"Banned Cupid Clash Mesh Top (Black & White)","url":"https://www.bluebanana.com/en_GB/products/banned-cupid-clash-mesh-top-white","price":22.49,"img":"images/new-in/banned-cupid-clash-mesh-top-black-white-480.jpg","was":24.99,"img2":"images/new-in/banned-cupid-clash-mesh-top-black-white-840.jpg","sizes":["S","M","L","XL","2XL"]},"poizen-industries-spike-corset-bra":{"name":"Poizen Industries Spike Corset Bra (Black)","url":"https://www.bluebanana.com/en_GB/products/poizen-industries-spike-corset-bra","price":23.99,"img":"images/products/poizen-industries-spike-corset-bra-480.jpg","was":24.99,"sizes":["S","M","L","XL"]},"hell-bunny-venom-shirt":{"name":"Hell Bunny Venom Shirt (Red)","url":"https://www.bluebanana.com/en_GB/products/hell-bunny-venom-shirt","price":37.99,"img":"images/new-in/hell-bunny-venom-shirt-red-480.jpg","img2":"images/new-in/hell-bunny-venom-shirt-red-840.jpg","sizes":["L","XL","2XL"]},"chemical-black-scorn-crop-hoodie":{"name":"Chemical Black Scorn Crop Hoodie (Black)","url":"https://www.bluebanana.com/en_GB/products/chemical-black-scorn-crop-hoodie","price":35.99,"img":"images/new-in/chemical-black-scorn-crop-hoodie-black-480.jpg","was":39.99,"img2":"images/new-in/chemical-black-scorn-crop-hoodie-black-840.jpg","sizes":["M","L","2XL"]},"banned-my-heart-hacker-top-blk-pnk":{"name":"Banned My Heart Hacker Top (Black/Pink)","url":"https://www.bluebanana.com/en_GB/products/banned-my-heart-hacker-top-blk-pnk","price":35.99,"img":"images/new-in/banned-my-heart-hacker-top-black-pink-480.jpg","was":39.99,"img2":"images/new-in/banned-my-heart-hacker-top-black-pink-840.jpg","sizes":["S","M","L","XL","2XL"]},"banned-crossbound-crop-jumper":{"name":"Banned Crossbound Crop Jumper (Black)","url":"https://www.bluebanana.com/en_GB/products/banned-crossbound-crop-jumper","price":35.99,"img":"images/new-in/banned-crossbound-crop-jumper-black-480.jpg","was":39.99,"img2":"images/new-in/banned-crossbound-crop-jumper-black-840.jpg","sizes":["S","M","L","XL"]},"banned-strappy-paxt-trousers-black-red":{"name":"Banned Strappy Paxt Trousers (Black/Red)","url":"https://www.bluebanana.com/en_GB/products/banned-strappy-paxt-trousers-black-red","price":53.99,"img":"images/products/banned-strappy-paxt-trousers-black-red-480.jpg","was":59.99,"sizes":["L"]},"banned-velarium-trousers-red":{"name":"Banned Velarium Trousers (Red)","url":"https://www.bluebanana.com/en_GB/products/banned-velarium-trousers-red","price":44.99,"img":"images/new-in/banned-velarium-trousers-red-480.jpg","was":49.99,"img2":"images/new-in/banned-velarium-trousers-red-840.jpg","sizes":["XS","S","M","L","XL","2XL"]},"heartless-tiama-skirt":{"name":"Heartless Tiama Skirt (Black)","url":"https://www.bluebanana.com/en_GB/products/heartless-tiama-skirt","price":35.99,"img":"images/new-in/heartless-tiama-skirt-black-480.jpg","was":39.99,"img2":"images/new-in/heartless-tiama-skirt-black-840.jpg","sizes":["L","XL"]},"banned-velarium-trousers":{"name":"Banned Velarium Trousers (Black & White)","url":"https://www.bluebanana.com/en_GB/products/banned-velarium-trousers","price":44.99,"img":"images/new-in/banned-velarium-trousers-black-white-480.jpg","was":49.99,"img2":"images/new-in/banned-velarium-trousers-black-white-840.jpg","sizes":["XS","S","L","XL","2XL"]},"new-rock-m391t-s1-boots":{"name":"New Rock M.391T-S1 Reactor Tartan Half Boots (Black/Red)","url":"https://www.bluebanana.com/en_GB/products/new-rock-m391t-s1-boots","price":209.99,"img":"images/products/new-rock-m391t-s1-boots-480.jpg","sizes":["UK 4.0-4.5 (EU37)","UK 5.0-5.5 (EU38)","UK 7.5-8.0 (EU42)","UK 8.0-8.5 (EU43)","UK 9.5-10.0 (EU44)","UK 10.5-11.0 (EU45)"]},"dr-martens-black-1460-boots":{"name":"Dr Martens 1460 Boots (Black)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-black-1460-boots","price":149.99,"img":"images/products/dr-martens-black-1460-boots-480.jpg","sizes":["UK 4","UK 5","UK 6","UK 7","UK 8"]},"new-rock-m107-s2-flame-boots":{"name":"New Rock M.107-S2 Reactor Demon Flame Calf Boots (Black)","url":"https://www.bluebanana.com/en_GB/products/new-rock-m107-s2-flame-boots","price":214.99,"img":"images/products/new-rock-m107-s2-flame-boots-480.jpg","sizes":["UK 4.0-4.5 (EU37)","UK 5.0-5.5 (EU38)","UK 6.0-6.5 (EU39)","UK 6.5-7.0 (EU40)","UK 7.0-7.5 (EU41)","UK 7.5-8.0 (EU42)","UK 8.0-8.5 (EU43)","UK 9.5-10.0 (EU44)","UK 10.5-11.0 (EU45)"]},"new-rock-m-288-c10-flame-boots":{"name":"New Rock M-288-C10 Flame Boots (Black & White)","url":"https://www.bluebanana.com/en_GB/products/new-rock-m-288-c10-flame-boots","price":219.99,"img":"images/products/new-rock-m-288-c10-flame-boots-480.jpg","sizes":["UK 4.0-4.5 (EU37)","UK 5.0 (EU38)","UK 6.0-6.5 (EU39)","UK 6.5-7.0 (EU40)","UK 7 (EU41)","UK 7.5 (EU42)","UK 8.0 (EU43)","UK 9.5 (EU44)","UK 10.5 (EU45)"]},"dr-martens-black-jadon-polished-boots":{"name":"Dr Martens Jadon Polished Boots (Black)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-black-jadon-polished-boots","price":189.99,"img":"images/products/dr-martens-black-jadon-polished-boots-480.jpg","sizes":["UK 4","UK 5","UK 6","UK 7","UK 8"]},"sing-skull-steel-bcr-silv-ext":{"name":"Blue Banana Surgical Steel Threadless Single Skull BCR (Silver)","url":"https://www.bluebanana.com/en_GB/products/sing-skull-steel-bcr-silv-ext","price":2.99,"img":"images/new-in/blue-banana-surgical-steel-threadless-single-skull-bcr-silver-480.jpg","img2":"images/new-in/blue-banana-surgical-steel-threadless-single-skull-bcr-silver-840.jpg","sizes":["10mm, 1.2mm","12mm, 1.2mm","14mm, 1.6mm","19mm, 1.6mm"]},"blue-banana-silver-pack-of-6-0-5mm-crosses-nose-studs":{"name":"Blue Banana Sterling Silver Threadless Crosses Nose Studs 6 Pack (Silver)","url":"https://www.bluebanana.com/en_GB/products/blue-banana-silver-pack-of-6-0-5mm-crosses-nose-studs","price":3.0,"img":"images/products/blue-banana-silver-pack-of-6-0-5mm-crosses-nose-studs-480.jpg","was":5.99},"blue-banana-3-row-studs-belt":{"name":"Blue Banana 3 Row Studs Belt (Black)","url":"https://www.bluebanana.com/en_GB/products/blue-banana-3-row-studs-belt","price":9.99,"img":"images/products/blue-banana-3-row-studs-belt-480.jpg","sizes":["S","M","L"]},"banned-my-heart-hacker-backpack":{"name":"Banned My Heart Hacker Backpack (Black)","url":"https://www.bluebanana.com/en_GB/products/banned-my-heart-hacker-backpack","price":42.99,"img":"images/new-in/banned-my-heart-hacker-backpack-black-480.jpg","img2":"images/new-in/banned-my-heart-hacker-backpack-black-840.jpg"},"nemesis-now-metallica-black-album-wallet":{"name":"Nemesis Now Metallica Black Album Wallet (Black)","url":"https://www.bluebanana.com/en_GB/products/nemesis-now-metallica-black-album-wallet","price":24.99,"img":"images/products/nemesis-now-metallica-black-album-wallet-480.jpg"},"the-ragged-priest-bonehead-jumper":{"name":"The Ragged Priest Bonehead Jumper (Cream & Black)","url":"https://www.bluebanana.com/en_GB/products/the-ragged-priest-bonehead-jumper","price":58.49,"img":"images/new-in/the-ragged-priest-bonehead-jumper-cream-black-480.jpg","was":64.99,"img2":"images/new-in/the-ragged-priest-bonehead-jumper-cream-black-840.jpg","sizes":["M","XL"]},"the-ragged-priest-jasper-jumper":{"name":"The Ragged Priest Jasper Jumper (Black/White)","url":"https://www.bluebanana.com/en_GB/products/the-ragged-priest-jasper-jumper","price":74.99,"img":"images/new-in/the-ragged-priest-jasper-jumper-black-white-480.jpg","img2":"images/new-in/the-ragged-priest-jasper-jumper-black-white-840.jpg","sizes":["XS","S"]},"the-ragged-priest-prison-t-shirt":{"name":"The Ragged Priest Prison T-Shirt (Grey/Black)","url":"https://www.bluebanana.com/en_GB/products/the-ragged-priest-prison-t-shirt","price":41.99,"img":"images/new-in/the-ragged-priest-prison-t-shirt-grey-black-480.jpg","img2":"images/new-in/the-ragged-priest-prison-t-shirt-grey-black-840.jpg","sizes":["UK 8","UK 10","UK 14"]},"the-ragged-priest-afterlife-t-shirt":{"name":"The Ragged Priest Afterlife T-Shirt (Cream)","url":"https://www.bluebanana.com/en_GB/products/the-ragged-priest-afterlife-t-shirt","price":31.49,"img":"images/new-in/the-ragged-priest-afterlife-t-shirt-cream-480.jpg","was":34.99,"img2":"images/new-in/the-ragged-priest-afterlife-t-shirt-cream-840.jpg","sizes":["UK 8","UK 14"]},"poizen-industries-crux-noctis-hoodie":{"name":"Poizen Industries Crux Noctis Hoodie (Grey)","url":"https://www.bluebanana.com/en_GB/products/poizen-industries-crux-noctis-hoodie","price":40.49,"img":"images/new-in/poizen-industries-crux-noctis-hoodie-grey-480.jpg","was":44.99,"img2":"images/new-in/poizen-industries-crux-noctis-hoodie-grey-840.jpg","sizes":["2XL"]},"nirvanana-smiley-face-flower-t-shirt":{"name":"Official Nirvana Smiley Face T Shirt (Black)","url":"https://www.bluebanana.com/en_GB/products/nirvanana-smiley-face-flower-t-shirt","price":18.99,"img":"images/products/nirvanana-smiley-face-flower-t-shirt-480.jpg","sizes":["S","M","L","XL","2XL"]},"chemical-black-ash-vale-hoodie":{"name":"Chemical Black Ash Vale Hoodie (Black)","url":"https://www.bluebanana.com/en_GB/products/chemical-black-ash-vale-hoodie","price":49.49,"img":"images/new-in/chemical-black-ash-vale-hoodie-black-480.jpg","was":54.99,"img2":"images/new-in/chemical-black-ash-vale-hoodie-black-840.jpg","sizes":["S","M","L"]},"the-ragged-priest-shrapnel-jeans":{"name":"The Ragged Priest Shrapnel Jeans (Dark Blue)","url":"https://www.bluebanana.com/en_GB/products/the-ragged-priest-shrapnel-jeans","price":89.99,"img":"images/products/the-ragged-priest-shrapnel-jeans-480.jpg","was":99.99,"sizes":["26\"","28\"","30\"","32\""]},"banned-checkpoint-chaos-trousers":{"name":"Banned Checkpoint Chaos Trousers (Black/Grey)","url":"https://www.bluebanana.com/en_GB/products/banned-checkpoint-chaos-trousers","price":62.99,"img":"images/new-in/banned-checkpoint-chaos-trousers-black-grey-480.jpg","was":69.99,"img2":"images/new-in/banned-checkpoint-chaos-trousers-black-grey-840.jpg","sizes":["XL","2XL"]},"jeans-gingham-blue":{"name":"The Ragged Priest Gingham Jeans (Blue)","url":"https://www.bluebanana.com/en_GB/products/jeans-gingham-blue","price":20.0,"img":"images/products/jeans-gingham-blue-480.jpg","was":74.99,"img2":"images/products/jeans-gingham-blue-840.jpg","sizes":["28\"","30\""]},"the-ragged-priest-patch-dad-jeans":{"name":"The Ragged Priest Patch Dad Jeans (Black/White)","url":"https://www.bluebanana.com/en_GB/products/the-ragged-priest-patch-dad-jeans","price":74.99,"img":"images/new-in/the-ragged-priest-patch-dad-jeans-black-white-480.jpg","img2":"images/new-in/the-ragged-priest-patch-dad-jeans-black-white-840.jpg","sizes":["26\"","28\"","30\"","32\"","34\""]},"jort-doe-animal":{"name":"The Ragged Priest Doe Jorts (Beige)","url":"https://www.bluebanana.com/en_GB/products/jort-doe-animal","price":15.0,"img":"images/products/jort-doe-animal-480.jpg","was":64.99,"img2":"images/products/jort-doe-animal-840.jpg","sizes":["30\""]},"dr-martens-quad-8053-smooth-shoes":{"name":"Dr Martens Quad 8053 Smooth Shoes (Black)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-quad-8053-smooth-shoes","price":169.99,"img":"images/products/dr-martens-quad-8053-smooth-shoes-480.jpg","sizes":["UK 4","UK 5","UK 6","UK 7","UK 8"]},"buffalo-aspen-mid-boots-leopard":{"name":"Buffalo Aspen Mid Boots (Leopard Print)","url":"https://www.bluebanana.com/en_GB/products/buffalo-aspen-mid-boots-leopard","price":79.99,"img":"images/products/buffalo-aspen-mid-boots-leopard-480.jpg","sizes":["UK 4.0 (EU37)","UK 5.0 (EU38)","UK 6.5-7.0 (EU40)","UK 7 (EU41)","UK 7.5 (EU42)"]},"bleeding-heart-skull-chain-trainers":{"name":"Bleeding Heart Skull Chain Trainers (Black)","url":"https://www.bluebanana.com/en_GB/products/bleeding-heart-skull-chain-trainers","price":49.99,"img":"images/products/bleeding-heart-skull-chain-trainers-480.jpg","sizes":["UK 4"]},"dr-martens-sinclaire-platform-boots":{"name":"Dr Martens Sinclair Platform Boots (Black)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-sinclaire-platform-boots","price":179.99,"img":"images/products/dr-martens-sinclaire-platform-boots-480.jpg","sizes":["UK 4","UK 5","UK 7","UK 8"]},"buffalo-gospher-mid-boot":{"name":"Buffalo Gospher Mid Boot (Black)","url":"https://www.bluebanana.com/en_GB/products/buffalo-gospher-mid-boot","price":119.99,"img":"images/products/buffalo-gospher-mid-boot-480.jpg","sizes":["UK 6.5-7.0 (EU40)","UK 7.0-7.5 (EU41)"]},"rainbow-1mm-hinged-segment-ringg":{"name":"Blue Banana Coloured Titanium Threadless Hinged Segment Ring (Rainbow)","url":"https://www.bluebanana.com/en_GB/products/rainbow-1mm-hinged-segment-ringg","price":6.99,"img":"images/new-in/blue-banana-coloured-titanium-threadless-hinged-segment-ring-rainbow-480.jpg","img2":"images/new-in/blue-banana-coloured-titanium-threadless-hinged-segment-ring-rainbow-840.jpg","sizes":["8mm, 1.0mm","8mm, 1.2mm"]},"blue-banana-rainbow-bandana":{"name":"Blue Banana Rainbow Bandana (Multicoloured)","url":"https://www.bluebanana.com/en_GB/products/blue-banana-rainbow-bandana","price":1.0,"img":"images/products/blue-banana-rainbow-bandana-480.jpg","was":2.99},"banned-nola-pastel-rainbow-jumper-multicolour":{"name":"Banned Nola Pastel Rainbow Jumper (Multicolour)","url":"https://www.bluebanana.com/en_GB/products/banned-nola-pastel-rainbow-jumper-multicolour","price":25.19,"img":"images/products/banned-nola-pastel-rainbow-jumper-multicolour-480.jpg","was":27.99,"sizes":["S","M","L","XL"]},"banned-meowgical-girl-hoodie":{"name":"Banned Meowgical Girl Hoodie (Black/Red)","url":"https://www.bluebanana.com/en_GB/products/banned-meowgical-girl-hoodie","price":67.49,"img":"images/new-in/banned-meowgical-girl-hoodie-black-red-480.jpg","was":74.99,"img2":"images/new-in/banned-meowgical-girl-hoodie-black-red-840.jpg","sizes":["XS","S","M","L","XL","2XL"]},"banned-my-heart-hacker-top-blk-ppl":{"name":"Banned My Heart Hacker Top (Black/Purple)","url":"https://www.bluebanana.com/en_GB/products/banned-my-heart-hacker-top-blk-ppl","price":35.99,"img":"images/new-in/banned-my-heart-hacker-top-black-purple-480.jpg","was":39.99,"img2":"images/new-in/banned-my-heart-hacker-top-black-purple-840.jpg","sizes":["S","M","L","XL","2XL"]},"banned-pierce-protocol-top-ppl":{"name":"Banned Pierce Protocol Top (Purple)","url":"https://www.bluebanana.com/en_GB/products/banned-pierce-protocol-top-ppl","price":31.49,"img":"images/new-in/banned-pierce-protocol-top-purple-480.jpg","was":34.99,"img2":"images/new-in/banned-pierce-protocol-top-purple-840.jpg","sizes":["S","M","L","XL","2XL"]},"banned-cupid-clash-mesh-top-pink":{"name":"Banned Cupid Clash Mesh Top (Black & Pink)","url":"https://www.bluebanana.com/en_GB/products/banned-cupid-clash-mesh-top-pink","price":22.49,"img":"images/new-in/banned-cupid-clash-mesh-top-black-pink-480.jpg","was":24.99,"img2":"images/new-in/banned-cupid-clash-mesh-top-black-pink-840.jpg","sizes":["S","M","L","XL","2XL"]},"banned-darkdoll-mini-skirt-ppl":{"name":"Banned Darkdoll Mini Skirt (Purple)","url":"https://www.bluebanana.com/en_GB/products/banned-darkdoll-mini-skirt-ppl","price":31.49,"img":"images/new-in/banned-darkdoll-mini-skirt-purple-480.jpg","was":34.99,"img2":"images/new-in/banned-darkdoll-mini-skirt-purple-840.jpg","sizes":["L","XL"]},"boot-1460-pascal-fuchsia-pink":{"name":"Dr Martens 1460 Pascal Boots (Fuschia Pink)","url":"https://www.bluebanana.com/en_GB/products/boot-1460-pascal-fuchsia-pink","price":139.99,"img":"images/products/boot-1460-pascal-fuchsia-pink-480.jpg","was":169.99,"sizes":["UK 3"]},"dr-martens-buzz-patent-shoe":{"name":"Dr Martens Buzz Patent Shoe (Black/Pink)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-buzz-patent-shoe","price":109.99,"img":"images/products/dr-martens-buzz-patent-shoe-480.jpg","was":129.99,"sizes":["UK 4","UK 5","UK 6","UK 7"]},"dr-martens-buzz-5i-dalmatian-shoe":{"name":"Dr Martens Buzz 5 Eye Dalmatian Shoe (Black & Cream)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-buzz-5i-dalmatian-shoe","price":119.99,"img":"images/products/dr-martens-buzz-5i-dalmatian-shoe-480.jpg","was":149.99,"sizes":["UK 4","UK 5","UK 7","UK 8"]},"demonia-cult-plat-shoes-20":{"name":"Demonia Cult Damned 20 Patent Platform Shoes (Black)","url":"https://www.bluebanana.com/en_GB/products/demonia-cult-plat-shoes-20","price":129.99,"img":"images/products/demonia-cult-plat-shoes-20-480.jpg","sizes":["UK 3","UK 4","UK 5","UK 6","UK 7"]},"dr-martens-1460-bex-dalmatian-hair-on-leather-boots-black-cream":{"name":"Dr Martens 1460 Bex Dalmatian Hair-On Leather Boots (Black/Cream)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-1460-bex-dalmatian-hair-on-leather-boots-black-cream","price":159.99,"img":"images/products/dr-martens-1460-bex-dalmatian-hair-on-leather-boots-black-cream-480.jpg","was":189.99,"sizes":["UK 4","UK 5","UK 6","UK 7","UK 8"]},"dr-martens-elphie-ii-ballet-flats-black":{"name":"Dr Martens Elphie II Ballet Flats (Black)","url":"https://www.bluebanana.com/en_GB/products/dr-martens-elphie-ii-ballet-flats-black","price":69.99,"img":"images/products/dr-martens-elphie-ii-ballet-flats-black-480.jpg","was":139.99,"sizes":["UK 5","UK 6"]},"3-hearts-14k-gold-threadless-top":{"name":"Blue Banana 14K Gold 3 Hearts Threadless Top (Gold)","url":"https://www.bluebanana.com/en_GB/products/3-hearts-14k-gold-threadless-top","price":34.99,"img":"images/products/3-hearts-14k-gold-threadless-top-480.jpg"},"cherries-14k-gold-threadless-top":{"name":"Blue Banana 14K Gold Cherries Threadless Top (Gold)","url":"https://www.bluebanana.com/en_GB/products/cherries-14k-gold-threadless-top","price":49.99,"img":"images/products/cherries-14k-gold-threadless-top-480.jpg"},"blue-banana-sterling-silver-2-5mm-aurora-borealis-star-nose-studs-6-pack":{"name":"Blue Banana Sterling Silver Threadless Aurora Borealis Star Nose Studs 6 Pack (Silver)","url":"https://www.bluebanana.com/en_GB/products/blue-banana-sterling-silver-2-5mm-aurora-borealis-star-nose-studs-6-pack","price":6.99,"img":"images/products/blue-banana-sterling-silver-2-5mm-aurora-borealis-star-nose-studs-6-pack-480.jpg"},"blue-banana-fluffy-kawaii-handbag-pink-yellow":{"name":"Blue Banana Fluffy Kawaii Handbag (Pink/Yellow)","url":"https://www.bluebanana.com/en_GB/products/blue-banana-fluffy-kawaii-handbag-pink-yellow","price":12.99,"img":"images/products/blue-banana-fluffy-kawaii-handbag-pink-yellow-480.jpg"},"blue-banana-panda-fluffy-hat":{"name":"Blue Banana Panda Fluffy Hat (Black/White)","url":"https://www.bluebanana.com/en_GB/products/blue-banana-panda-fluffy-hat","price":12.99,"img":"images/new-in/blue-banana-panda-fluffy-hat-black-white-480.jpg","img2":"images/new-in/blue-banana-panda-fluffy-hat-black-white-840.jpg"},"blue-banana-cat-bow-fluffy-hat":{"name":"Blue Banana Cat Bow Fluffy Hat (White)","url":"https://www.bluebanana.com/en_GB/products/blue-banana-cat-bow-fluffy-hat","price":14.99,"img":"images/new-in/blue-banana-cat-bow-fluffy-hat-white-480.jpg","img2":"images/new-in/blue-banana-cat-bow-fluffy-hat-white-840.jpg"},"official-my-chemical-romance-black-parade-hoodie-black":{"name":"Official My Chemical Romance Black Parade Hoodie (Black)","url":"https://www.bluebanana.com/en_GB/products/official-my-chemical-romance-black-parade-hoodie-black","price":34.99,"img":"images/products/official-my-chemical-romance-black-parade-hoodie-black-480.jpg","sizes":["L","XL"]},"official-sleep-token-hypnosis-t-shirt-black":{"name":"Official Sleep Token Hypnosis T-Shirt (Black)","url":"https://www.bluebanana.com/en_GB/products/official-sleep-token-hypnosis-t-shirt-black","price":18.99,"img":"images/products/official-sleep-token-hypnosis-t-shirt-black-480.jpg","sizes":["S","M","L","XL","2XL"]},"metallica-master-of-puppets-t-shirt-black":{"name":"Official Metallica Master of Puppets T-Shirt (Black)","url":"https://www.bluebanana.com/en_GB/products/metallica-master-of-puppets-t-shirt-black","price":18.99,"img":"images/products/metallica-master-of-puppets-t-shirt-black-480.jpg","sizes":["S","L","XL","2XL"]},"slipknot-9-point-star-zip-hoodie":{"name":"Official Slipknot 9 Point Star Hoodie (Black)","url":"https://www.bluebanana.com/en_GB/products/slipknot-9-point-star-zip-hoodie","price":34.99,"img":"images/products/slipknot-9-point-star-zip-hoodie-480.jpg","sizes":["S","M","L","XL","2XL"]},"deftones-static-skull-t-shirt":{"name":"Official Deftones Static Skull T-Shirt (Black)","url":"https://www.bluebanana.com/en_GB/products/deftones-static-skull-t-shirt","price":18.99,"img":"images/products/deftones-static-skull-t-shirt-480.jpg","sizes":["M","XL"]},"official-korn-still-a-freak-hoodie-black":{"name":"Official Korn Still A Freak Hoodie (Black)","url":"https://www.bluebanana.com/en_GB/products/official-korn-still-a-freak-hoodie-black","price":34.99,"img":"images/products/official-korn-still-a-freak-hoodie-black-480.jpg","sizes":["S","L","XL","2XL"]},"black-sabbath-wavy-logo-t-shirt":{"name":"Official Black Sabbath Wavy Logo T Shirt (Black/Purple)","url":"https://www.bluebanana.com/en_GB/products/black-sabbath-wavy-logo-t-shirt","price":18.99,"img":"images/products/black-sabbath-wavy-logo-t-shirt-480.jpg","img2":"images/products/black-sabbath-wavy-logo-t-shirt-840.jpg","sizes":["S","M","L","XL","2XL","3XL"]},"bad-omens-dagger-skull-crop-t-shirt":{"name":"Official Bad Omens Dagger & Skull Crop T-Shirt (Black)","url":"https://www.bluebanana.com/en_GB/products/bad-omens-dagger-skull-crop-t-shirt","price":18.99,"img":"images/products/bad-omens-dagger-skull-crop-t-shirt-480.jpg","img2":"images/products/bad-omens-dagger-skull-crop-t-shirt-840.jpg","sizes":["S","M","L","XL","2XL"]},"green-day-american-idiot-t-shirt":{"name":"Official Green Day American Idiot T Shirt (Black)","url":"https://www.bluebanana.com/en_GB/products/green-day-american-idiot-t-shirt","price":18.99,"img":"images/products/green-day-american-idiot-t-shirt-480.jpg","sizes":["XL","2XL"]},"new-rock-m-newmili083-s21-blk-core-boots":{"name":"New Rock M.NEWMILI083-S21 Core Boots (Black)","url":"https://www.bluebanana.com/en_GB/products/new-rock-m-newmili083-s21-blk-core-boots","price":189.99,"img":"images/products/new-rock-m-newmili083-s21-blk-core-boots-480.jpg","sizes":["UK 3.5-4.0 (EU36)","UK 4.0-4.5 (EU37)","UK 6.0-6.5 (EU39)","UK 6.5-7.0 (EU40)","UK 7.0-7.5 (EU41)","UK 7.5-8.0 (EU42)","UK 8.0-8.5 (EU43)","UK 9.5-10.0 (EU44)","UK 10.5-11.0 (EU45)","UK 11.0-11.5 (EU46)"]},"buffalo-classic-trainer":{"name":"Buffalo Classic Trainer (Black)","url":"https://www.bluebanana.com/en_GB/products/buffalo-classic-trainer","price":164.99,"img":"images/products/buffalo-classic-trainer-480.jpg","sizes":["UK 6.0-6.5 (EU39)","UK 6.5-7.0 (EU40)","UK 7.0-7.5 (EU41)"]},"buffalo-blader-vegan-trainer":{"name":"Buffalo Blader Vegan Trainer (Black)","url":"https://www.bluebanana.com/en_GB/products/buffalo-blader-vegan-trainer","price":119.99,"img":"images/products/buffalo-blader-vegan-trainer-480.jpg","sizes":["UK 5.0-5.5 (EU38)","UK 6.0-6.5 (EU39)","UK 6.5-7.0 (EU40)","UK 7.0-7.5 (EU41)","UK 7.5-8.0 (EU42)"]},"official-motorhead-logo-gummy-wristband":{"name":"Official Motorhead Logo Gummy Wristband (Black)","url":"https://www.bluebanana.com/en_GB/products/official-motorhead-logo-gummy-wristband","price":2.0,"img":"images/products/official-motorhead-logo-gummy-wristband-480.jpg","was":4.99},"official-slayer-logo-gummy-wristband":{"name":"Official Slayer Logo Gummy Wristband (Black)","url":"https://www.bluebanana.com/en_GB/products/official-slayer-logo-gummy-wristband","price":2.0,"img":"images/products/official-slayer-logo-gummy-wristband-480.jpg","was":4.99},"my-chemical-romance-black-parade-keyring":{"name":"Official My Chemical Romance Black Parade Keychain (Black)","url":"https://www.bluebanana.com/en_GB/products/my-chemical-romance-black-parade-keyring","price":4.99,"img":"images/products/my-chemical-romance-black-parade-keyring-480.jpg"},"official-slipknot-logo-keychain-black-white":{"name":"Official Slipknot Logo Keychain (Black/White)","url":"https://www.bluebanana.com/en_GB/products/official-slipknot-logo-keychain-black-white","price":4.99,"img":"images/products/official-slipknot-logo-keychain-black-white-480.jpg"},"official-iron-maiden-keychain-silver-red":{"name":"Official Iron Maiden Keychain (Silver/Red)","url":"https://www.bluebanana.com/en_GB/products/official-iron-maiden-keychain-silver-red","price":4.99,"img":"images/products/official-iron-maiden-keychain-silver-red-480.jpg"},"official-black-sabbath-logo-keyring":{"name":"Official Black Sabbath Logo Keyring (Purple)","url":"https://www.bluebanana.com/en_GB/products/official-black-sabbath-logo-keyring","price":3.0,"img":"images/products/official-black-sabbath-logo-keyring-480.jpg","was":8.99},"ac-dc-hell-s-bells-keyring":{"name":"Official AC/DC Hells Bells Keychain (Gold)","url":"https://www.bluebanana.com/en_GB/products/ac-dc-hell-s-bells-keyring","price":4.99,"img":"images/products/ac-dc-hell-s-bells-keyring-480.jpg"}}}</script>
+
+<!-- ============================== CART DRAWER (Web 1920 – 3) ============================== -->
+<div class="drawer-backdrop" data-cart-close></div>
+<aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" inert>
+  <div class="cart-drawer__head">
+    <h2 class="cart-drawer__title" id="cart-title">Your cart</h2>
+    <button class="icon-btn cart-drawer__close" type="button" data-cart-close>
+      <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"></use></svg>
+      <span class="sr-only">Close cart</span>
+    </button>
+  </div>
+  <div class="cart-drawer__body">
+    <ul class="cart-items" data-cart-items></ul>
+    <p class="cart-empty" data-cart-empty hidden>Your cart is empty.</p>
+    <section class="upsell" aria-labelledby="upsell-title">
+      <h3 class="upsell__title" id="upsell-title">Have you thought about these?</h3>
+      <div class="scroller scroller--upsell" data-scroller>
+        <button class="scroller__btn scroller__btn--prev" type="button" aria-label="Show previous suggestions" data-scroller-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+        <ul class="scroller__track" data-scroller-track data-upsell></ul>
+        <button class="scroller__btn scroller__btn--next" type="button" aria-label="Show more suggestions" data-scroller-next><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+      </div>
+    </section>
+  </div>
+  <div class="cart-drawer__foot">
+    <p class="cart-subtotal"><span>Subtotal</span> <span data-cart-subtotal>£0.00</span></p>
+    <a class="btn btn--light btn--block" href="cart.html">Go to Cart</a>
+    <a class="btn btn--dark btn--block" href="checkout.html" data-checkout-link>Checkout</a>
+  </div>
+</aside>
+<p class="sr-only" role="status" aria-live="polite" data-cart-announce></p>
+
+</body>
+</html>

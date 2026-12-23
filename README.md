@@ -17,6 +17,9 @@ The design source files (XD, PSDs) aren't in this repository, only the finished 
 | `cart.html` | Cart page: same header and footer as the homepage, cart lines, order summary, "You May Also Like" |
 | `taxon.html` | Taxon (product list) page for Alternative Clothing: same header, footer and cart drawer as the homepage |
 | `style-inspo.html` | Style Gallery page: the live style-inspo gallery rebuilt in the new style, with a Shop The Look panel |
+| `outfit-builder.html` | Outfit Builder: pick an aesthetic, then mix and match five product carousels, with Randomise and Add Outfit To Cart (see [Outfit Builder](#outfit-builder-outfit-builderhtml)) |
+| `css/outfit-builder.css` | Outfit Builder styles. Loads after `gallery.css`, which gives it the breadcrumbs, title, style tiles and Get Featured block |
+| `js/outfit-builder.js` | Outfit Builder: aesthetic picker, carousels, Randomise, sizes, total and Add Outfit To Cart |
 | `new-in.html` | New In page: new arrivals as a timeline of drops, with category and brand filters and "New Since Your Visit" |
 | `blog.html` | Main Blog Page: the live blog index rebuilt in the new style, with topic filters and Load More (see [Main Blog Page](#main-blog-page-bloghtml)) |
 | `css/blog.css` | Main Blog Page styles, built on the tokens and components in `styles.css` (breadcrumbs and Load More copied from `gallery.css`, the topic pills placed as the taxon page's sub taxon pills) |
@@ -94,7 +97,7 @@ The yellow Loyalty button has gone from the header (as asked in the Word documen
 
 ## Key Pages menu (preview only)
 
-"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with the key page types grouped under headings: **Shop** (Homepage, New In, Category Page (Clothing), Product Page), **Basket & Checkout** (Cart Page, Checkout (One Step), Checkout (Multi-step)), **Customer Account** (Login Page, My Account Pages), **Style Galleries** (Style Gallery, Style Gallery (Witchy), Brand Profiles), **Blog** (Main Blog Page, Blog Post), **Inner Circle** (Inner Circle Landing Page, Inner Circle Till Display), **Piercing** (Piercing Booking, New Order Leaflet) and **Email Marketing** (Sale Email). (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
+"Key Pages" is the last item in the top menu on every page with the shop header (homepage, cart, taxon, product, style gallery, New In, and the four loyalty pages). It's a dropdown like the others, with the key page types grouped under headings: **Shop** (Homepage, New In, Category Page (Clothing), Product Page), **Basket & Checkout** (Cart Page, Checkout (One Step), Checkout (Multi-step)), **Customer Account** (Login Page, My Account Pages), **Style Galleries** (Style Gallery, Style Gallery (Witchy), Brand Profiles, Outfit Builder), **Blog** (Main Blog Page, Blog Post), **Inner Circle** (Inner Circle Landing Page, Inner Circle Till Display), **Piercing** (Piercing Booking, New Order Leaflet) and **Email Marketing** (Sale Email). (The earlier loyalty name concepts are left out; they're still at `loyalty/`.)
 
 On phones it's an accordion in the burger menu. `loyalty/index.html` has no shop menu, so it has a small Key Pages dropdown in its header instead. Between 1180px and 1300px wide the category text drops to 11px so the extra item fits.
 
@@ -390,6 +393,28 @@ Changes from the live page:
 7. **Search engines:** the page has the same `noindex` tag as the other pages, plus a canonical link to the live gallery URL.
 
 Product photos: eight of the shots in `images/products` had a thin light-grey frame baked in from the live site (both sizes of each): the Banned Morena dress and Heartbreaker top, the Ragged Priest jeans and jorts, the Pierce The Veil and System Of A Down BYOB tees, and two hinged segment rings. The frame has been trimmed off the image files (cropped 2px, 3px on the 840 copies, and scaled back to size), so the homepage cards lose it too. Photos fetched from the live CDN may still have it.
+
+## Outfit Builder (`outfit-builder.html`)
+
+A new feature, from the team's Canva mockup (December 2026), laid out like the Style Gallery. Linked from Key Pages as "Outfit Builder", under Style Galleries. The shop menus don't link to it yet.
+
+- **Aesthetic:** Gothic, Witchy, Punk, Grunge, Kawaii or Band Merch, from the picture tiles or the mockup's Choose Your Aesthetic dropdown (phones only have the dropdown). The choice goes in the address, so `outfit-builder.html?style=punk` opens on Punk.
+- **Carousels:** Tops, Bottoms, Footwear, Jewellery and Accessories. Each only holds products from the chosen aesthetic. Use the arrows, swipe, or the left / right keys on a product. They loop round.
+- **Randomise:** changes all five to a different product, always within the chosen aesthetic.
+- **Your Outfit:** sizes, prices and the total. Untick a piece to leave it out. Add Outfit To Cart asks for any missing sizes, then opens the cart drawer (demo cart).
+- **Get Inspired:** looks from the Style Gallery, each opening its Shop The Look panel there. Then the gallery's Get Featured block.
+
+- **Two versions of the block (PREVIEW ONLY switch):** Themed gives each aesthetic a soft pastel background, with a matching icon top left and bottom right (Gothic bat, Witchy moon, Punk safety pin, Grunge daisy, Kawaii sparkle, Band Merch lightning bolt), and puts products on white cards so names and sale prices stay readable. Original is the plain grey block. The Preview bar above the block switches between them, and `?version=original` opens the original. The theme colours are at the end of `css/outfit-builder.css`; they're all new, so they need adding to the Design Bible if this version is chosen.
+
+Changes from the mockup: the neutral Design Bible look (square corners, no gradients, glows or stars) replaces the pink and purple. On desktop the clothing is in a row, so the whole outfit fits on one screen; phones keep the mockup's two columns.
+
+### Before the Outfit Builder goes live
+
+0. **Version:** choose Original or Themed, then remove the Preview bar and the PREVIEW ONLY code.
+1. **Products:** the 125 products are the JSON in `#outfit-data`. Names, prices, sizes and stock were copied from the live site on 23 December 2026. Feed them from the catalogue, in-stock products and sizes only.
+2. **Aesthetics:** products were sorted into aesthetics by eye, from products already photographed in this project. The team should check them, then tag products in the catalogue so the lists fill themselves.
+3. **Cart:** `window.bbCart` is the demo cart in `js/main.js`. Swap it for the basket API.
+4. **Search engines:** remove the `noindex` tag and add a canonical link once the page has a live address.
 
 ## Main Blog Page (`blog.html`)
 
