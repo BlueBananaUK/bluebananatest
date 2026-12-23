@@ -85,6 +85,32 @@
 .slot__track .card { scroll-snap-stop: always; }
 .slot__track .card__name { min-height: 0; } /* the price follows the name, one line or two */
 
+/* Lock: keeps a product through Randomise and a change of aesthetic */
+.slot__lock {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 9px;
+  background: var(--bb-paper);
+  color: var(--bb-ink);
+  font-size: 11px;
+  font-weight: 700;
+  transition: background-color .2s, color .2s;
+}
+.slot__lock::before { content: ""; position: absolute; inset: -6px; } /* 44px target */
+.slot__lock .icon { width: 15px; height: 15px; }
+.slot__lock:hover,
+.slot.is-locked .slot__lock { background: var(--bb-ink); color: var(--bb-paper); }
+.slot.is-locked .slot__lock:hover { background: #000; }
+.slot.is-locked .slot__track { overflow: hidden; outline: 2px solid var(--bb-ink); }
+
 .board__random {
   display: flex;
   flex-direction: column;
@@ -103,6 +129,8 @@
 }
 .board__random-btn { width: 100%; padding: 0 8px; }
 .board__random-note { font-size: 13px; line-height: 18px; }
+.board__random-hint { font-size: 12px; line-height: 17px; }
+.board__random-btn:disabled { opacity: .45; pointer-events: none; }
 
 /* ---------- Your Outfit ---------- */
 .outfit {
@@ -154,6 +182,31 @@
 .outfit__error { color: var(--bb-sale-text); font-size: 13px; font-weight: 700; line-height: 18px; }
 .outfit__error:not(:empty) { margin-bottom: 12px; }
 
+.outfit__klarna { margin-top: 12px; font-size: 12px; line-height: 18px; text-align: center; }
+.outfit__klarna img { display: inline; width: 48px; height: auto; margin: 0 2px; vertical-align: -2px; }
+.outfit__klarna a { text-decoration: underline; text-underline-offset: 2px; }
+.outfit__klarna [hidden] { display: none; }
+
+/* Apple Pay and Google Pay (partner colours) */
+.outfit__wallets { display: grid; gap: 10px; margin-top: 12px; }
+.wallet-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 46px;
+  background: #000;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 24px;
+  transition: background-color .2s;
+}
+.wallet-btn:hover { background: #333; }
+.wallet-btn:disabled { opacity: .45; pointer-events: none; }
+.wallet-btn__apple { width: 54px; height: 22px; object-fit: cover; object-position: right; } /* just the Apple Pay mark */
+.wallet-btn__g { width: 19px; height: 19px; }
+
 .builder-looks { margin-top: 30px; }
 .builder-page .get-featured { margin-top: 30px; }
 
@@ -193,6 +246,9 @@
   .slot__carousel .scroller__btn .icon { width: 20px; height: 20px; }
   .slot__carousel .scroller__btn--prev { left: -14px; }
   .slot__carousel .scroller__btn--next { right: -14px; }
+  .slot__lock { top: 6px; right: 6px; width: 34px; height: 34px; padding: 0; }
+  .slot__lock-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .slot__lock .icon { width: 18px; height: 18px; }
   .board__random-text { font-size: 22px; line-height: 22px; }
   .board__random-btn { font-size: 16px; }
   /* 16px stops iPhones zooming in when a size is chosen */

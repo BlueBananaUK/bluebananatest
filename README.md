@@ -401,7 +401,9 @@ A new feature, from the team's Canva mockup (December 2026), laid out like the S
 - **Aesthetic:** Gothic, Witchy, Punk, Grunge, Kawaii or Band Merch, from the picture tiles or the mockup's Choose Your Aesthetic dropdown (phones only have the dropdown). The choice goes in the address, so `outfit-builder.html?style=punk` opens on Punk.
 - **Carousels:** Tops, Bottoms, Footwear, Jewellery and Accessories. Each only holds products from the chosen aesthetic. Use the arrows, swipe, or the left / right keys on a product. They loop round.
 - **Randomise:** changes all five to a different product, always within the chosen aesthetic.
+- **Lock:** the button on each photo locks that product in. It then stays put through Randomise and a change of aesthetic, and its carousel can't be moved until it's unlocked. A piece kept from another aesthetic goes first in its carousel once unlocked, but Randomise still only picks from the chosen aesthetic. Locks aren't kept after a refresh.
 - **Your Outfit:** sizes, prices and the total. Untick a piece to leave it out. Add Outfit To Cart asks for any missing sizes, then opens the cart drawer (demo cart).
+- **Klarna, Apple Pay and Google Pay:** under Add Outfit To Cart. The Klarna line gives the 3-payment amount from £30, the product page's minimum; below that it says the minimum. The wallet buttons ask for missing sizes, then go to checkout.
 - **Get Inspired:** looks from the Style Gallery, each opening its Shop The Look panel there. Then the gallery's Get Featured block.
 
 - **Two versions of the block (PREVIEW ONLY switch):** Themed gives each aesthetic a soft pastel background, with a matching icon top left and bottom right (Gothic bat, Witchy moon, Punk safety pin, Grunge daisy, Kawaii sparkle, Band Merch lightning bolt), and puts products on white cards so names and sale prices stay readable. Original is the plain grey block. The Preview bar above the block switches between them, and `?version=original` opens the original. The theme colours are at the end of `css/outfit-builder.css`; they're all new, so they need adding to the Design Bible if this version is chosen.
@@ -415,6 +417,7 @@ Changes from the mockup: the neutral Design Bible look (square corners, no gradi
 2. **Aesthetics:** products were sorted into aesthetics by eye, from products already photographed in this project. The team should check them, then tag products in the catalogue so the lists fill themselves.
 3. **Cart:** `window.bbCart` is the demo cart in `js/main.js`. Swap it for the basket API.
 4. **Search engines:** remove the `noindex` tag and add a canonical link once the page has a live address.
+5. **Klarna and wallets:** swap the Klarna line for Klarna's on-site messaging and check the £30 minimum and wording with them. Swap the Apple Pay and Google Pay buttons for the SDK buttons, shown only where each is available, charging for the ticked pieces.
 
 ## Main Blog Page (`blog.html`)
 
