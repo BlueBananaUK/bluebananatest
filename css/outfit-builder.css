@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Blue Banana Outfit Builder (outfit-builder.html)
+   Loads after styles.css (tokens, buttons, cards, arrows) and gallery.css
+   (breadcrumbs, title, style tiles, Get Featured).
+   ========================================================================== */
+
+.no-js [data-js-only] { display: none; }
+.builder-nojs { margin: 30px var(--gallery-pad) 0; font-size: 14px; text-align: center; }
+.builder-nojs a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Aesthetics: the gallery's style tiles, as buttons ---------- */
+.builder-styles__list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 150px));
+  justify-content: center;
+  gap: 20px;
+}
+.builder-styles .style-tile__link { width: 100%; }
+.style-tile__link[aria-pressed="true"] .style-tile__media { outline: 3px solid var(--bb-ink); outline-offset: 3px; }
+.style-tile__link[aria-pressed="true"] .style-tile__label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* ==========================================================================
+   Builder: carousels left, dropdown and Your Outfit right, on the grey block
+   ========================================================================== */
+.builder { margin-top: 40px; padding: 40px 0; background: var(--bb-block); }
+.builder__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "board style" "board outfit";
+  gap: 20px 40px;
+  width: min(var(--gallery-w), 100% - 2 * var(--gallery-pad));
+  margin-inline: auto;
+}
+.builder__style { grid-area: style; }
+.board { grid-area: board; }
+.outfit { grid-area: outfit; }
+
+.builder__label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; line-height: 18px; text-transform: uppercase; }
+.builder__select,
+.pick__size { position: relative; }
+.builder__select select,
+.pick__size select {
+  width: 100%;
+  border: 1px solid var(--bb-ink);
+  border-radius: 0;
+  background: var(--bb-paper);
+  color: var(--bb-ink);
+  font: inherit;
+  font-weight: 700;
+  appearance: none;
+  cursor: pointer;
+}
+.builder__select select { height: 50px; padding: 0 50px 0 20px; font-size: 16px; }
+.builder__select .icon,
+.pick__size .icon { position: absolute; top: 50%; pointer-events: none; transform: translateY(-50%) rotate(90deg); }
+.builder__select .icon { right: 18px; width: 18px; height: 18px; }
+
+/* ---------- Board: clothing on the first row, extras and Randomise on the second ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 30px 56px;
+  padding-inline: 19px; /* the arrows sit half over the edge */
+}
+.slot { min-width: 0; }
+.slot__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.slot__title { font-size: 13px; font-weight: 700; line-height: 18px; text-transform: uppercase; }
+.slot__count { color: var(--bb-muted); font-size: 11px; font-weight: 700; line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.slot__carousel { position: relative; container-type: inline-size; }
+.slot__carousel .scroller__btn { top: 50cqw; } /* the middle of the square photo */
+.slot__track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.slot__track::-webkit-scrollbar { display: none; }
+.slot__track .card { scroll-snap-stop: always; }
+.slot__track .card__name { min-height: 0; } /* the price follows the name, one line or two */
+
+.board__random {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+.board__random-text {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 28px;
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+}
+.board__random-btn { width: 100%; padding: 0 8px; }
+.board__random-note { font-size: 13px; line-height: 18px; }
+
+/* ---------- Your Outfit ---------- */
+.outfit {
+  position: sticky;
+  top: calc(var(--bar-h) + var(--nav-h) + 20px);
+  align-self: start;
+  padding: 16px 20px 20px;
+  background: var(--bb-paper);
+}
+.outfit__title { padding-bottom: 10px; border-bottom: 1px solid var(--bb-ink); font-size: 21px; font-weight: 700; line-height: 26px; }
+.pick { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--bb-rule); }
+.pick__check { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--bb-ink); cursor: pointer; }
+.pick__info {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+}
+.pick__label { grid-column: 1 / -1; cursor: pointer; }
+.pick__type { display: block; font-size: 11px; font-weight: 700; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; }
+.pick__name { display: block; font-size: 12px; font-weight: 500; line-height: 16px; }
+.pick__price { grid-column: 2; grid-row: 2; font-size: 13px; font-weight: 700; line-height: 18px; text-align: right; font-variant-numeric: tabular-nums; }
+.pick__size,
+.pick__one { grid-column: 1; grid-row: 2; }
+.pick__size { max-width: 150px; }
+.pick__size select { height: 36px; padding: 0 30px 0 10px; font-size: 12px; }
+.pick__size select[aria-invalid="true"] { border-color: var(--bb-sale); box-shadow: inset 0 0 0 1px var(--bb-sale); }
+.pick__size .icon { right: 10px; width: 12px; height: 12px; }
+.pick__one { font-size: 12px; line-height: 18px; }
+.pick__size[hidden],
+.pick__one[hidden] { display: none; }
+/* Unticked: left out of the total and the cart */
+.pick.is-off .pick__name,
+.pick.is-off .pick__price,
+.pick.is-off .pick__size,
+.pick.is-off .pick__one { opacity: .45; }
+
+.outfit__total {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+}
+.outfit__error { color: var(--bb-sale-text); font-size: 13px; font-weight: 700; line-height: 18px; }
+.outfit__error:not(:empty) { margin-bottom: 12px; }
+
+.builder-looks { margin-top: 30px; }
+.builder-page .get-featured { margin-top: 30px; }
+
+/* ==========================================================================
+   Breakpoints
+   ========================================================================== */
+@media (max-width: 1179.98px) {
+  .builder__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "style" "board" "outfit";
+    gap: 30px;
+  }
+  .outfit { position: static; align-self: stretch; }
+}
+
+@media (max-width: 767.98px) {
+  .builder-styles__list { gap: 12px; }
+  .board { column-gap: 48px; }
+}
+
+/* Phones follow the mockup: clothing down the left, extras and Randomise down the right.
+   The dropdown replaces the tiles so the carousels start on the first screen. */
+@media (max-width: 599.98px) {
+  .builder-styles { display: none; }
+  .builder { margin-top: 24px; padding: 24px 0; }
+  .builder__inner { gap: 24px; }
+  .board {
+    grid-template-rows: repeat(3, auto);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: 22px 40px;
+    padding-inline: 14px;
+  }
+  /* Narrower arrows, so they cover less of the small photos */
+  .slot__carousel .scroller__btn { width: 28px; }
+  .slot__carousel .scroller__btn .icon { width: 20px; height: 20px; }
+  .slot__carousel .scroller__btn--prev { left: -14px; }
+  .slot__carousel .scroller__btn--next { right: -14px; }
+  .board__random-text { font-size: 22px; line-height: 22px; }
+  .board__random-btn { font-size: 16px; }
+  /* 16px stops iPhones zooming in when a size is chosen */
+  .pick__size select { height: 44px; padding: 0 24px 0 8px; font-size: 16px; font-weight: 500; }
+  .pick__size .icon { right: 7px; }
+
+  .pick__check { width: 24px; height: 24px; }
+}
+
+/* ==========================================================================
+   Themed version: each aesthetic gets a flat pastel across the block and an icon top left and
+   bottom right. Products sit on white cards, so names and red sale prices stay readable on any
+   colour. To add an aesthetic, set its colour here and add a #t-<name> icon to the page.
+   ========================================================================== */
+.builder__icon { display: none; }
+
+.builder[data-version="themed"] {
+  --theme-bg: #cda9ad;
+  position: relative;
+  background: var(--theme-bg);
+  transition: background-color .3s;
+}
+/* Keep these pastel: the ink headings and dark Randomise button sit straight on them */
+.builder[data-version="themed"][data-aesthetic="gothic"] { --theme-bg: #cda9ad; }
+.builder[data-version="themed"][data-aesthetic="witchy"] { --theme-bg: #c9bde0; }
+.builder[data-version="themed"][data-aesthetic="punk"] { --theme-bg: #f0b2a8; }
+.builder[data-version="themed"][data-aesthetic="grunge"] { --theme-bg: #c5c9aa; }
+.builder[data-version="themed"][data-aesthetic="kawaii"] { --theme-bg: #e5bfcf; }
+.builder[data-version="themed"][data-aesthetic="band-merch"] { --theme-bg: #fdd254; }
+
+[data-version="themed"] .slot__count { color: inherit; }
+
+/* White product cards, level along each row */
+[data-version="themed"] .slot { display: flex; flex-direction: column; }
+[data-version="themed"] .slot__carousel { flex: 1; }
+[data-version="themed"] .slot__track { height: 100%; background: var(--bb-paper); }
+[data-version="themed"] .slot__track .card__name { padding: 0 8px; }
+[data-version="themed"] .slot__track .card__price { padding-bottom: 14px; }
+
+[data-version="themed"] .slot__carousel .scroller__btn { background: #1d1c1b; }
+[data-version="themed"] .slot__carousel .scroller__btn:hover { background: #000; }
+[data-version="themed"] .board__random-btn:hover { background: var(--bb-paper); color: var(--bb-ink); }
+[data-version="themed"] .board :focus-visible,
+[data-version="themed"] .builder__style :focus-visible { outline-color: var(--bb-ink); }
+[data-version="themed"] .slot__track :focus-visible { outline-color: var(--bb-blue); }
+
+/* Icons: beside the content where there's room, as in the mockup */
+[data-version="themed"] .builder__icon {
+  --size: clamp(56px, (100vw - 1240px) / 2 - 60px, 100px);
+  position: absolute;
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  color: #fff;
+  fill: currentColor;
+  pointer-events: none;
+}
+[data-version="themed"] .builder__icon--start { top: 40px; right: calc(50% + 620px + 20px); }
+[data-version="themed"] .builder__icon--end { bottom: 40px; left: calc(50% + 620px + 20px); }
+
+/* Smaller desktops have no side room, so they get a strip above and below */
+@media (max-width: 1439.98px) {
+  .builder[data-version="themed"] { padding: 96px 0; }
+  [data-version="themed"] .builder__icon { --size: 56px; }
+  [data-version="themed"] .builder__icon--start { top: 20px; right: auto; left: max(var(--gallery-pad), 50% - 620px); }
+  [data-version="themed"] .builder__icon--end { bottom: 20px; left: auto; right: max(var(--gallery-pad), 50% - 620px); }
+}
+/* Tablets and phones: the first icon sits beside the dropdown, the second under Your Outfit */
+@media (max-width: 1179.98px) {
+  .builder[data-version="themed"] { padding: 30px 0 92px; }
+  [data-version="themed"] .builder__style { padding-left: 72px; }
+  [data-version="themed"] .builder__icon--start { top: 40px; }
+  [data-version="themed"] .builder__icon--end { bottom: 18px; }
+}
+@media (max-width: 599.98px) {
+  .builder[data-version="themed"] { padding: 24px 0 88px; }
+  [data-version="themed"] .builder__icon--start { top: 34px; }
+  [data-version="themed"] .builder__icon--end { bottom: 16px; }
+}
+
+/* PREVIEW ONLY: Original / Themed switch, styled as the My Account pages' Preview bar */
+.builder-preview {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin: 30px auto 0;
+  padding: 8px 12px;
+  border: 1px dashed var(--bb-rule-strong);
+  font-size: 12px;
+}
+.builder-preview__label { margin-right: 6px; color: var(--bb-muted); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.builder-preview button { min-height: 32px; padding: 0 12px; background: var(--bb-block); color: var(--bb-ink); font-weight: 700; }
+.builder-preview button:hover { background: var(--bb-button-light); }
+.builder-preview button[aria-pressed="true"] { background: var(--bb-ink); color: var(--bb-paper); }
+.builder-preview + .builder { margin-top: 20px; }
