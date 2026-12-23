@@ -45,7 +45,12 @@
   /* ---------- Shop The Look panel ----------
      Every look link carries data-look="<id>". Without JavaScript the links
      open the full-size photo, as on the live page. Look data (title, brand,
-     products used) is the JSON in #looks-data. */
+     products used) is the JSON in #looks-data.
+     A product that has sold out carries "outOfStock": true and, ideally, the
+     range to shop instead: "range": {"name": "…", "url": "<taxon page>"}. Its
+     row stops being a link and a message points to that range.
+     Hand-off: set outOfStock from live stock, and range from the product's
+     main taxon. */
   const dataEl = $('#looks-data');
   const panel = $('#look-panel');
   if (!dataEl || !panel) return;
@@ -84,7 +89,39 @@
     return svg;
   }
 
+  // Out of stock: the name with an Out Of Stock label, then a message with a link to the range.
+  function soldOutRow(product) {
+    const row = document.createElement('div');
+    row.className = 'look-product look-product--out';
+    const name = document.createElement('span');
+    name.className = 'look-product__name';
+    name.textContent = product.name;
+    const status = document.createElement('span');
+    status.className = 'look-product__status';
+    status.textContent = 'Out Of Stock';
+    row.append(name, status);
+
+    const note = document.createElement('div');
+    note.className = 'look-panel__note look-product__note';
+    const text = document.createElement('p');
+    text.textContent = 'Sorry, this one is currently out of stock.';
+    note.append(text);
+    if (product.range) {
+      text.textContent += ` If you’d like to find something similar, take a look at our ${product.range.name} range.`;
+      const link = document.createElement('a');
+      link.className = 'look-product__range';
+      link.href = product.range.url;
+      link.append(`Shop ${product.range.name}`, chevron());
+      note.append(link);
+    }
+
+    const li = document.createElement('li');
+    li.append(row, note);
+    return li;
+  }
+
   function productRow(product) {
+    if (product.outOfStock) return soldOutRow(product);
     const name = document.createElement('span');
     name.className = 'look-product__name';
     name.textContent = product.name;
@@ -106,6 +143,7 @@
     const id = set[index];
     const look = LOOKS[id];
     const hasProducts = look.products.length > 0;
+    const canShop = look.products.some((product) => !product.outOfStock);
 
     img.srcset = `images/gallery/${id}-480.jpg 480w, images/gallery/${id}-840.jpg 840w`;
     img.src = `images/gallery/${id}-840.jpg`;
@@ -125,9 +163,9 @@
     if (look.brand && look.brand.url) {
       brandBtn.textContent = `More From ${look.brand.name}`;
       brandBtn.href = look.brand.url;
-      // With no tagged products, the brand is the main way on, so it gets the dark button.
-      brandBtn.classList.toggle('btn--dark', !hasProducts);
-      brandBtn.classList.toggle('btn--light', hasProducts);
+      // With nothing to shop in the look, the brand is the main way on, so it gets the dark button.
+      brandBtn.classList.toggle('btn--dark', !canShop);
+      brandBtn.classList.toggle('btn--light', canShop);
     }
 
     labelEl.hidden = !hasProducts;

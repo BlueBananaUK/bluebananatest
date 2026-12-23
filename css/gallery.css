@@ -584,6 +584,18 @@
 }
 .look-product__shop .icon { width: 10px; height: 10px; }
 
+/* Out of stock: no link on the product, and a message under it with a link to the range */
+.look-product--out { border-bottom: 0; }
+.look-product--out:hover .look-product__name { text-decoration: none; }
+.look-product__status {
+  flex: none;
+  color: var(--bb-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
 .look-panel__note {
   margin-top: 28px;
   padding: 12px 16px;
@@ -593,6 +605,18 @@
   font-weight: 500;
   line-height: 19px;
 }
+.look-product__note { margin: 4px 0 16px; padding-bottom: 2px; }
+.look-product__range {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.look-product__range:hover { text-decoration-thickness: 2px; }
+.look-product__range .icon { flex: none; width: 10px; height: 10px; }
 
 .look-panel__actions { display: grid; gap: 14px; margin-top: auto; padding-top: 30px; }
 .look-panel__full {
