@@ -24,6 +24,11 @@
   const addBtn = $('[data-outfit-add]');
   const statusEl = $('[data-builder-status]');
 
+  const randomBtn = $('[data-randomise]');
+  const randomNote = $('[data-random-note]');
+  const walletBtns = $$('[data-wallet]');
+  const KLARNA_MIN = 30; // £: same minimum as js/product.js (confirm with Klarna)
+
   let style = null;
   const sizes = new Map(); // chosen size by product id, kept while browsing
 
@@ -65,17 +70,21 @@
   /* ---------- Carousels ----------
      `index` is the chosen product. Arrows and Randomise set it, then scroll to it;
      a swipe scrolls first, and the product it settles on becomes the chosen one. If a scripted
-     scroll is cut short, it's put back on the chosen product, so photo and summary always match. */
+     scroll is cut short, it's put back on the chosen product, so photo and summary always match.
+     A locked carousel can't move: it keeps its product through Randomise and a change of aesthetic. */
   const slots = $$('[data-slot]').map((root) => {
     const key = root.dataset.slot;
     const track = $('[data-slot-track]', root);
     const countEl = $('[data-slot-count]', root);
     const pick = $(`[data-pick="${key}"]`);
+    const lockBtn = $('[data-slot-lock]', root);
+    const arrows = $$('[data-slot-prev], [data-slot-next]', root);
     const slot = {
       key,
       label: $('.slot__title', root).textContent,
       ids: [],
       index: 0,
+      locked: false,
       check: $('.pick__check', pick),
       sizeSelect: $('[data-pick-size]', pick),
       get id() { return this.ids[this.index]; },
@@ -102,9 +111,13 @@
       track.scrollTo({ left: slot.index * track.clientWidth, behavior: smooth && !reducedMotion.matches ? 'smooth' : 'instant' });
     };
 
+    const renderCount = () => {
+      countEl.textContent = slot.locked ? 'Locked' : `${slot.index + 1} / ${slot.ids.length}`;
+    };
+
     slot.choose = (index) => {
       slot.index = index;
-      countEl.textContent = `${index + 1} / ${slot.ids.length}`;
+      renderCount();
       // Only the product on show can be reached by keyboard and screen readers.
       Array.from(track.children).forEach((card, i) => { card.inert = i !== index; });
       renderPick();
@@ -112,15 +125,34 @@
     };
 
     slot.load = (ids) => {
-      slot.ids = ids;
-      track.replaceChildren(...ids.map(productCard));
-      slot.choose(0);
+      // A locked product stays on show. If the new aesthetic doesn't include it, it goes first.
+      const keep = slot.locked ? slot.id : null;
+      const card = keep && track.children[slot.index];
+      slot.ids = keep && !ids.includes(keep) ? [keep, ...ids] : ids;
+      track.replaceChildren(...slot.ids.map((id) => (id === keep ? card : productCard(id))));
+      slot.choose(keep ? slot.ids.indexOf(keep) : 0);
       slot.align(false);
     };
+
+    lockBtn.addEventListener('click', () => {
+      // Pressed mid-swipe: lock the product that's mostly on show
+      const shown = Math.round(track.scrollLeft / track.clientWidth);
+      if (!slot.locked && swiped && slot.ids[shown] && shown !== slot.index) slot.choose(shown);
+      slot.locked = !slot.locked;
+      slot.align(false);
+      root.classList.toggle('is-locked', slot.locked);
+      arrows.forEach((btn) => { btn.disabled = slot.locked; });
+      $('use', lockBtn).setAttribute('href', slot.locked ? '#i-lock' : '#i-unlock');
+      $('[data-lock-text]', lockBtn).textContent = slot.locked ? 'Unlock' : 'Lock';
+      renderCount();
+      updateRandomise();
+      announce(`${slot.product.name} ${slot.locked ? 'locked in' : 'unlocked'}`);
+    });
 
     slot.describe = () => `${slot.label}: ${slot.product.name}, ${gbp.format(slot.product.price)}`;
 
     const step = (delta) => {
+      if (slot.locked) return;
       slot.choose((slot.index + delta + slot.ids.length) % slot.ids.length);
       slot.align(true);
       announce(slot.describe());
@@ -183,11 +215,18 @@
     totalEl.textContent = gbp.format(chosen.reduce((sum, slot) => sum + slot.product.price, 0));
     addBtn.textContent = chosen.length === slots.length ? 'Add Outfit To Cart' : `Add ${chosen.length} Item${chosen.length === 1 ? '' : 's'} To Cart`;
     addBtn.disabled = chosen.length === 0;
+    walletBtns.forEach((btn) => { btn.disabled = chosen.length === 0; });
     errorEl.textContent = '';
+
+    const total = chosen.reduce((sum, slot) => sum + slot.product.price, 0);
+    $('[data-klarna-split]').hidden = total < KLARNA_MIN;
+    $('[data-klarna-plain]').hidden = total >= KLARNA_MIN;
+    $('[data-klarna-min]').textContent = `£${KLARNA_MIN}`;
+    $('[data-klarna-amount]').textContent = gbp.format(Math.floor(Math.round(total * 100) / 3) / 100);
   }
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
+  // The ticked pieces, or null (with the error shown) if any still need a size
+  function readyToBuy() {
     const chosen = slots.filter((slot) => slot.check.checked);
     const missing = chosen.filter((slot) => slot.product.sizes && !slot.sizeSelect.value);
     if (missing.length) {
@@ -195,8 +234,15 @@
       const names = new Intl.ListFormat('en-GB').format(missing.map((slot) => slot.label.toLowerCase()));
       errorEl.textContent = `Please choose a size for: ${names}.`;
       missing[0].sizeSelect.focus();
-      return;
+      return null;
     }
+    return chosen;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const chosen = readyToBuy();
+    if (!chosen) return;
     // Hand-off: window.bbCart is the demo cart in main.js. Swap for the basket API.
     chosen.forEach(({ id, product, sizeSelect }) => {
       const size = product.sizes ? sizeSelect.value : '';
@@ -208,6 +254,11 @@
     window.bbCart.open();
   });
 
+  // Hand-off: open the Apple Pay / Google Pay sheet for the ticked pieces. In this preview they go to checkout.
+  walletBtns.forEach((btn) => btn.addEventListener('click', () => {
+    if (readyToBuy()) window.location.href = 'checkout.html';
+  }));
+
   /* ---------- Aesthetic ---------- */
   function setStyle(key) {
     style = key;
@@ -218,6 +269,7 @@
     tiles.forEach((tile) => tile.setAttribute('aria-pressed', String(tile.dataset.style === key)));
     $$('[data-style-name]').forEach((node) => { node.textContent = STYLES[key].name; });
     slots.forEach((slot) => slot.load(STYLES[key].slots[slot.key]));
+    updateRandomise();
   }
 
   function changeStyle(key) {
@@ -233,15 +285,24 @@
   tiles.forEach((tile) => tile.addEventListener('click', () => changeStyle(tile.dataset.style)));
   select.addEventListener('change', () => changeStyle(select.value));
 
-  /* ---------- Randomise: a different product in every carousel, from the chosen aesthetic only ---------- */
-  $('[data-randomise]').addEventListener('click', () => {
-    slots.forEach((slot) => {
-      const count = slot.ids.length;
-      if (count < 2) return;
-      slot.choose((slot.index + 1 + Math.floor(Math.random() * (count - 1))) % count);
+  /* ---------- Randomise: a different product in every unlocked carousel, from the chosen aesthetic only ---------- */
+  function updateRandomise() {
+    const free = slots.filter((slot) => !slot.locked).length;
+    const number = ['', 'One', 'Two', 'Three', 'Four', 'Five'][free];
+    randomBtn.disabled = free === 0;
+    randomNote.textContent = free ? `${number} new ${STYLES[style].name} pick${free === 1 ? '' : 's'}` : 'Unlock a piece to randomise';
+  }
+
+  randomBtn.addEventListener('click', () => {
+    const free = slots.filter((slot) => !slot.locked);
+    free.forEach((slot) => {
+      // Leaves out a piece kept from another aesthetic (see slot.load)
+      const options = STYLES[style].slots[slot.key].filter((id) => id !== slot.id);
+      if (!options.length) return;
+      slot.choose(slot.ids.indexOf(options[Math.floor(Math.random() * options.length)]));
       slot.align(true);
     });
-    announce(`New ${STYLES[style].name} outfit. ${slots.map((slot) => slot.describe()).join('. ')}`);
+    announce(`New ${STYLES[style].name} outfit. ${free.map((slot) => slot.describe()).join('. ')}`);
   });
 
   /* ---------- PREVIEW ONLY: Original / Themed switch (?version=original) ---------- */

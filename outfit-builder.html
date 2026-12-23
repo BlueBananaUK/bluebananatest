@@ -39,6 +39,8 @@
   <symbol id="i-star" viewBox="44 30 554 532"><path d="M341.5 45.1C337.4 37.1 329.1 32 320.1 32C311.1 32 302.8 37.1 298.7 45.1L225.1 189.3L65.2 214.7C56.3 216.1 48.9 222.4 46.1 231C43.3 239.6 45.6 249 51.9 255.4L166.3 369.9L141.1 529.8C139.7 538.7 143.4 547.7 150.7 553C158 558.3 167.6 559.1 175.7 555L320.1 481.6L464.4 555C472.4 559.1 482.1 558.3 489.4 553C496.7 547.7 500.4 538.8 499 529.8L473.7 369.9L588.1 255.4C594.5 249 596.7 239.6 593.9 231C591.1 222.4 583.8 216.1 574.8 214.7L415 189.3L341.5 45.1z"/></symbol>
   <symbol id="i-shop" viewBox="48 96 544 448"><path d="M53.5 245.1L110.3 131.4C121.2 109.7 143.3 96 167.6 96L472.5 96C496.7 96 518.9 109.7 529.7 131.4L586.5 245.1C590.1 252.3 592 260.2 592 268.3C592 295.6 570.8 318 544 319.9L544 512C544 529.7 529.7 544 512 544C494.3 544 480 529.7 480 512L480 320L384 320L384 496C384 522.5 362.5 544 336 544L144 544C117.5 544 96 522.5 96 496L96 319.9C69.2 318 48 295.6 48 268.3C48 260.3 49.9 252.3 53.5 245.1zM160 320L160 432C160 440.8 167.2 448 176 448L304 448C312.8 448 320 440.8 320 432L320 320L160 320z"/></symbol>
   <symbol id="i-house" viewBox="64 64 512 512"><path d="M341.8 72.6C329.5 61.2 310.5 61.2 298.3 72.6L74.3 280.6C64.7 289.6 61.5 303.5 66.3 315.7C71.1 327.9 82.8 336 96 336L112 336L112 512C112 547.3 140.7 576 176 576L464 576C499.3 576 528 547.3 528 512L528 336L544 336C557.2 336 569 327.9 573.8 315.7C578.6 303.5 575.4 289.5 565.8 280.6L341.8 72.6zM304 384L336 384C362.5 384 384 405.5 384 432L384 528L256 528L256 432C256 405.5 277.5 384 304 384z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10.5V6.5a4 4 0 0 1 7.7-1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.5v17L20.5 12z"/></symbol>
   <!-- Outfit Builder theme icons, one per aesthetic (drawn for this page) -->
   <symbol id="t-gothic" viewBox="0 0 100 100"><path d="M50 38h-4l-4-9-3 12C32 42 28 38 27 30 16 32 6 42 2 56c7-5 14-4 18 2 6-5 12-3 15 4 6-2 12 3 15 12 3-9 9-14 15-12 3-7 9-9 15-4 4-6 11-7 18-2-4-14-14-24-25-26-1 8-5 12-12 11l-3-12-4 9z"/></symbol>
@@ -1071,6 +1073,7 @@
           <button class="scroller__btn scroller__btn--prev" type="button" aria-label="Previous tops" data-slot-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
           <ul class="slot__track" data-slot-track></ul>
           <button class="scroller__btn scroller__btn--next" type="button" aria-label="Next tops" data-slot-next><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+          <button class="slot__lock" type="button" data-slot-lock><svg class="icon" aria-hidden="true"><use href="#i-unlock"></use></svg><span class="slot__lock-text" data-lock-text>Lock</span><span class="sr-only"> tops</span></button>
         </div>
       </section>
       <section class="slot" role="group" aria-roledescription="carousel" aria-labelledby="slot-bottoms" data-slot="bottoms">
@@ -1082,6 +1085,7 @@
           <button class="scroller__btn scroller__btn--prev" type="button" aria-label="Previous bottoms" data-slot-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
           <ul class="slot__track" data-slot-track></ul>
           <button class="scroller__btn scroller__btn--next" type="button" aria-label="Next bottoms" data-slot-next><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+          <button class="slot__lock" type="button" data-slot-lock><svg class="icon" aria-hidden="true"><use href="#i-unlock"></use></svg><span class="slot__lock-text" data-lock-text>Lock</span><span class="sr-only"> bottoms</span></button>
         </div>
       </section>
       <section class="slot" role="group" aria-roledescription="carousel" aria-labelledby="slot-footwear" data-slot="footwear">
@@ -1093,6 +1097,7 @@
           <button class="scroller__btn scroller__btn--prev" type="button" aria-label="Previous footwear" data-slot-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
           <ul class="slot__track" data-slot-track></ul>
           <button class="scroller__btn scroller__btn--next" type="button" aria-label="Next footwear" data-slot-next><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+          <button class="slot__lock" type="button" data-slot-lock><svg class="icon" aria-hidden="true"><use href="#i-unlock"></use></svg><span class="slot__lock-text" data-lock-text>Lock</span><span class="sr-only"> footwear</span></button>
         </div>
       </section>
       <section class="slot" role="group" aria-roledescription="carousel" aria-labelledby="slot-jewellery" data-slot="jewellery">
@@ -1104,6 +1109,7 @@
           <button class="scroller__btn scroller__btn--prev" type="button" aria-label="Previous jewellery" data-slot-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
           <ul class="slot__track" data-slot-track></ul>
           <button class="scroller__btn scroller__btn--next" type="button" aria-label="Next jewellery" data-slot-next><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+          <button class="slot__lock" type="button" data-slot-lock><svg class="icon" aria-hidden="true"><use href="#i-unlock"></use></svg><span class="slot__lock-text" data-lock-text>Lock</span><span class="sr-only"> jewellery</span></button>
         </div>
       </section>
       <section class="slot" role="group" aria-roledescription="carousel" aria-labelledby="slot-accessories" data-slot="accessories">
@@ -1115,12 +1121,14 @@
           <button class="scroller__btn scroller__btn--prev" type="button" aria-label="Previous accessories" data-slot-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
           <ul class="slot__track" data-slot-track></ul>
           <button class="scroller__btn scroller__btn--next" type="button" aria-label="Next accessories" data-slot-next><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+          <button class="slot__lock" type="button" data-slot-lock><svg class="icon" aria-hidden="true"><use href="#i-unlock"></use></svg><span class="slot__lock-text" data-lock-text>Lock</span><span class="sr-only"> accessories</span></button>
         </div>
       </section>
       <div class="board__random">
         <p class="board__random-text">Can&rsquo;t Decide?</p>
         <button class="btn btn--dark board__random-btn" type="button" data-randomise>Randomise</button>
-        <p class="board__random-note">Five new <span data-style-name>Gothic</span> picks</p>
+        <p class="board__random-note" data-random-note>Five new Gothic picks</p>
+        <p class="board__random-hint">Love a piece? Lock it in, then Randomise or change aesthetic.</p>
       </div>
     </div>
 
@@ -1191,6 +1199,20 @@
       <p class="outfit__total"><span>Total</span> <span data-outfit-total></span></p>
       <p class="outfit__error" role="alert" data-outfit-error></p>
       <button class="btn btn--dark btn--block" type="submit" data-outfit-add>Add Outfit To Cart</button>
+
+      <!-- Klarna message: the split shows from KLARNA_MIN in js/outfit-builder.js, as on the product page.
+           Hand-off: replace with Klarna's On-Site Messaging placement. -->
+      <p class="outfit__klarna"><span data-klarna-split>Or 3 payments of <strong data-klarna-amount></strong> at 0% interest with</span><span data-klarna-plain hidden>On orders of <span data-klarna-min></span> or more, you can also pay with</span> <img src="images/payments/klarna-240.png" width="240" height="54" alt="Klarna"> <a href="https://www.klarna.com/uk/pay-in-3/" target="_blank" rel="noopener">Learn more<span class="sr-only"> about Klarna (opens in a new tab)</span></a></p>
+
+      <!-- Hand-off: replace with the Apple Pay and Google Pay SDK buttons. Show Apple Pay only where
+           ApplePaySession exists and Google Pay only where the Google Pay API says it's ready. -->
+      <div class="outfit__wallets">
+        <button class="wallet-btn" type="button" data-wallet><img class="wallet-btn__apple" src="images/payments/buy-with-apple-pay.png" width="415" height="67" alt="Buy with Apple Pay"></button>
+        <button class="wallet-btn" type="button" data-wallet>
+          <svg class="wallet-btn__g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span aria-hidden="true">Pay</span><span class="sr-only">Buy with Google Pay</span>
+        </button>
+      </div>
     </form>
     </div>
   </section>
